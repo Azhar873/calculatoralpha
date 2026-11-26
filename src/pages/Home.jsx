@@ -27,7 +27,7 @@ function Home() {
             </div>
 
             <div className="featured-calculator">
-              <ScientificCalculator />
+              <ScientificCalculator className="home-featured-calculator" headingLevel="h3" isHomePage />
             </div>
           </div>
         </div>
@@ -111,6 +111,31 @@ function Home() {
           </div>
         </div>
       </div>
+
+      <section className="about-section" aria-labelledby="about-title">
+        <div className="container">
+          <div className="about-content">
+            <h2 id="about-title">About CalculatorAlpha</h2>
+            <p>
+              CalculatorAlpha brings together free, easy-to-use online
+              calculators for everyday questions and specialist tasks. Explore
+              tools for math, science, finance, health, time, and more—all in
+              one place.
+            </p>
+            <p>
+              Our calculators are designed to make working through numbers
+              clearer, with straightforward inputs and useful results. Whether
+              you are checking a percentage, planning a budget, or exploring a
+              scientific formula, you can get started in just a few steps.
+            </p>
+            <p>
+              We continue to improve our tools and add more calculators. Your
+              suggestions and feedback help us make CalculatorAlpha more useful
+              for everyone.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

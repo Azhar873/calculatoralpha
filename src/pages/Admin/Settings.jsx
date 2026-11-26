@@ -13,6 +13,11 @@ const Settings = () => {
     section8: "",
     footerText: "",
     footerCopyright: "",
+    socialFacebookUrl: "",
+    socialInstagramUrl: "",
+    socialYouTubeUrl: "",
+    socialXUrl: "",
+    socialLinkedInUrl: "",
   });
   const [loading, setLoading] = useState(true);
 
@@ -113,6 +118,14 @@ const Settings = () => {
     "Section 8 (Popular Tools)",
   ];
 
+  const socialFields = [
+    { key: "socialFacebookUrl", label: "Facebook URL", placeholder: "https://facebook.com/your-page" },
+    { key: "socialInstagramUrl", label: "Instagram URL", placeholder: "https://instagram.com/your-profile" },
+    { key: "socialYouTubeUrl", label: "YouTube URL", placeholder: "https://youtube.com/@your-channel" },
+    { key: "socialXUrl", label: "X URL", placeholder: "https://x.com/your-profile" },
+    { key: "socialLinkedInUrl", label: "LinkedIn URL", placeholder: "https://linkedin.com/company/your-company" },
+  ];
+
   return (
     <div>
       <h1 className="admin-page-title">SETTINGS</h1>
@@ -170,6 +183,37 @@ const Settings = () => {
               onChange={handleChange}
             />
           </div>
+          <fieldset
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "1rem",
+              padding: "1rem",
+              border: "1px solid #ddd",
+              borderRadius: "8px",
+            }}
+          >
+            <legend style={{ padding: "0 0.5rem", fontWeight: 600 }}>
+              Footer social media links
+            </legend>
+            <p style={{ gridColumn: "1 / -1", margin: 0, color: "#666" }}>
+              Leave a link blank to hide its icon from the footer.
+            </p>
+            {socialFields.map((field) => (
+              <div className="admin-form-group" key={field.key}>
+                <label htmlFor={field.key}>{field.label}</label>
+                <input
+                  id={field.key}
+                  type="url"
+                  className="admin-form-control"
+                  name={field.key}
+                  value={sections[field.key] || ""}
+                  onChange={handleChange}
+                  placeholder={field.placeholder}
+                />
+              </div>
+            ))}
+          </fieldset>
           <button
             type="submit"
             className="admin-btn"

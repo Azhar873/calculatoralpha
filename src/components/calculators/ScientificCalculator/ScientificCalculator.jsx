@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react'
 import styles from './ScientificCalculator.module.scss'
 
-function ScientificCalculator() {
+function ScientificCalculator({className = "", headingLevel = 'h1', isHomePage = false }) {
+    const Heading = headingLevel === 'h3' ? 'h3' : 'h1'
+    const [showScientific, setShowScientific] = useState(false)
+    const [historyOpen, setHistoryOpen] = useState(false)
     const [display, setDisplay] = useState('0')
     const [memory, setMemory] = useState(0)
     const [angleMode, setAngleMode] = useState('deg') // 'deg' or 'rad'
@@ -25,6 +28,17 @@ function ScientificCalculator() {
     useEffect(() => {
         localStorage.setItem('calcHistory', JSON.stringify(history))
     }, [history])
+
+    useEffect(() => {
+        if (!historyOpen) return undefined
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') setHistoryOpen(false)
+        }
+
+        document.addEventListener('keydown', handleKeyDown)
+        return () => document.removeEventListener('keydown', handleKeyDown)
+    }, [historyOpen])
 
     const handleNumber = (num) => {
         if (isResult) {
@@ -180,6 +194,7 @@ function ScientificCalculator() {
     const loadHistoryItem = (item) => {
         setDisplay(item.result)
         setIsResult(true)
+        setHistoryOpen(false)
     }
 
     const factorial = (n) => {
@@ -279,17 +294,68 @@ function ScientificCalculator() {
     }
 
     return (
-        <div className={styles.scientificCalculatorContainer}>
+        <div className={`${styles.scientificCalculatorContainer} ${className} ${isHomePage ? styles.homeCalculator : ''} ${showScientific ? styles.scientificExpanded : ''}`}>
             <div className={styles.scientificCalculatorSimple}>
                 <div className={styles.calculatorHeader}>
-                    <h1>Scientific Calculator</h1>
-                    <p className={styles.calculatorDescription}>Standard scientific functions and operations</p>
+                    <div className={styles.calculatorHeaderTop}>
+                        <Heading>
+                            {isHomePage ? (
+                                <>
+                                    <span className={styles.homeSimpleTitle}>Simple Calculator</span>
+                                    <span className={styles.homeScientificTitle}>Scientific Calculator</span>
+                                </>
+                            ) : 'Scientific Calculator'}
+                        </Heading>
+                        {isHomePage && (
+                            <button
+                                className={styles.historyTrigger}
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-expanded={historyOpen}
+                                onClick={() => setHistoryOpen(true)}
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+                                    <path d="M3 3v5h5M12 7v5l3 2" />
+                                </svg>
+                                History
+                            </button>
+                        )}
+                    </div>
+                    <p className={styles.calculatorDescription}>
+                        {isHomePage ? (
+                            <>
+                                <span className={styles.homeSimpleDescription}>Basic calculations made easy</span>
+                                <span className={styles.homeScientificDescription}>Standard scientific functions and operations</span>
+                            </>
+                        ) : 'Standard scientific functions and operations'}
+                    </p>
                 </div>
                 <div className={styles.calculatorBody}>
                     <div className={styles.calculatorDisplaySimple}>
                         {error && <div className={styles.errorMessage}>{error}</div>}
                         <div className={styles.resultDisplay}>{display}</div>
                     </div>
+
+                    {isHomePage && (
+                        <div className={styles.modeToggle} role="group" aria-label="Calculator mode">
+                            <button
+                                type="button"
+                                aria-pressed={!showScientific}
+                                onClick={() => setShowScientific(false)}
+                            >
+                                Basic
+                            </button>
+                            <button
+                                type="button"
+                                aria-pressed={showScientific}
+                                aria-controls="scientific-function-buttons"
+                                onClick={() => setShowScientific(true)}
+                            >
+                                Scientific
+                            </button>
+                        </div>
+                    )}
 
                     <div className={styles.angleMode}>
                         <label>
@@ -314,7 +380,30 @@ function ScientificCalculator() {
                         </label>
                     </div>
 
-                    <div className={styles.calculatorButtonsSimple}>
+                    <div className={styles.basicCalculatorButtons}>
+                        <button className={`${styles.btnSimple} ${styles.btnClearSimple}`} onClick={handleClear}>AC</button>
+                        <button className={`${styles.btnSimple} ${styles.btnSpecialSimple}`} onClick={handleBack}>Back</button>
+                        <button className={`${styles.btnSimple} ${styles.btnFunctionSimple}`} onClick={() => handleFunction('%')}>%</button>
+                        <button className={`${styles.btnSimple} ${styles.btnOperatorSimple}`} onClick={() => handleOperator('÷')}>÷</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(7)}>7</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(8)}>8</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(9)}>9</button>
+                        <button className={`${styles.btnSimple} ${styles.btnOperatorSimple}`} onClick={() => handleOperator('×')}>×</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(4)}>4</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(5)}>5</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(6)}>6</button>
+                        <button className={`${styles.btnSimple} ${styles.btnOperatorSimple}`} onClick={() => handleOperator('-')}>-</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(1)}>1</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(2)}>2</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(3)}>3</button>
+                        <button className={`${styles.btnSimple} ${styles.btnOperatorSimple}`} onClick={() => handleOperator('+')}>+</button>
+                        <button className={`${styles.btnSimple} ${styles.btnFunctionSimple}`} onClick={() => handleFunction('±')}>±</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={() => handleNumber(0)}>0</button>
+                        <button className={`${styles.btnSimple} ${styles.btnNumberSimple}`} onClick={handleDecimal}>.</button>
+                        <button className={`${styles.btnSimple} ${styles.btnEqualsSimple}`} onClick={evaluate}>=</button>
+                    </div>
+
+                    <div className={styles.calculatorButtonsSimple} id="scientific-function-buttons">
                         {/* Row 1 - Trig functions */}
                         <button className={`${styles.btnSimple} ${styles.btnFunctionSimple}`} onClick={() => handleFunction('sin')}>sin</button>
                         <button className={`${styles.btnSimple} ${styles.btnFunctionSimple}`} onClick={() => handleFunction('cos')}>cos</button>
@@ -388,24 +477,68 @@ function ScientificCalculator() {
                 </div>
             </div>
 
-            <div className={styles.calculatorHistory}>
-                <div className={styles.historyHeader}>
-                    <h3>History</h3>
-                    <button className={styles.clearHistoryBtn} onClick={clearHistory}>Clear</button>
+            {!isHomePage && (
+                <div className={styles.calculatorHistory}>
+                    <div className={styles.historyHeader}>
+                        <h3>History</h3>
+                        <button className={styles.clearHistoryBtn} type="button" onClick={clearHistory}>Clear</button>
+                    </div>
+                    <div className={styles.historyList}>
+                        {history.length === 0 ? (
+                            <p className={styles.noHistory}>No calculations yet</p>
+                        ) : (
+                            history.map((item, index) => (
+                                <button key={index} className={styles.historyItem} type="button" onClick={() => loadHistoryItem(item)}>
+                                    <div className={styles.historyExpression}>{item.expression} =</div>
+                                    <div className={styles.historyResult}>{item.result}</div>
+                                </button>
+                            ))
+                        )}
+                    </div>
                 </div>
-                <div className={styles.historyList}>
-                    {history.length === 0 ? (
-                        <p className={styles.noHistory}>No calculations yet</p>
-                    ) : (
-                        history.map((item, index) => (
-                            <div key={index} className={styles.historyItem} onClick={() => loadHistoryItem(item)}>
-                                <div className={styles.historyExpression}>{item.expression} =</div>
-                                <div className={styles.historyResult}>{item.result}</div>
+            )}
+            {isHomePage && historyOpen && (
+                <div
+                    className={styles.historyOverlay}
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget) setHistoryOpen(false)
+                    }}
+                >
+                    <section
+                        className={styles.historyDialog}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="calculator-history-title"
+                    >
+                        <div className={styles.historyHeader}>
+                            <h3 id="calculator-history-title">History</h3>
+                            <div className={styles.historyActions}>
+                                <button className={styles.clearHistoryBtn} type="button" onClick={clearHistory}>Clear</button>
+                                <button
+                                    className={styles.closeHistoryBtn}
+                                    type="button"
+                                    aria-label="Close history"
+                                    onClick={() => setHistoryOpen(false)}
+                                >
+                                    ×
+                                </button>
                             </div>
-                        ))
-                    )}
+                        </div>
+                        <div className={styles.historyList}>
+                            {history.length === 0 ? (
+                                <p className={styles.noHistory}>No calculations yet</p>
+                            ) : (
+                                history.map((item, index) => (
+                                    <button key={index} className={styles.historyItem} type="button" onClick={() => loadHistoryItem(item)}>
+                                        <div className={styles.historyExpression}>{item.expression} =</div>
+                                        <div className={styles.historyResult}>{item.result}</div>
+                                    </button>
+                                ))
+                            )}
+                        </div>
+                    </section>
                 </div>
-            </div>
+            )}
         </div>
     )
 }

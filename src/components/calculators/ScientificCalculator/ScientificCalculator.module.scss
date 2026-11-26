@@ -45,6 +45,56 @@
     }
 }
 
+.calculatorHeaderTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    > h1,
+    > h3 {
+        min-width: 0;
+    }
+}
+
+.historyTrigger {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        background: #ffffff;
+        color: var(--accent-purple);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent-purple);
+        outline-offset: 2px;
+    }
+
+    svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+    }
+}
+
 .clearHistoryBtn {
     background: transparent;
     border: 1px solid var(--border-color);
@@ -85,9 +135,67 @@
     }
 }
 
+.historyActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.closeHistoryBtn {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--text-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.historyOverlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.historyDialog {
+    display: flex;
+    width: min(420px, 100%);
+    max-height: min(80vh, 600px);
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--shadow-xl);
+
+    .historyHeader {
+        flex: 0 0 auto;
+    }
+
+    .historyList {
+        min-height: 100px;
+    }
+}
+
 .historyItem {
+    width: 100%;
     padding: 8px;
+    border: 0;
     border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
     transition: background 0.2s;
 
@@ -123,7 +231,8 @@
     border-bottom: 1px solid var(--border-color);
     margin-bottom: 12px;
 
-    h1 {
+    h1,
+    h3 {
         margin: 0 0 4px 0;
         font-size: 18px;
         font-weight: 600;
@@ -236,6 +345,42 @@
     background: transparent;
     padding: 0;
     border: none;
+}
+
+.basicCalculatorButtons {
+    display: none;
+}
+
+.modeToggle {
+    display: none;
+
+    button {
+        padding: 4px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+
+        &[aria-pressed="true"] {
+            background: #ffffff;
+            color: var(--accent-purple);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+    }
+}
+
+.homeSimpleTitle,
+.homeSimpleDescription {
+    display: none;
+}
+
+.homeScientificTitle,
+.homeScientificDescription {
+    display: inline;
 }
 
 .btnSimple {
@@ -449,4 +594,80 @@
         }
     }
 
+}
+
+@media (max-width: 800px) {
+    .homeCalculator {
+        width: 100%;
+        max-width: 320px;
+        align-items: stretch;
+
+        .scientificCalculatorSimple {
+            width: 100%;
+            min-height: auto;
+        }
+
+        .calculatorHistory,
+        .angleMode,
+        .calculatorButtonsSimple {
+            display: none;
+        }
+
+        .basicCalculatorButtons {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .modeToggle {
+            display: flex;
+            gap: 4px;
+            width: fit-content;
+            margin-bottom: 12px;
+            padding: 3px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+        }
+
+        .basicCalculatorButtons .btnSimple {
+            min-height: 44px;
+        }
+    }
+
+    .homeCalculator:not(.scientificExpanded) {
+        .homeSimpleTitle,
+        .homeSimpleDescription {
+            display: inline;
+        }
+
+        .homeScientificTitle,
+        .homeScientificDescription {
+            display: none;
+        }
+    }
+
+    .homeCalculator.scientificExpanded {
+        .homeSimpleTitle,
+        .homeSimpleDescription {
+            display: none;
+        }
+
+        .homeScientificTitle,
+        .homeScientificDescription {
+            display: inline;
+        }
+
+        .angleMode {
+            display: flex;
+        }
+
+        .calculatorButtonsSimple {
+            display: grid;
+        }
+
+        .basicCalculatorButtons {
+            display: none;
+        }
+    }
 }

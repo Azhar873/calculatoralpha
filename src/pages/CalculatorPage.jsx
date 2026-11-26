@@ -5,21 +5,46 @@ import NotFound from "./NotFound";
 import { useCalculators } from "../context/CalculatorsContext";
 import { submitContactForm } from "../services/api";
 import AgeCalculator from "../components/calculators/AgeCalculator/AgeCalculator";
+import ActivationEnergyCalculator from "../components/calculators/ActivationEnergyCalculator/ActivationEnergyCalculator";
+import AngleOfDeviationCalculator from "../components/calculators/AngleOfDeviationCalculator/AngleOfDeviationCalculator";
 import AmortizationCalculator from "../components/calculators/AmortizationCalculator/AmortizationCalculator";
+import AspectRatioCalculator from "../components/calculators/AspectRatioCalculator/AspectRatioCalculator";
+import AverageTimeCalculator from "../components/calculators/AverageTimeCalculator/AverageTimeCalculator";
+import AverageAtomicMassCalculator from "../components/calculators/AverageAtomicMassCalculator/AverageAtomicMassCalculator";
 import AutoLoanCalculator from "../components/calculators/AutoLoanCalculator/AutoLoanCalculator";
 import BMICalculator from "../components/calculators/BMICalculator/BMICalculator";
 import BMRCalculator from "../components/calculators/BMRCalculator/BMRCalculator";
+import BetaCalculator from "../components/calculators/BetaCalculator/BetaCalculator";
 import BodyFatCalculator from "../components/calculators/BodyFatCalculator/BodyFatCalculator";
+import BloodPressureCalculator from "../components/calculators/BloodPressureCalculator/BloodPressureCalculator";
+import BoyleLawCalculator from "../components/calculators/BoylesLawCalculator/BoylesLawCalculator";
 import CalorieCalculator from "../components/calculators/CalorieCalculator/CalorieCalculator";
+import CaloriesBurnCalculator from "../components/calculators/CaloriesBurnCalculator/CaloriesBurnCalculator";
+import CashBackCalculator from "../components/calculators/CashBackCalculator/CashBackCalculator";
+import CapacitanceCalculator from "../components/calculators/CapacitanceCalculator/CapacitanceCalculator";
+import CeilingFanSizeCalculator from "../components/calculators/CeilingFanSizeCalculator/CeilingFanSizeCalculator";
+import CholesterolRatioCalculator from "../components/calculators/CholesterolRatioCalculator/CholesterolRatioCalculator";
 import CompoundInterestCalculator from "../components/calculators/CompoundInterestCalculator/CompoundInterestCalculator";
 import ConcreteCalculator from "../components/calculators/ConcreteCalculator/ConcreteCalculator";
 import ConversionCalculator from "../components/calculators/ConversionCalculator/ConversionCalculator";
+import CurtainSizeCalculator from "../components/calculators/CurtainSizeCalculator/CurtainSizeCalculator";
+import DiabetesRiskCalculator from "../components/calculators/DiabetesRiskCalculator/DiabetesRiskCalculator";
 import DateCalculator from "../components/calculators/DateCalculator/DateCalculator";
 import DueDateCalculator from "../components/calculators/DueDateCalculator/DueDateCalculator";
+import DBmToWattsCalculator from "../components/calculators/DBmToWattsCalculator/DBmToWattsCalculator";
+import DilutionRatioCalculator from "../components/calculators/DilutionRatioCalculator/DilutionRatioCalculator";
+import ElectricFluxCalculator from "../components/calculators/ElectricFluxCalculator/ElectricFluxCalculator";
+import ElectricPotentialCalculator from "../components/calculators/ElectricPotentialCalculator/ElectricPotentialCalculator";
+import DBmToMilliwattsCalculator from "../components/calculators/DBmToMilliwattsCalculator/DBmToMilliwattsCalculator";
+import FactorialCalculator from "../components/calculators/FactorialCalculator/FactorialCalculator";
+import MilliwattsToDBmCalculator from "../components/calculators/MilliwattsToDBmCalculator/MilliwattsToDBmCalculator";
 import FinanceCalculator from "../components/calculators/FinanceCalculator/FinanceCalculator";
 import FractionCalculator from "../components/calculators/FractionCalculator/FractionCalculator";
 import GPACalculator from "../components/calculators/GPACalculator/GPACalculator";
+import GPMCalculator from "../components/calculators/GPMCalculator/GPMCalculator";
+import GravitationalForceCalculator from "../components/calculators/GravitationalForceCalculator/GravitationalForceCalculator";
 import GradeCalculator from "../components/calculators/GradeCalculator/GradeCalculator";
+import HookesLawCalculator from "../components/calculators/HookesLawCalculator/HookesLawCalculator";
 import HoursCalculator from "../components/calculators/HoursCalculator/HoursCalculator";
 import IdealWeightCalculator from "../components/calculators/IdealWeightCalculator/IdealWeightCalculator";
 import IncomeTaxCalculator from "../components/calculators/IncomeTaxCalculator/IncomeTaxCalculator";
@@ -28,6 +53,12 @@ import InterestCalculator from "../components/calculators/InterestCalculator/Int
 import InterestRateCalculator from "../components/calculators/InterestRateCalculator/InterestRateCalculator";
 import InvestmentCalculator from "../components/calculators/InvestmentCalculator/InvestmentCalculator";
 import LoanCalculator from "../components/calculators/LoanCalculator/LoanCalculator";
+import LoanEMICalculator from "../components/calculators/LoanEMICalculator/LoanEMICalculator";
+import MacronutrientCalculator from "../components/calculators/MacronutrientCalculator/MacronutrientCalculator";
+import MeanCalculator from "../components/calculators/MeanCalculator/MeanCalculator";
+import OhmsLawCalculator from "../components/calculators/OhmsLawCalculator/OhmsLawCalculator";
+import OrbitalSpeedCalculator from "../components/calculators/OrbitalSpeedCalculator/OrbitalSpeedCalculator";
+import ProjectileMotionCalculator from "../components/calculators/ProjectileMotionCalculator/ProjectileMotionCalculator";
 import MortgageCalculator from "../components/calculators/MortgageCalculator/MortgageCalculator";
 import PaceCalculator from "../components/calculators/PaceCalculator/PaceCalculator";
 import PasswordGenerator from "../components/calculators/PasswordGenerator/PasswordGenerator";
@@ -40,35 +71,75 @@ import PipeCostEstimator from "../components/calculators/PipeCostEstimator/PipeC
 import PregnancyCalculator from "../components/calculators/PregnancyCalculator/PregnancyCalculator";
 import PregnancyConceptionCalculator from "../components/calculators/PregnancyConceptionCalculator/PregnancyConceptionCalculator";
 import RandomNumberGenerator from "../components/calculators/RandomNumberGenerator/RandomNumberGenerator";
+import ReadingTimeCalculator from "../components/calculators/ReadingTimeCalculator/ReadingTimeCalculator";
 import RetirementCalculator from "../components/calculators/RetirementCalculator/RetirementCalculator";
 import SalaryCalculator from "../components/calculators/SalaryCalculator/SalaryCalculator";
+import SampleDistributionCalculator from "../components/calculators/SampleDistributionCalculator/SampleDistributionCalculator";
 import SalesTaxCalculator from "../components/calculators/SalesTaxCalculator/SalesTaxCalculator";
 import ScientificCalculator from "../components/calculators/ScientificCalculator/ScientificCalculator";
+import ScatterPlotMaker from "../components/calculators/ScatterPlotMaker/ScatterPlotMaker";
+import SavingsGoalCalculator from "../components/calculators/SavingsGoalCalculator/SavingsGoalCalculator";
+import SSECalculator from "../components/calculators/SSECalculator/SSECalculator";
 // import ScreenshotCalculatorPage from "./ScreenshotCalculatorPage";
 import StandardDeviationCalculator from "../components/calculators/StandardDeviationCalculator/StandardDeviationCalculator";
 import SubnetCalculator from "../components/calculators/SubnetCalculator/SubnetCalculator";
+import WaterIntakeCalculator from "../components/calculators/WaterIntakeCalculator/WaterIntakeCalculator";
+import WeightGainCalculator from "../components/calculators/WeightGainCalculator/WeightGainCalculator";
+import WeightLossCalculator from "../components/calculators/WeightLossCalculator/WeightLossCalculator";
+import VO2MaxCalculator from "../components/calculators/VO2MaxCalculator/VO2MaxCalculator";
 import TimeCalculator from "../components/calculators/TimeCalculator/TimeCalculator";
 import TriangleCalculator from "../components/calculators/TriangleCalculator/TriangleCalculator";
 import UnitConverter from "../components/calculators/UnitConverter/UnitConverter";
+import VATGSTCalculator from "../components/calculators/VATGSTCalculator/VATGSTCalculator";
+import VelocityCalculator from "../components/calculators/VelocityCalculator/VelocityCalculator";
+import VoltageDropCalculator from "../components/calculators/VoltageDropCalculator/VoltageDropCalculator";
+import WattsToDBmCalculator from "../components/calculators/WattsToDBmCalculator/WattsToDBmCalculator";
+import WaveSpeedCalculator from "../components/calculators/WaveSpeedCalculator/WaveSpeedCalculator";
+import WordsPerMinuteCalculator from "../components/calculators/WordsPerMinuteCalculator/WordsPerMinuteCalculator";
+import WorkPowerEnergyCalculator from "../components/calculators/WorkPowerEnergyCalculator/WorkPowerEnergyCalculator";
 import "./CalculatorPage.css";
 
 const calculatorComponents = {
   "age-calculator": AgeCalculator,
+  "activation-energy-calculator": ActivationEnergyCalculator,
+  "angle-of-deviation-calculator": AngleOfDeviationCalculator,
   "amortization-calculator": AmortizationCalculator,
+  "aspect-ratio-calculator": AspectRatioCalculator,
+  "average-time-calculator": AverageTimeCalculator,
+  "average-atomic-mass-calculator": AverageAtomicMassCalculator,
   "auto-loan-calculator": AutoLoanCalculator,
   "bmi-calculator": BMICalculator,
   "bmr-calculator": BMRCalculator,
+  "beta-calculator": BetaCalculator,
+  "blood-pressure-calculator": BloodPressureCalculator,
   "body-fat-calculator": BodyFatCalculator,
+  "boyles-law-calculator": BoyleLawCalculator,
   "calorie-calculator": CalorieCalculator,
+  "calories-burn-calculator": CaloriesBurnCalculator,
+  "cash-back-calculator": CashBackCalculator,
+  "capacitance-calculator": CapacitanceCalculator,
+  "ceiling-fan-size-calculator": CeilingFanSizeCalculator,
+  "cholesterol-ratio-calculator": CholesterolRatioCalculator,
   "compound-interest-calculator": CompoundInterestCalculator,
   "concrete-calculator": ConcreteCalculator,
   "conversion-calculator": ConversionCalculator,
+  "curtain-size-calculator": CurtainSizeCalculator,
   "date-calculator": DateCalculator,
   "due-date-calculator": DueDateCalculator,
+  "diabetes-risk-calculator": DiabetesRiskCalculator,
+  "dbm-to-watts-calculator": DBmToWattsCalculator,
+  "dbm-to-milliwatts-calculator": DBmToMilliwattsCalculator,
+  "dilution-ratio-calculator": DilutionRatioCalculator,
+  "electric-flux-calculator": ElectricFluxCalculator,
+  "electric-potential-calculator": ElectricPotentialCalculator,
+  "factorial-calculator": FactorialCalculator,
   "finance-calculator": FinanceCalculator,
   "fraction-calculator": FractionCalculator,
+  "gravitational-force-calculator": GravitationalForceCalculator,
+  "gpm-calculator": GPMCalculator,
   "gpa-calculator": GPACalculator,
   "grade-calculator": GradeCalculator,
+  "hookes-law-calculator": HookesLawCalculator,
   "hours-calculator": HoursCalculator,
   "ideal-weight-calculator": IdealWeightCalculator,
   "income-tax-calculator": IncomeTaxCalculator,
@@ -77,11 +148,18 @@ const calculatorComponents = {
   "interest-rate-calculator": InterestRateCalculator,
   "investment-calculator": InvestmentCalculator,
   "loan-calculator": LoanCalculator,
+  "loan-emi-calculator": LoanEMICalculator,
+  "macronutrient-calculator": MacronutrientCalculator,
+  "mean-calculator": MeanCalculator,
+  "milliwatts-to-dbm-calculator": MilliwattsToDBmCalculator,
   "mortgage-calculator": MortgageCalculator,
+  "ohms-law-calculator": OhmsLawCalculator,
+  "orbital-speed-calculator": OrbitalSpeedCalculator,
   "pace-calculator": PaceCalculator,
   "password-generator": PasswordGenerator,
   "payment-calculator": PaymentCalculator,
   "percentage-calculator": PercentageCalculator,
+  "projectile-motion-calculator": ProjectileMotionCalculator,
   "pipe-weight-calculator": PipeWeightCalculator,
   "pipe-volume-calculator": PipeVolumeCalculator,
   "pipe-schedule-lookup": PipeScheduleLookup,
@@ -89,9 +167,14 @@ const calculatorComponents = {
   "pregnancy-calculator": PregnancyCalculator,
   "pregnancy-conception-calculator": PregnancyConceptionCalculator,
   "random-number-generator": RandomNumberGenerator,
+  "reading-time-calculator": ReadingTimeCalculator,
   "retirement-calculator": RetirementCalculator,
   "salary-calculator": SalaryCalculator,
+  "sample-distribution-calculator": SampleDistributionCalculator,
   "sales-tax-calculator": SalesTaxCalculator,
+  "scatter-plot-maker": ScatterPlotMaker,
+  "savings-goal-calculator": SavingsGoalCalculator,
+  "sse-calculator": SSECalculator,
   "scientific-calculator": ScientificCalculator,
   // "screenshot-calculator": ScreenshotCalculatorPage,
   "standard-deviation-calculator": StandardDeviationCalculator,
@@ -99,6 +182,17 @@ const calculatorComponents = {
   "time-calculator": TimeCalculator,
   "triangle-calculator": TriangleCalculator,
   "unit-converter": UnitConverter,
+  "vat-gst-calculator": VATGSTCalculator,
+  "velocity-calculator": VelocityCalculator,
+  "voltage-drop-calculator": VoltageDropCalculator,
+  "words-per-minute-calculator": WordsPerMinuteCalculator,
+  "vo2-max-calculator": VO2MaxCalculator,
+  "water-intake-calculator": WaterIntakeCalculator,
+  "weight-gain-calculator": WeightGainCalculator,
+  "weight-loss-calculator": WeightLossCalculator,
+  "watts-to-dbm-calculator": WattsToDBmCalculator,
+  "wave-speed-calculator": WaveSpeedCalculator,
+  "work-power-energy-calculator": WorkPowerEnergyCalculator,
 };
 
 const getIconUrl = (iconPath) => {
@@ -213,6 +307,17 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
     state: "idle",
     message: "",
   });
+  const [sidebarSectionsOpen, setSidebarSectionsOpen] = useState({
+    related: true,
+    categories: true,
+  });
+
+  const toggleSidebarSection = (section) => {
+    setSidebarSectionsOpen((current) => ({
+      ...current,
+      [section]: !current[section],
+    }));
+  };
 
   const handleFeedbackChange = (event) => {
     const { name, value } = event.target;
@@ -516,36 +621,74 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
         <aside className="calculator-page__sidebar">
           {relatedCalculators.length > 0 && (
             <section className="calculator-page__sidebar-section">
-              <h2>Related Calculators</h2>
-              <ul>
-                {relatedCalculators.map((related) => (
-                  <li key={related.path || related.slug}>
-                    <Link to={getCalculatorUrl(related)}>
-                      {related.name || related.title || related.slug}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="calculator-page__sidebar-section-header">
+                <h2 id="related-calculators-heading">Related Calculators</h2>
+                <button
+                  type="button"
+                  className="calculator-page__sidebar-toggle"
+                  aria-expanded={sidebarSectionsOpen.related}
+                  aria-controls="related-calculators-list"
+                  aria-label={`${sidebarSectionsOpen.related ? "Collapse" : "Expand"} related calculators`}
+                  onClick={() => toggleSidebarSection("related")}
+                >
+                  {sidebarSectionsOpen.related ? "−" : "+"}
+                </button>
+              </div>
+              <div
+                className={`calculator-page__sidebar-section-content${sidebarSectionsOpen.related ? "" : " is-collapsed"}`}
+                aria-hidden={!sidebarSectionsOpen.related}
+              >
+                <div className="calculator-page__sidebar-section-inner">
+                  <ul id="related-calculators-list">
+                    {relatedCalculators.map((related) => (
+                      <li key={related.path || related.slug}>
+                        <Link to={getCalculatorUrl(related)}>
+                          {related.name || related.title || related.slug}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </section>
           )}
 
           <section className="calculator-page__sidebar-section">
-            <h2>Categories</h2>
-            <ul className="calculator-page__category-list">
-              {calculatorsData.map((category) => (
-                <li
-                  key={category.slug}
-                  className={category.slug === currentCategory?.slug ? "active" : ""}
-                >
-                  <Link to={`/${category.slug}`}>
-                    {category.icon && (
-                      <img src={getIconUrl(category.icon)} alt="" />
-                    )}
-                    <span>{category.title || category.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="calculator-page__sidebar-section-header">
+              <h2 id="calculator-categories-heading">Categories</h2>
+              <button
+                type="button"
+                className="calculator-page__sidebar-toggle"
+                aria-expanded={sidebarSectionsOpen.categories}
+                aria-controls="calculator-categories-list"
+                aria-label={`${sidebarSectionsOpen.categories ? "Collapse" : "Expand"} categories`}
+                onClick={() => toggleSidebarSection("categories")}
+              >
+                {sidebarSectionsOpen.categories ? "−" : "+"}
+              </button>
+            </div>
+            <div
+              className={`calculator-page__sidebar-section-content${sidebarSectionsOpen.categories ? "" : " is-collapsed"}`}
+              aria-hidden={!sidebarSectionsOpen.categories}
+            >
+              <div className="calculator-page__sidebar-section-inner">
+                <ul id="calculator-categories-list" className="calculator-page__category-list">
+                  {calculatorsData.map((category) => (
+                    <li
+                      key={category.slug}
+                      className={category.slug === currentCategory?.slug ? "active" : ""}
+                    >
+                      <Link to={`/${category.slug}`}>
+                        {category.icon && (
+                          <img src={getIconUrl(category.icon)} alt="" />
+                        )}
+                        <span>{category.title || category.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
         </aside>
       </div>

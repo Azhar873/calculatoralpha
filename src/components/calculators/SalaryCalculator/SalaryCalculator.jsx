@@ -1,141 +1,333 @@
-import { useState, useEffect } from 'react'
-import styles from './SalaryCalculator.module.scss'
+import { useState } from "react";
+import styles from "./SalaryCalculator.module.scss";
+
+const periodsPerYear = {
+  hourly: 2080,
+  daily: 260,
+  weekly: 52,
+  biweekly: 26,
+  monthly: 12,
+  annual: 1,
+};
+
+const periodLabels = {
+  hourly: "hour",
+  daily: "day",
+  weekly: "week",
+  biweekly: "two weeks",
+  monthly: "month",
+  annual: "year",
+};
+
+const currencyOptions = [
+  { code: "USD", name: "US Dollar" },
+  { code: "PKR", name: "Pakistani Rupee" },
+  { code: "INR", name: "Indian Rupee" },
+  { code: "GBP", name: "British Pound" },
+  { code: "EUR", name: "Euro" },
+  { code: "CAD", name: "Canadian Dollar" },
+  { code: "AUD", name: "Australian Dollar" },
+];
 
 const SalaryCalculator = () => {
-    const [amount, setAmount] = useState('')
-    const [frequency, setFrequency] = useState('annual')
-    const [results, setResults] = useState(null)
+  const [grossSalary, setGrossSalary] = useState("");
+  const [frequency, setFrequency] = useState("monthly");
+  const [currency, setCurrency] = useState("USD");
+  const [incomeTaxRate, setIncomeTaxRate] = useState("");
+  const [socialSecurityRate, setSocialSecurityRate] = useState("");
+  const [healthInsurance, setHealthInsurance] = useState("");
+  const [pensionContribution, setPensionContribution] = useState("");
+  const [bonuses, setBonuses] = useState("");
+  const [overtimePay, setOvertimePay] = useState("");
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
 
-    // Constants for calculation (assuming 40 hour work week, 52 weeks/year)
-    const HOURS_PER_WEEK = 40
-    const WEEKS_PER_YEAR = 52
-    const DAYS_PER_WEEK = 5
-    const MONTHS_PER_YEAR = 12
+  const updateInput = (setter) => (event) => {
+    setter(event.target.value);
+    setResult(null);
+    setError("");
+  };
 
-    useEffect(() => {
-        calculateSalary()
-    }, [amount, frequency])
+  const calculateSalary = (event) => {
+    event.preventDefault();
 
-    const calculateSalary = () => {
-        const val = parseFloat(amount)
-        if (isNaN(val) || val < 0) {
-            setResults(null)
-            return
-        }
+    const gross = Number(grossSalary);
+    const taxRate = Number(incomeTaxRate || 0);
+    const socialRate = Number(socialSecurityRate || 0);
+    const health = Number(healthInsurance || 0);
+    const pension = Number(pensionContribution || 0);
+    const bonus = Number(bonuses || 0);
+    const overtime = Number(overtimePay || 0);
+    const numericValues = [gross, taxRate, socialRate, health, pension, bonus, overtime];
 
-        let annual = 0
-
-        // Convert input to annual first
-        switch (frequency) {
-            case 'hourly':
-                annual = val * HOURS_PER_WEEK * WEEKS_PER_YEAR
-                break
-            case 'daily':
-                annual = val * DAYS_PER_WEEK * WEEKS_PER_YEAR
-                break
-            case 'weekly':
-                annual = val * WEEKS_PER_YEAR
-                break
-            case 'biweekly':
-                annual = val * (WEEKS_PER_YEAR / 2)
-                break
-            case 'monthly':
-                annual = val * MONTHS_PER_YEAR
-                break
-            case 'annual':
-                annual = val
-                break
-            default:
-                annual = 0
-        }
-
-        // Calculate all other frequencies from annual
-        setResults({
-            hourly: annual / WEEKS_PER_YEAR / HOURS_PER_WEEK,
-            daily: annual / WEEKS_PER_YEAR / DAYS_PER_WEEK,
-            weekly: annual / WEEKS_PER_YEAR,
-            biweekly: annual / (WEEKS_PER_YEAR / 2),
-            monthly: annual / MONTHS_PER_YEAR,
-            annual: annual
-        })
+    if (
+      grossSalary.trim() === "" ||
+      numericValues.some((value) => !Number.isFinite(value) || value < 0) ||
+      taxRate > 100 ||
+      socialRate > 100
+    ) {
+      setError(
+        "Enter a gross salary and valid non-negative amounts. Deduction rates must be between 0% and 100%.",
+      );
+      setResult(null);
+      return;
     }
 
-    const formatCurrency = (val) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        }).format(val)
+    const totalEarnings = gross + bonus + overtime;
+    const incomeTax = totalEarnings * (taxRate / 100);
+    const socialSecurity = totalEarnings * (socialRate / 100);
+    const totalDeductions = incomeTax + socialSecurity + health + pension;
+    const netSalary = totalEarnings - totalDeductions;
+    const annualNetSalary = netSalary * periodsPerYear[frequency];
+
+    if (
+      !Number.isFinite(totalEarnings) ||
+      !Number.isFinite(totalDeductions) ||
+      !Number.isFinite(annualNetSalary)
+    ) {
+      setError("The entered amounts are too large to calculate.");
+      setResult(null);
+      return;
     }
 
-    return (
-        <div className={styles.salaryCalculatorContainer}>
-            <div className={styles.salaryCalculator}>
-                <div className={styles.header}>
-                    <h1>Salary Calculator</h1>
-                    <p>Convert your salary across different time periods</p>
-                </div>
+    if (totalDeductions > totalEarnings) {
+      setError("Total deductions cannot exceed total earnings.");
+      setResult(null);
+      return;
+    }
 
-                <div className={styles.inputGroup}>
-                    <label>Salary Amount</label>
-                    <input
-                        type="number"
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                        placeholder="e.g. 50000"
-                        min="0"
-                    />
-                </div>
+    setError("");
+    setResult({
+      grossSalary: gross,
+      totalEarnings,
+      bonuses: bonus,
+      overtimePay: overtime,
+      incomeTax,
+      socialSecurity,
+      healthInsurance: health,
+      pensionContribution: pension,
+      totalDeductions,
+      netSalary,
+      annualNetSalary,
+    });
+  };
 
-                <div className={styles.inputGroup}>
-                    <label>Frequency</label>
-                    <select
-                        value={frequency}
-                        onChange={(e) => setFrequency(e.target.value)}
-                    >
-                        <option value="hourly">Hourly</option>
-                        <option value="daily">Daily</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="biweekly">Bi-Weekly</option>
-                        <option value="monthly">Monthly</option>
-                        <option value="annual">Annual</option>
-                    </select>
-                </div>
+  const formatCurrency = (amount) =>
+    new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 2,
+    }).format(amount);
 
-                {results && (
-                    <div className={styles.results}>
-                        <h3>Your Salary Breakdown</h3>
-
-                        <div className={styles.resultRow}>
-                            <span>Hourly</span>
-                            <span>{formatCurrency(results.hourly)}</span>
-                        </div>
-                        <div className={styles.resultRow}>
-                            <span>Daily</span>
-                            <span>{formatCurrency(results.daily)}</span>
-                        </div>
-                        <div className={styles.resultRow}>
-                            <span>Weekly</span>
-                            <span>{formatCurrency(results.weekly)}</span>
-                        </div>
-                        <div className={styles.resultRow}>
-                            <span>Bi-Weekly</span>
-                            <span>{formatCurrency(results.biweekly)}</span>
-                        </div>
-                        <div className={styles.resultRow}>
-                            <span>Monthly</span>
-                            <span>{formatCurrency(results.monthly)}</span>
-                        </div>
-                        <div className={styles.resultRow}>
-                            <span>Annual</span>
-                            <span>{formatCurrency(results.annual)}</span>
-                        </div>
-                    </div>
-                )}
-            </div>
+  return (
+    <div className={styles.salaryCalculatorContainer}>
+      <form className={styles.salaryCalculator} onSubmit={calculateSalary} noValidate>
+        <div className={styles.header}>
+          <h1>Salary Calculator</h1>
+          <p>Estimate your take-home pay after deductions</p>
         </div>
-    )
-}
 
-export default SalaryCalculator
+        <section className={styles.formSection} aria-labelledby="salary-details-title">
+          <h2 id="salary-details-title">Salary Details</h2>
+          <div className={styles.formGrid}>
+            <div className={styles.inputGroup}>
+              <label htmlFor="gross-salary">Gross Salary</label>
+              <div className={styles.salaryInput}>
+                <input
+                  id="gross-salary"
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputMode="decimal"
+                  value={grossSalary}
+                  onChange={updateInput(setGrossSalary)}
+                  placeholder="Enter gross salary"
+                />
+                <select
+                  value={currency}
+                  onChange={updateInput(setCurrency)}
+                  aria-label="Currency"
+                >
+                  {currencyOptions.map((option) => (
+                    <option key={option.code} value={option.code}>
+                      {option.code}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label htmlFor="payment-frequency">Payment Frequency</label>
+              <select
+                id="payment-frequency"
+                value={frequency}
+                onChange={updateInput(setFrequency)}
+              >
+                <option value="hourly">Hourly</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="biweekly">Bi-weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annually</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.formSection} aria-labelledby="deductions-title">
+          <h2 id="deductions-title">Deductions</h2>
+          <div className={styles.formGrid}>
+            <div className={styles.inputGroup}>
+              <label htmlFor="income-tax">Income Tax (%)</label>
+              <input
+                id="income-tax"
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                inputMode="decimal"
+                value={incomeTaxRate}
+                onChange={updateInput(setIncomeTaxRate)}
+                placeholder="Enter tax percentage"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label htmlFor="social-security">Social Security (%)</label>
+              <input
+                id="social-security"
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                inputMode="decimal"
+                value={socialSecurityRate}
+                onChange={updateInput(setSocialSecurityRate)}
+                placeholder="Enter social security percentage"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label htmlFor="health-insurance">Health Insurance</label>
+              <input
+                id="health-insurance"
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={healthInsurance}
+                onChange={updateInput(setHealthInsurance)}
+                placeholder="Enter amount"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label htmlFor="pension-contribution">Pension Contribution</label>
+              <input
+                id="pension-contribution"
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={pensionContribution}
+                onChange={updateInput(setPensionContribution)}
+                placeholder="Enter amount"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.formSection} aria-labelledby="earnings-title">
+          <h2 id="earnings-title">Additional Earnings</h2>
+          <div className={styles.formGrid}>
+            <div className={styles.inputGroup}>
+              <label htmlFor="bonuses">Bonuses</label>
+              <input
+                id="bonuses"
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={bonuses}
+                onChange={updateInput(setBonuses)}
+                placeholder="Enter bonuses"
+              />
+            </div>
+
+            <div className={styles.inputGroup}>
+              <label htmlFor="overtime-pay">Overtime Pay</label>
+              <input
+                id="overtime-pay"
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={overtimePay}
+                onChange={updateInput(setOvertimePay)}
+                placeholder="Enter overtime pay"
+              />
+            </div>
+          </div>
+        </section>
+
+        {error && <p className={styles.error} role="alert">{error}</p>}
+
+        <button className={styles.calculateBtn} type="submit">
+          Calculate Salary
+        </button>
+
+        {result && (
+          <section className={styles.results} aria-live="polite">
+            <div className={styles.netSalary}>
+              <span>Net Salary per {periodLabels[frequency]}</span>
+              <strong>{formatCurrency(result.netSalary)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Gross Salary</span>
+              <strong>{formatCurrency(result.grossSalary)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Total Earnings</span>
+              <strong>{formatCurrency(result.totalEarnings)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Bonuses</span>
+              <strong>{formatCurrency(result.bonuses)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Overtime Pay</span>
+              <strong>{formatCurrency(result.overtimePay)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Income Tax</span>
+              <strong>{formatCurrency(result.incomeTax)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Social Security</span>
+              <strong>{formatCurrency(result.socialSecurity)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Health Insurance</span>
+              <strong>{formatCurrency(result.healthInsurance)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Pension Contribution</span>
+              <strong>{formatCurrency(result.pensionContribution)}</strong>
+            </div>
+            <div className={styles.resultRow}>
+              <span>Total Deductions</span>
+              <strong>{formatCurrency(result.totalDeductions)}</strong>
+            </div>
+            <div className={styles.annualResult}>
+              <span>Estimated Annual Net Salary</span>
+              <strong>{formatCurrency(result.annualNetSalary)}</strong>
+            </div>
+          </section>
+        )}
+      </form>
+    </div>
+  );
+};
+
+export default SalaryCalculator;
