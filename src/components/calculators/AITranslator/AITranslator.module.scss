@@ -1,0 +1,371 @@
+.translator {
+  max-width: 100%;
+}
+
+.pageHeader {
+  margin-bottom: 12px;
+
+  h1 {
+    margin: 0 0 4px;
+    background: var(--primary-gradient);
+    background-clip: text;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+    line-height: 1.5;
+  }
+}
+
+.panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.languageRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.languageSelect {
+  display: block;
+  min-width: 0;
+
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+    }
+  }
+}
+
+.swapButton {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: rotate(180deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 3px;
+  }
+}
+
+.translationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.pane {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.textArea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 230px;
+  padding: 16px 16px 62px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    box-shadow: inset 0 0 0 1px var(--accent-purple);
+  }
+}
+
+.outputArea {
+  padding-bottom: 62px;
+}
+
+.paneFooter {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.toolButton {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    border-color: var(--border-color-hover);
+    background: var(--bg-tertiary);
+    color: var(--accent-purple);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.listening {
+  background: var(--accent-purple);
+  color: #ffffff;
+}
+
+.wordCount {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.fileInput,
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  button {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--bg-tertiary);
+      color: var(--accent-purple);
+    }
+  }
+}
+
+.privacyNote {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.translateButton {
+  display: inline-flex;
+  width: min(150px, 100%);
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 18px;
+  background: var(--primary-gradient);
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.clearButton {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--border-color-hover);
+    background: #ffffff;
+    color: var(--accent-purple);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 2px;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .translationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .textArea {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .languageRow {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .languageSelect select {
+    min-height: 40px;
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .swapButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  .textArea {
+    min-height: 170px;
+    padding: 14px 12px 58px;
+  }
+
+  .paneFooter {
+    right: 8px;
+    left: 8px;
+  }
+
+  .tools {
+    gap: 5px;
+  }
+
+  .toolButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wordCount {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .swapButton,
+  .toolButton,
+  .clearButton {
+    transition: none;
+  }
+}

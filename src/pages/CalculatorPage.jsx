@@ -4,9 +4,13 @@ import SEO from "../components/SEO/SEO";
 import NotFound from "./NotFound";
 import { useCalculators } from "../context/CalculatorsContext";
 import { submitContactForm } from "../services/api";
+import { loadMathJax } from "../services/mathJax";
 import AgeCalculator from "../components/calculators/AgeCalculator/AgeCalculator";
 import ActivationEnergyCalculator from "../components/calculators/ActivationEnergyCalculator/ActivationEnergyCalculator";
 import AngleOfDeviationCalculator from "../components/calculators/AngleOfDeviationCalculator/AngleOfDeviationCalculator";
+import AIChatAssistant from "../components/calculators/AIChatAssistant/AIChatAssistant";
+import AITranslator from "../components/calculators/AITranslator/AITranslator";
+import AIQuestionGenerator from "../components/calculators/AIQuestionGenerator/AIQuestionGenerator";
 import AmortizationCalculator from "../components/calculators/AmortizationCalculator/AmortizationCalculator";
 import AspectRatioCalculator from "../components/calculators/AspectRatioCalculator/AspectRatioCalculator";
 import AverageTimeCalculator from "../components/calculators/AverageTimeCalculator/AverageTimeCalculator";
@@ -100,6 +104,9 @@ import WorkPowerEnergyCalculator from "../components/calculators/WorkPowerEnergy
 import "./CalculatorPage.css";
 
 const calculatorComponents = {
+  "chat-with-ai": AIChatAssistant,
+  "ai-translator": AITranslator,
+  "ai-question-generator": AIQuestionGenerator,
   "age-calculator": AgeCalculator,
   "activation-energy-calculator": ActivationEnergyCalculator,
   "angle-of-deviation-calculator": AngleOfDeviationCalculator,
@@ -210,38 +217,6 @@ const getIconUrl = (iconPath) => {
   }
 
   return `${baseUrl}/uploads/icons/${iconPath}`;
-};
-
-let mathJaxPromise;
-
-const loadMathJax = () => {
-  if (window.MathJax?.typesetPromise) {
-    return Promise.resolve(window.MathJax);
-  }
-  if (mathJaxPromise) return mathJaxPromise;
-
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-    },
-    startup: { typeset: false },
-  };
-
-  mathJaxPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js";
-    script.async = true;
-    script.onload = () => resolve(window.MathJax);
-    script.onerror = () => {
-      mathJaxPromise = null;
-      script.remove();
-      reject(new Error("Unable to load MathJax"));
-    };
-    document.head.appendChild(script);
-  });
-
-  return mathJaxPromise;
 };
 
 const createDescriptionContent = (description = "", renderMath = false) => {

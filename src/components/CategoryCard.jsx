@@ -22,8 +22,9 @@ function CategoryCard({ slug, title, icon, calculators, gradient }) {
     return `${baseUrl}/uploads/icons/${iconPath}`;
   };
 
-  // Generate CSS filter from gradient color
-  const iconFilter = gradient ? hexToCSSFilter(gradient).filter : "none";
+  const filterColor =
+    typeof gradient === "string" ? gradient.match(/#[\da-f]{6}\b/i)?.[0] : null;
+  const iconFilter = filterColor ? hexToCSSFilter(filterColor).filter : "none";
 
   return (
     <div

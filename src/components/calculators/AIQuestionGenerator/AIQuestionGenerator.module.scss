@@ -1,0 +1,358 @@
+.generator {
+  max-width: 100%;
+}
+
+.pageHeader {
+  margin-bottom: 12px;
+
+  h1 {
+    margin: 0 0 4px;
+    background: var(--primary-gradient);
+    background-clip: text;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+    line-height: 1.5;
+  }
+}
+
+.panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.panelTop {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.exampleButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--border-color-hover);
+    background: #ffffff;
+    color: var(--accent-purple);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.sourceInput {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 230px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+  }
+}
+
+.sourceFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -52px;
+  position: relative;
+  padding: 0 12px 12px;
+  pointer-events: none;
+}
+
+.uploadButtons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.uploadButton {
+  display: inline-flex;
+  width: 42px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  color: var(--accent-purple);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-tertiary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 2px;
+  }
+}
+
+.fileInput,
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.characterCount {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 13px;
+
+  > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  img {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  button {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+
+  > div {
+    min-width: 0;
+    margin: 0;
+
+    > label {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    select {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 11px;
+    }
+  }
+}
+
+.generateRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.privacyNote {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.generateButton {
+  display: inline-flex;
+  width: min(220px, 100%);
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: var(--primary-gradient);
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.results {
+  margin-top: 24px;
+
+  > h2 {
+    margin-bottom: 4px;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+  }
+}
+
+.reviewNote {
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.questionCard {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+
+  h3 {
+    // display: flex;
+    // gap: 10px;
+    margin: 0 0 14px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.5;
+
+    span {
+      flex: 0 0 auto;
+      color: var(--accent-purple);
+    }
+  }
+}
+
+.answerOptions {
+  display: grid;
+  gap: 8px;
+  // padding-left: 32px;
+  color: var(--text-secondary);
+
+  li {
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+  }
+
+  .correctOption {
+    border-color: #86d4a0;
+    background: #effaf2;
+    color: #166534;
+  }
+
+  strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+  }
+}
+
+.explanation {
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .optionsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sourceInput {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .optionsGrid {
+    gap: 12px;
+  }
+
+  .optionsGrid > div > label {
+    font-size: 13px;
+  }
+
+  .questionCard {
+    padding: 14px;
+  }
+
+  .questionCard h3 {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
