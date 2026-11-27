@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import {
@@ -233,7 +234,7 @@ function AIChatAssistant() {
     <div className={sharedStyles.container}>
       <div className={`${sharedStyles.calculator} ${styles.chatAssistant}`}>
         <header className={messages.length ? styles.compactHeader : styles.heroHeader}>
-          <h1>Chat with AI for Answers, Ideas &amp; Problem Solution</h1>
+          <CalculatorPageHeading>Chat with AI for Answers, Ideas &amp; Problem Solution</CalculatorPageHeading>
           <p>Ask me anything and I&apos;ll help you find the answers.</p>
         </header>
 

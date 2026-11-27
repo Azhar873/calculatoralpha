@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./SavingsGoalCalculator.module.scss";
 
@@ -104,7 +105,7 @@ const SavingsGoalCalculator = () => {
         noValidate
       >
         <div className={styles.header}>
-          <h1>Savings Goal Calculator</h1>
+          <CalculatorPageHeading>Savings Goal Calculator</CalculatorPageHeading>
           <p>Calculate the monthly savings needed to reach your goal</p>
         </div>
 

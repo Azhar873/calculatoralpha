@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './PaceCalculator.module.scss'
 
@@ -91,7 +92,7 @@ const PaceCalculator = () => {
         <div className={styles.paceCalculatorContainer}>
             <div className={styles.paceCalculator}>
                 <div className={styles.header}>
-                    <h1>Running Pace Calculator</h1>
+                    <CalculatorPageHeading>Running Pace Calculator</CalculatorPageHeading>
                     <p>Track your performance and plan your race</p>
                 </div>
 

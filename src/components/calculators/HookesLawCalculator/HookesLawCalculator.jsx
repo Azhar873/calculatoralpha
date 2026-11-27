@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -57,7 +58,7 @@ const HookesLawCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Hooke&apos;s Law Calculator</h1>
+          <CalculatorPageHeading>Hooke&apos;s Law Calculator</CalculatorPageHeading>
           <p>Calculate a spring&apos;s restoring force and stored potential energy</p>
         </div>
         <div className={styles.inputGroup}>

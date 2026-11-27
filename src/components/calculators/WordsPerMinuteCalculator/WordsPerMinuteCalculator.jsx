@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -47,7 +48,7 @@ const WordsPerMinuteCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Words Per Minute Calculator</h1>
+          <CalculatorPageHeading>Words Per Minute Calculator</CalculatorPageHeading>
           <p>Calculate typing speed and accuracy from a timed test</p>
         </div>
         <div className={styles.inputGroup}>

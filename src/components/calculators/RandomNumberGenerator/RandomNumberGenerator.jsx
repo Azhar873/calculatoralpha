@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import React, { useState } from 'react';
 import styles from './RandomNumberGenerator.module.scss';
 
@@ -31,7 +32,7 @@ const RandomNumberGenerator = () => {
     return (
         <div className={styles.Numbercontainer}>
             <div className={styles.container}>
-                <h1>Random Number Generator</h1>
+                <CalculatorPageHeading>Random Number Generator</CalculatorPageHeading>
 
                 <div className={styles.controls}>
                     <div className={styles.inputGroup}>

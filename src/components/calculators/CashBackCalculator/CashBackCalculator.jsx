@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./CashBackCalculator.module.scss";
 
@@ -55,7 +56,7 @@ const CashBackCalculator = () => {
     <div className={styles.cashBackCalculatorContainer}>
       <div className={styles.cashBackCalculator}>
         <div className={styles.header}>
-          <h1>Cash Back Calculator</h1>
+          <CalculatorPageHeading>Cash Back Calculator</CalculatorPageHeading>
           <p>Calculate the cash back earned on your purchase</p>
         </div>
 

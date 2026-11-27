@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import React, { useState, useEffect } from 'react';
 import styles from './ConversionCalculator.module.scss';
 
@@ -85,7 +86,7 @@ const ConversionCalculator = () => {
         <div className={styles.conversionCalculatorContainer}>
             <div className={styles.conversionCalculator}>
                 <div className={styles.header}>
-                    <h1>Unit Converter</h1>
+                    <CalculatorPageHeading>Unit Converter</CalculatorPageHeading>
                     <p>Fast and accurate unit conversion across multiple categories</p>
                 </div>
 

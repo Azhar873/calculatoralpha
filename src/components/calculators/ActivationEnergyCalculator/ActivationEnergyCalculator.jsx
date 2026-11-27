@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./ActivationEnergyCalculator.module.scss";
 
@@ -109,7 +110,7 @@ const ActivationEnergyCalculator = () => {
         noValidate
       >
         <div className={styles.header}>
-          <h1>Activation Energy Calculator</h1>
+          <CalculatorPageHeading>Activation Energy Calculator</CalculatorPageHeading>
           <p>Calculate activation energy using Eₐ = −RT ln(k/A)</p>
         </div>
 

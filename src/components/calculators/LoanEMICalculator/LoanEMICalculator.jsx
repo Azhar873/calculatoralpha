@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./LoanEMICalculator.module.scss";
 
@@ -78,7 +79,7 @@ const LoanEMICalculator = () => {
     <div className={styles.loanEMICalculatorContainer}>
       <form className={styles.loanEMICalculator} onSubmit={calculateEMI} noValidate>
         <div className={styles.header}>
-          <h1>Loan EMI Calculator</h1>
+          <CalculatorPageHeading>Loan EMI Calculator</CalculatorPageHeading>
           <p>Calculate your monthly loan payments</p>
         </div>
 

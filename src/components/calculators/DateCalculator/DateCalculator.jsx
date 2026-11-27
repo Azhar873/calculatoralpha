@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from './DateCalculator.module.scss';
 
@@ -84,7 +85,7 @@ const DateCalculator = () => {
         <div className={styles.dateCalculatorContainer}>
             <div className={styles.dateCalculator}>
                 <div className={styles.header}>
-                    <h1>Date Calculator</h1>
+                    <CalculatorPageHeading>Date Calculator</CalculatorPageHeading>
                     <p>Calculate difference between dates or add/subtract time from a date</p>
                 </div>
                 <div className={styles.tabs}>

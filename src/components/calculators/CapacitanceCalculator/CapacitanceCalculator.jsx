@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./CapacitanceCalculator.module.scss";
 
@@ -89,7 +90,7 @@ const CapacitanceCalculator = () => {
         noValidate
       >
         <div className={styles.header}>
-          <h1>Capacitance Calculator</h1>
+          <CalculatorPageHeading>Capacitance Calculator</CalculatorPageHeading>
           <p>Calculate capacitance using C = εA / s</p>
         </div>
 

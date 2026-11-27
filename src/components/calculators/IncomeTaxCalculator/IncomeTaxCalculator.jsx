@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './IncomeTaxCalculator.module.scss'
 
@@ -52,7 +53,7 @@ const IncomeTaxCalculator = () => {
         <div className={styles.incomeTaxCalculatorContainer}>
             <div className={styles.incomeTaxCalculator}>
                 <div className={styles.header}>
-                    <h1>Income Tax Calculator</h1>
+                    <CalculatorPageHeading>Income Tax Calculator</CalculatorPageHeading>
                     <p>Estimate your annual income tax</p>
                 </div>
 

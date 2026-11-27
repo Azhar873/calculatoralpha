@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -61,7 +62,7 @@ const GravitationalForceCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Gravitational Force Calculator</h1>
+          <CalculatorPageHeading>Gravitational Force Calculator</CalculatorPageHeading>
           <p>Calculate the force between two objects using Newton&apos;s law of gravitation</p>
         </div>
         <div className={styles.inputGroup}>

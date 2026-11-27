@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './IdealWeightCalculator.module.scss'
 
@@ -82,7 +83,7 @@ const IdealWeightCalculator = () => {
         <div className={styles.idealWeightCalculatorContainer}>
             <div className={styles.idealWeightCalculator}>
                 <div className={styles.header}>
-                    <h1>Ideal Weight Calculator</h1>
+                    <CalculatorPageHeading>Ideal Weight Calculator</CalculatorPageHeading>
                     <p>Find your ideal weight using multiple popular formulas</p>
                 </div>
 

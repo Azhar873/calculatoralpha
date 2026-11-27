@@ -1,7 +1,8 @@
 .gradeCalculatorContainer {
+    box-sizing: border-box;
     display: flex;
-    // justify-content: center;
-    // padding: 20px;
+    width: 100%;
+    min-width: 0;
     background: #ffffff;
     border-radius: 20px;
     padding: 32px;
@@ -13,6 +14,7 @@
     // box-shadow: var(--shadow-xl);
     width: 100%;
     max-width: 500px;
+    min-width: 0;
     color: var(--text-primary);
     margin: 0 auto;
 
@@ -49,7 +51,8 @@
 
     .courseRow {
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr 40px;
+        min-width: 0;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
         gap: 1rem;
         align-items: end;
         background: var(--bg-secondary);
@@ -79,6 +82,7 @@
 
     .inputGroup {
         display: flex;
+        min-width: 0;
         flex-direction: column;
         gap: 0.6rem;
 
@@ -91,7 +95,9 @@
 
         input,
         select {
+            box-sizing: border-box;
             width: 100%;
+            min-width: 0;
             padding: 0.8rem 1rem;
             border: 2px solid var(--border-color);
             border-radius: 12px;
@@ -114,7 +120,9 @@
     }
 
     .removeBtn {
+        box-sizing: border-box;
         width: 40px;
+        min-width: 40px;
         height: 44px;
         display: flex;
         align-items: center;
@@ -142,6 +150,7 @@
             bottom: 1.25rem;
             right: 1.25rem;
             width: auto;
+            min-width: 0;
             height: auto;
             padding: 0.6rem 1.25rem;
             font-weight: 600;

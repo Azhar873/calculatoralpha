@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -79,7 +80,7 @@ const AverageTimeCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Average Time Calculator</h1>
+          <CalculatorPageHeading>Average Time Calculator</CalculatorPageHeading>
           <p>Enter time values to find their average duration</p>
         </div>
         <fieldset className={styles.calculationType}>

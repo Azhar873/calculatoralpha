@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -57,7 +58,7 @@ const CeilingFanSizeCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Ceiling Fan Size Calculator</h1>
+          <CalculatorPageHeading>Ceiling Fan Size Calculator</CalculatorPageHeading>
           <p>Estimate a suitable fan diameter based on room dimensions</p>
         </div>
         <div className={styles.inputGroup}>

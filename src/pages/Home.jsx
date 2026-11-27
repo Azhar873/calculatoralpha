@@ -114,25 +114,20 @@ function Home() {
 
       <section className="about-section" aria-labelledby="about-title">
         <div className="container">
-          <div className="about-content">
-            <h2 id="about-title">About CalculatorAlpha</h2>
-            <p>
-              CalculatorAlpha brings together free, easy-to-use online
-              calculators for everyday questions and specialist tasks. Explore
-              tools for math, science, finance, health, time, and more—all in
-              one place.
-            </p>
-            <p>
-              Our calculators are designed to make working through numbers
-              clearer, with straightforward inputs and useful results. Whether
-              you are checking a percentage, planning a budget, or exploring a
-              scientific formula, you can get started in just a few steps.
-            </p>
-            <p>
-              We continue to improve our tools and add more calculators. Your
-              suggestions and feedback help us make CalculatorAlpha more useful
-              for everyone.
-            </p>
+          <div className="about-card">
+            <div className="about-illustration" aria-hidden="true">
+              <img src="/about_us.png" alt="" className="about-illustration-image" />
+            </div>
+            <div className="about-divider" aria-hidden="true" />
+            <div className="about-content">
+              <h2 id="about-title"><span className="about-title-accent">About</span> CalculatorAlpha</h2>
+              <p>
+                Calculator Alpha is your go-to destination for a wide range of easy-to-use online calculators. From maths and scientific calculators to finance, health, and fitness tools, our platform makes everyday calculations simple and accessible for everyone.
+              </p>
+              <p>
+                Whether you are solving equations, calculating percentages, working with fractions, or estimating financial payments, Calculator Alpha provides practical tools to help you get accurate results quickly. Our goal is to simplify calculations and make reliable online calculators accessible whenever you need them.
+              </p>
+            </div>
           </div>
         </div>
       </section>

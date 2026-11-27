@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './PregnancyCalculator.module.scss'
 
@@ -54,7 +55,7 @@ const PregnancyCalculator = () => {
         <div className={styles.pregnancyCalculatorContainer}>
             <div className={styles.pregnancyCalculator}>
                 <div className={styles.header}>
-                    <h1>Pregnancy Calculator</h1>
+                    <CalculatorPageHeading>Pregnancy Calculator</CalculatorPageHeading>
                     <p>Estimate your due date and current stage of pregnancy</p>
                 </div>
 

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './LoanCalculator.module.scss'
 
@@ -40,7 +41,7 @@ const LoanCalculator = () => {
         <div className={styles.loanCalculatorContainer}>
             <div className={styles.loanCalculator}>
                 <div className={styles.header}>
-                    <h1>Loan Calculator</h1>
+                    <CalculatorPageHeading>Loan Calculator</CalculatorPageHeading>
                     <p>Calculate your monthly loan payments</p>
                 </div>
 

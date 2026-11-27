@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import {
@@ -243,7 +244,7 @@ function AITranslator() {
     <div className={sharedStyles.container}>
       <div className={`${sharedStyles.calculator} ${styles.translator}`}>
         <header className={styles.pageHeader}>
-          <h1>AI Translator</h1>
+          <CalculatorPageHeading>AI Translator</CalculatorPageHeading>
           <p>Translate text, images, and documents into another language.</p>
         </header>
 

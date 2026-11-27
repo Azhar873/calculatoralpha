@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -72,7 +73,7 @@ const ReadingTimeCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Reading Time Calculator</h1>
+          <CalculatorPageHeading>Reading Time Calculator</CalculatorPageHeading>
           <p>Estimate the time needed to finish a book at your reading pace</p>
         </div>
         <div className={styles.inputGroup}>

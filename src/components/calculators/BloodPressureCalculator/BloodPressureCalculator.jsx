@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -80,7 +81,7 @@ const BloodPressureCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Blood Pressure Calculator</h1>
+          <CalculatorPageHeading>Blood Pressure Calculator</CalculatorPageHeading>
           <p>Calculate the average of your blood pressure readings</p>
         </div>
         <div className={styles.inputGroup}>

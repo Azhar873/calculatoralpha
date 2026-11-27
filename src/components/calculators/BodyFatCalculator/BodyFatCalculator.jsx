@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './BodyFatCalculator.module.scss'
 
@@ -127,7 +128,7 @@ const BodyFatCalculator = () => {
         <div className={styles.bodyFatCalculatorContainer}>
             <div className={styles.bodyFatCalculator}>
                 <div className={styles.header}>
-                    <h1>Body Fat Calculator</h1>
+                    <CalculatorPageHeading>Body Fat Calculator</CalculatorPageHeading>
                     <p>Estimate your body fat percentage using the U.S. Navy Method</p>
                 </div>
 

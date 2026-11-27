@@ -1,7 +1,8 @@
 .gpaCalculatorContainer {
+    box-sizing: border-box;
     display: flex;
-    // justify-content: center;
-    // padding: 20px;
+    width: 100%;
+    min-width: 0;
     background: #ffffff;
     border-radius: 20px;
     padding: 32px;
@@ -10,9 +11,9 @@
 
 .gpaCalculator {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    // box-shadow: var(--shadow-xl);
     width: 100%;
     max-width: 500px;
+    min-width: 0;
     color: var(--text-primary);
     margin: 0 auto;
 }
@@ -55,7 +56,8 @@
 
 .courseRow {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr auto;
+    min-width: 0;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
     gap: 1rem;
     align-items: end;
     animation: slideDown 0.3s ease-out;
@@ -73,6 +75,7 @@
 
 .inputGroup {
     display: flex;
+    min-width: 0;
     flex-direction: column;
     gap: 0.5rem;
 
@@ -84,6 +87,9 @@
 
     input,
     select {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
         padding: 0.8rem 1rem;
         border: 2px solid var(--border-color);
         border-radius: 12px;
@@ -102,7 +108,10 @@
 }
 
 .removeBtn {
-    padding: 0.75rem;
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
     background: #fee2e2;
     color: #ef4444;
     border: 1px solid #fecaca;
@@ -126,6 +135,7 @@
         right: 0.75rem;
         height: 36px;
         width: 36px;
+        min-width: 36px;
         padding: 0;
     }
 }

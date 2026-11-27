@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -48,7 +49,7 @@ const DilutionRatioCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Dilution Ratio Calculator</h1>
+          <CalculatorPageHeading>Dilution Ratio Calculator</CalculatorPageHeading>
           <p>Calculate concentrate-to-water ratio and final solution strength</p>
         </div>
         <div className={styles.inputGroup}>

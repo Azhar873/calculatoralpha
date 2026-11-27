@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { activityLevels, calculateBmr, formatHealthValue, toKilograms } from "../HealthTools/healthUtils";
@@ -75,7 +76,7 @@ const MacronutrientCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Macronutrient Calculator</h1>
+          <CalculatorPageHeading>Macronutrient Calculator</CalculatorPageHeading>
           <p>Estimate daily calories and grams of carbs, protein and fat</p>
         </div>
         <fieldset className={styles.radioGroup}>

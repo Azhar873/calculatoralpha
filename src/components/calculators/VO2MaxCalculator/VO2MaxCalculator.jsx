@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue, toKilograms } from "../HealthTools/healthUtils";
@@ -74,7 +75,7 @@ const VO2MaxCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>VO₂ Max Calculator</h1>
+          <CalculatorPageHeading>VO₂ Max Calculator</CalculatorPageHeading>
           <p>Estimate aerobic capacity from a Cooper or 1.5-mile run test</p>
         </div>
         <fieldset className={styles.radioGroup}>

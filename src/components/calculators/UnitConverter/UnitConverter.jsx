@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useEffect, useState } from 'react';
 import styles from './UnitConverter.module.scss';
 
@@ -62,7 +63,7 @@ const UnitConverter = () => {
     <div className={styles.unitConverterContainer}>
       <div className={styles.unitConverter}>
         <div className={styles.header}>
-          <h1>Unit Converter</h1>
+          <CalculatorPageHeading>Unit Converter</CalculatorPageHeading>
           <p>Convert pressure, length, and volume units quickly.</p>
         </div>
 

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -55,7 +56,7 @@ const DiabetesRiskCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Diabetes Risk Calculator</h1>
+          <CalculatorPageHeading>Diabetes Risk Calculator</CalculatorPageHeading>
           <p>Review fasting glucose and selected risk factors</p>
         </div>
         <div className={styles.inputGroup}>

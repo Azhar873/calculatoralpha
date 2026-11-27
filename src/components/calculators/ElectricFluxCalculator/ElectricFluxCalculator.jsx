@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -66,7 +67,7 @@ const ElectricFluxCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculateFlux} noValidate>
         <div className={styles.header}>
-          <h1>Electric Flux Calculator</h1>
+          <CalculatorPageHeading>Electric Flux Calculator</CalculatorPageHeading>
           <p>Calculate electric flux using the field or Gauss's law</p>
         </div>
         <div className={styles.inputGroup}>

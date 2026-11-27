@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -40,7 +41,7 @@ const FactorialCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Factorial Calculator</h1>
+          <CalculatorPageHeading>Factorial Calculator</CalculatorPageHeading>
           <p>Calculate n! for any whole number from 0 to 100</p>
         </div>
         <div className={styles.inputGroup}>

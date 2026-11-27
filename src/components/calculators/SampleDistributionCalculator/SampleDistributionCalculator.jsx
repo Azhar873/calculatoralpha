@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -80,7 +81,7 @@ const SampleDistributionCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Sample Distribution Calculator</h1>
+          <CalculatorPageHeading>Sample Distribution Calculator</CalculatorPageHeading>
           <p>Find probabilities for a sample mean using the normal distribution</p>
         </div>
         <div className={styles.inputGroup}>

@@ -383,6 +383,116 @@
     display: inline;
 }
 
+.homeCalculator {
+    width: 100%;
+    max-width: 720px;
+
+    .scientificCalculatorSimple {
+        width: 100%;
+        padding: 18px;
+        // background: var(--bg-secondary);
+    }
+
+    .calculatorHistory,
+    .angleMode,
+    .calculatorButtonsSimple {
+        display: none;
+    }
+
+    .basicCalculatorButtons {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .modeToggle {
+        display: flex;
+        gap: 4px;
+        width: fit-content;
+        margin-bottom: 12px;
+        padding: 3px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--bg-secondary);
+    }
+
+    .basicCalculatorButtons .btnSimple {
+        min-height: 40px;
+    }
+}
+
+.homeExpressionForm {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #EEF2FF;
+    box-shadow: var(--shadow-sm);
+
+    &:focus-within {
+        border-color: var(--accent-purple);
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+    }
+}
+
+.homeExpressionInput {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    outline: 0;
+    background: #EEF2FF;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+        color: var(--text-muted);
+    }
+}
+
+.homeCalculator:not(.scientificExpanded) {
+    .homeSimpleTitle,
+    .homeSimpleDescription {
+        display: inline;
+    }
+
+    .homeScientificTitle,
+    .homeScientificDescription {
+        display: none;
+    }
+}
+
+.homeCalculator.scientificExpanded {
+    .homeSimpleTitle,
+    .homeSimpleDescription {
+        display: none;
+    }
+
+    .homeScientificTitle,
+    .homeScientificDescription {
+        display: inline;
+    }
+
+    .angleMode {
+        display: flex;
+    }
+
+    .calculatorButtonsSimple {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .basicCalculatorButtons {
+        display: none;
+    }
+}
+
 .btnSimple {
     padding: 0;
     border: none;
@@ -606,68 +716,33 @@
             width: 100%;
             min-height: auto;
         }
-
-        .calculatorHistory,
-        .angleMode,
-        .calculatorButtonsSimple {
-            display: none;
-        }
-
-        .basicCalculatorButtons {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .modeToggle {
-            display: flex;
-            gap: 4px;
-            width: fit-content;
-            margin-bottom: 12px;
-            padding: 3px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--bg-secondary);
-        }
-
-        .basicCalculatorButtons .btnSimple {
-            min-height: 44px;
-        }
     }
+}
 
-    .homeCalculator:not(.scientificExpanded) {
-        .homeSimpleTitle,
-        .homeSimpleDescription {
-            display: inline;
-        }
-
-        .homeScientificTitle,
-        .homeScientificDescription {
-            display: none;
-        }
+@media (max-width: 1100px) {
+    .homeCalculator.scientificExpanded .calculatorButtonsSimple {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
     }
+}
 
-    .homeCalculator.scientificExpanded {
-        .homeSimpleTitle,
-        .homeSimpleDescription {
-            display: none;
+@media (max-width: 640px) {
+    .homeCalculator {
+        .scientificCalculatorSimple {
+            min-height: auto;
         }
 
-        .homeScientificTitle,
-        .homeScientificDescription {
-            display: inline;
+        .homeExpressionForm {
+            padding: 6px;
         }
 
-        .angleMode {
-            display: flex;
+        .homeExpressionInput {
+            min-height: 38px;
+            padding: 7px;
+            font-size: 13px;
         }
 
         .calculatorButtonsSimple {
-            display: grid;
-        }
-
-        .basicCalculatorButtons {
-            display: none;
+            gap: 6px;
         }
     }
 }

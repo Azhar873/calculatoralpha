@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -97,7 +98,7 @@ const OhmsLawCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Ohm&apos;s Law Calculator</h1>
+          <CalculatorPageHeading>Ohm&apos;s Law Calculator</CalculatorPageHeading>
           <p>Enter any two values to calculate the other electrical quantities</p>
         </div>
         {fields.map((field) => (

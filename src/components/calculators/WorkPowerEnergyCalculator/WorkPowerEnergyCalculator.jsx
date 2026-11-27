@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -72,7 +73,7 @@ const WorkPowerEnergyCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Work, Power &amp; Energy Calculator</h1>
+          <CalculatorPageHeading>Work, Power &amp; Energy Calculator</CalculatorPageHeading>
           <p>Calculate work and related energy values from the provided quantities</p>
         </div>
         {input("force", "Force", force, setForce, "N")}

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './RetirementCalculator.module.scss'
 
@@ -62,7 +63,7 @@ const RetirementCalculator = () => {
         <div className={styles.retirementCalculatorContainer}>
             <div className={styles.retirementCalculator}>
                 <div className={styles.header}>
-                    <h1>Retirement Calculator</h1>
+                    <CalculatorPageHeading>Retirement Calculator</CalculatorPageHeading>
                     <p>Plan your financial future</p>
                 </div>
 

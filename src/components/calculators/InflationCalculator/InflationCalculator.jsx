@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './InflationCalculator.module.scss'
 
@@ -34,7 +35,7 @@ const InflationCalculator = () => {
         <div className={styles.inflationCalculatorContainer}>
             <div className={styles.inflationCalculator}>
                 <div className={styles.header}>
-                    <h1>Inflation Calculator</h1>
+                    <CalculatorPageHeading>Inflation Calculator</CalculatorPageHeading>
                     <p>Calculate future value based on inflation</p>
                 </div>
 

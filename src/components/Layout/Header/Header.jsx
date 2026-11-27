@@ -125,7 +125,7 @@ function Header() {
       <div className="container">
         <div className={styles.headerContent}>
           <Link to="/" className={styles.logo}>
-            <img src="/logo.png" alt="CalculatorAlpha" width="200" />
+            <img src="/logo.png" alt="CalculatorAlpha" width="160" />
             {/* <span className={styles.logoText}>Calculator</span>
                         <span className={styles.logoAccent}>App</span> */}
           </Link>

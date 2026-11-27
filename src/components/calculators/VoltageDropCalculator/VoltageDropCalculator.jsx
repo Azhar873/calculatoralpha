@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -85,7 +86,7 @@ const VoltageDropCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculateVoltageDrop} noValidate>
         <div className={styles.header}>
-          <h1>Voltage Drop Calculator</h1>
+          <CalculatorPageHeading>Voltage Drop Calculator</CalculatorPageHeading>
           <p>Estimate wire voltage drop from length, current and material</p>
         </div>
         <div className={styles.inputGroup}>

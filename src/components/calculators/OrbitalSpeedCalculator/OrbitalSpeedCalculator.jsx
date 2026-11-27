@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -46,7 +47,7 @@ const OrbitalSpeedCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Orbital Speed Calculator</h1>
+          <CalculatorPageHeading>Orbital Speed Calculator</CalculatorPageHeading>
           <p>Calculate circular orbital speed above a central body</p>
         </div>
         <div className={styles.inputGroup}>

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -67,7 +68,7 @@ const ProjectileMotionCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Projectile Motion Calculator</h1>
+          <CalculatorPageHeading>Projectile Motion Calculator</CalculatorPageHeading>
           <p>Find the flight time, range and maximum height of a projectile</p>
         </div>
         <div className={styles.inputGroup}>

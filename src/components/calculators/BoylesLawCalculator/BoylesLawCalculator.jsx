@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -69,7 +70,7 @@ const BoyleLawCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Boyle&apos;s Law Calculator</h1>
+          <CalculatorPageHeading>Boyle&apos;s Law Calculator</CalculatorPageHeading>
           <p>Enter any three values to find the fourth using P₁V₁ = P₂V₂</p>
         </div>
         {fields.map((field) => (

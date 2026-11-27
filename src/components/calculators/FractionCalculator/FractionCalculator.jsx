@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState, useEffect } from 'react'
 import styles from './FractionCalculator.module.scss'
 
@@ -83,7 +84,7 @@ function FractionCalculator() {
     return (
         <div className={styles.fractionCalculator}>
             <div className={styles.calculatorCard}>
-                <h1>Fraction Calculator</h1>
+                <CalculatorPageHeading>Fraction Calculator</CalculatorPageHeading>
                 <div className={styles.inputSection}>
                     <div className={styles.fractionInput}>
                         <input

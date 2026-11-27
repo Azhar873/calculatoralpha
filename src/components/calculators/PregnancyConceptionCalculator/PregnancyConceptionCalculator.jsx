@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './PregnancyConceptionCalculator.module.scss'
 
@@ -69,7 +70,7 @@ const PregnancyConceptionCalculator = () => {
         <div className={styles.pregnancyConceptionCalculatorContainer}>
             <div className={styles.pregnancyConceptionCalculator}>
                 <div className={styles.header}>
-                    <h1>Conception Calculator</h1>
+                    <CalculatorPageHeading>Conception Calculator</CalculatorPageHeading>
                     <p>Find your most fertile days to increase chances of conception</p>
                 </div>
 

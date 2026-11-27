@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import {
   CartesianGrid,
@@ -46,7 +47,7 @@ const ScatterPlotMaker = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Scatter Plot Maker</h1>
+          <CalculatorPageHeading>Scatter Plot Maker</CalculatorPageHeading>
           <p>Enter paired X and Y data to create a scatter plot</p>
         </div>
         <div className={styles.inputGroup}>

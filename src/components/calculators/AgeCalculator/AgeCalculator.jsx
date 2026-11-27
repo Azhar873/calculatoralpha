@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from './AgeCalculator.module.scss';
 
@@ -39,7 +40,7 @@ const AgeCalculator = () => {
         <div className={styles.ageCalculatorContainer}>
             <div className={styles.ageCalculator}>
                 <div className={styles.header}>
-                    <h1>Age Calculator</h1>
+                    <CalculatorPageHeading>Age Calculator</CalculatorPageHeading>
                     <p>Calculate your exact age in years, months, and days</p>
                 </div>
                 <div className={styles.controls}>

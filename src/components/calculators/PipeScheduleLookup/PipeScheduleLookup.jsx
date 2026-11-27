@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from '../PipeWeightCalculator/PipeWeightCalculator.module.scss';
 
@@ -58,7 +59,7 @@ const PipeScheduleLookup = () => {
     <div className={styles.pipeWeightCalculatorContainer}>
       <div className={styles.pipeWeightCalculator}>
         <div className={styles.header}>
-          <h1>Pipe Schedule Lookup</h1>
+          <CalculatorPageHeading>Pipe Schedule Lookup</CalculatorPageHeading>
           <p>Find standard pipe dimensions by nominal size and schedule.</p>
         </div>
 

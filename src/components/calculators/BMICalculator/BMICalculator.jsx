@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './BMICalculator.module.scss'
 
@@ -64,7 +65,7 @@ const BMICalculator = () => {
         <div className={styles.bmiCalculatorContainer}>
             <div className={styles.bmiCalculator}>
                 <div className={styles.header}>
-                    <h1>BMI Calculator</h1>
+                    <CalculatorPageHeading>BMI Calculator</CalculatorPageHeading>
                     <p>Calculate your Body Mass Index</p>
                 </div>
 

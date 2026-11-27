@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./WaveSpeedCalculator.module.scss";
 
@@ -85,7 +86,7 @@ const WaveSpeedCalculator = () => {
     <div className={styles.waveSpeedCalculatorContainer}>
       <form className={styles.waveSpeedCalculator} onSubmit={calculateSpeed} noValidate>
         <div className={styles.header}>
-          <h1>Wave Speed Calculator</h1>
+          <CalculatorPageHeading>Wave Speed Calculator</CalculatorPageHeading>
           <p>Calculate wave speed from wavelength and frequency</p>
         </div>
 

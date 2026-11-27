@@ -84,6 +84,34 @@
   padding-left: calc(var(--spacing-lg) + 4px);
 }
 
+.category-show-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--accent-purple);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  margin: var(--spacing-md) auto 0 auto;
+  max-width: max-content;
+}
+
+.category-show-more:hover,
+.category-show-more:focus-visible {
+  border-color: var(--border-color-hover);
+  background: var(--bg-tertiary);
+}
+
+.category-show-more:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 2px;
+}
+
 .calculator-link:hover::before {
   opacity: 1;
 }

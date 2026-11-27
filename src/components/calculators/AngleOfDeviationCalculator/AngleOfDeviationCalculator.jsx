@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -64,7 +65,7 @@ const AngleOfDeviationCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculateDeviation} noValidate>
         <div className={styles.header}>
-          <h1>Angle of Deviation Calculator</h1>
+          <CalculatorPageHeading>Angle of Deviation Calculator</CalculatorPageHeading>
           <p>Calculate prism deviation using δ = i + e − A</p>
         </div>
         {angleField("deviation-incidence", "Angle of Incidence (i)", incidence, setIncidence, incidenceUnit, setIncidenceUnit)}

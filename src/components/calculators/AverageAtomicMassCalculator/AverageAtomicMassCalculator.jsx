@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -76,7 +77,7 @@ const AverageAtomicMassCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculateAverageMass} noValidate>
         <div className={styles.header}>
-          <h1>Average Atomic Mass Calculator</h1>
+          <CalculatorPageHeading>Average Atomic Mass Calculator</CalculatorPageHeading>
           <p>Calculate the weighted average mass of an element's isotopes</p>
         </div>
         <div className={styles.inputGroup}>

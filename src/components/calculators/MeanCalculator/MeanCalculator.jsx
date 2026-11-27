@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -53,7 +54,7 @@ const MeanCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Mean Calculator</h1>
+          <CalculatorPageHeading>Mean Calculator</CalculatorPageHeading>
           <p>Enter numbers to calculate mean, median, mode and range</p>
         </div>
         <div className={styles.inputGroup}>

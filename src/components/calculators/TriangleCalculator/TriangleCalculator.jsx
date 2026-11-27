@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './TriangleCalculator.module.scss'
 
@@ -94,7 +95,7 @@ function TriangleCalculator() {
     return (
         <div className={styles.triangleCalculator}>
             <div className={styles.calculatorCard}>
-                <h1>Triangle Calculator</h1>
+                <CalculatorPageHeading>Triangle Calculator</CalculatorPageHeading>
 
                 <div className={styles.modeSelect}>
                     <select value={mode} onChange={handleModeChange}>

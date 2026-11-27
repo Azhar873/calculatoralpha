@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './PercentageCalculator.module.scss'
 
@@ -69,7 +70,7 @@ function PercentageCalculator() {
     return (
         <div className={styles.percentageCalculator}>
             <div className={styles.calculatorCard}>
-                <h1>Percentage Calculator</h1>
+                <CalculatorPageHeading>Percentage Calculator</CalculatorPageHeading>
 
                 <div className={styles.modeSelect}>
                     <select value={mode} onChange={handleModeChange}>

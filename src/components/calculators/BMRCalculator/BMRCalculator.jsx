@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './BMRCalculator.module.scss'
 
@@ -73,7 +74,7 @@ const BMRCalculator = () => {
         <div className={styles.bmrCalculatorContainer}>
             <div className={styles.bmrCalculator}>
                 <div className={styles.header}>
-                    <h1>BMR Calculator</h1>
+                    <CalculatorPageHeading>BMR Calculator</CalculatorPageHeading>
                     <p>Calculate your Basal Metabolic Rate using the Mifflin-St Jeor equation</p>
                 </div>
 

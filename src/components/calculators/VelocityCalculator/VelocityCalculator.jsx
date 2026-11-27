@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -63,7 +64,7 @@ const VelocityCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Velocity Calculator</h1>
+          <CalculatorPageHeading>Velocity Calculator</CalculatorPageHeading>
           <p>Calculate average velocity from distance and time</p>
         </div>
         <div className={styles.inputGroup}>

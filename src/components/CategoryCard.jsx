@@ -3,6 +3,8 @@ import { hexToCSSFilter } from "hex-to-css-filter";
 import "./CategoryCard.css";
 
 function CategoryCard({ slug, title, icon, calculators, gradient }) {
+  const sortedCalculators = [...calculators].sort((a, b) => a.name.localeCompare(b.name));
+
   // Handle icon path
   const getIconUrl = (iconPath) => {
     if (!iconPath) return "";
@@ -46,14 +48,21 @@ function CategoryCard({ slug, title, icon, calculators, gradient }) {
       </div>
 
       <div className="category-calculators">
-        {[...calculators]
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .map((calc, index) => (
+        {sortedCalculators.slice(0, 10).map((calc, index) => (
             <Link key={index} to={calc.path} className="calculator-link">
               {calc.name}
             </Link>
-          ))}
+        ))}
       </div>
+      {slug && sortedCalculators.length > 10 && (
+        <Link
+          to={`/${slug}`}
+          className="category-show-more"
+          aria-label={`Show more ${title} calculators`}
+        >
+          View More
+        </Link>
+      )}
     </div>
   );
 }

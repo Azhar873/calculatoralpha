@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from './HoursCalculator.module.scss';
 
@@ -108,7 +109,7 @@ const HoursCalculator = () => {
         <div className={styles.hoursCalculatorContainer}>
             <div className={styles.hoursCalculator}>
                 <div className={styles.header}>
-                    <h1>Hours Calculator</h1>
+                    <CalculatorPageHeading>Hours Calculator</CalculatorPageHeading>
                     <p>Calculate total work hours or add/subtract time durations</p>
                 </div>
                 <div className={styles.tabs}>

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './DueDateCalculator.module.scss'
 
@@ -62,7 +63,7 @@ const DueDateCalculator = () => {
         <div className={styles.dueDateCalculatorContainer}>
             <div className={styles.dueDateCalculator}>
                 <div className={styles.header}>
-                    <h1>Due Date Calculator</h1>
+                    <CalculatorPageHeading>Due Date Calculator</CalculatorPageHeading>
                     <p>Estimate your baby's due date based on your last period</p>
                 </div>
 

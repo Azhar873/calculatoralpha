@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 
@@ -77,7 +78,7 @@ const ElectricPotentialCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculatePotential} noValidate>
         <div className={styles.header}>
-          <h1>Electric Potential Calculator</h1>
+          <CalculatorPageHeading>Electric Potential Calculator</CalculatorPageHeading>
           <p>Calculate potential from a point charge using V = kq/(εᵣr)</p>
         </div>
         <div className={styles.inputGroup}>

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./SalaryCalculator.module.scss";
 
@@ -123,7 +124,7 @@ const SalaryCalculator = () => {
     <div className={styles.salaryCalculatorContainer}>
       <form className={styles.salaryCalculator} onSubmit={calculateSalary} noValidate>
         <div className={styles.header}>
-          <h1>Salary Calculator</h1>
+          <CalculatorPageHeading>Salary Calculator</CalculatorPageHeading>
           <p>Estimate your take-home pay after deductions</p>
         </div>
 

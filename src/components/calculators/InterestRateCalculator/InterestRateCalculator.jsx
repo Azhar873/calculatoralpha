@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './InterestRateCalculator.module.scss'
 
@@ -37,7 +38,7 @@ const InterestRateCalculator = () => {
         <div className={styles.interestRateCalculatorContainer}>
             <div className={styles.interestRateCalculator}>
                 <div className={styles.header}>
-                    <h1>Interest Rate Calculator</h1>
+                    <CalculatorPageHeading>Interest Rate Calculator</CalculatorPageHeading>
                     <p>Calculate the required interest rate to reach your goal</p>
                 </div>
 

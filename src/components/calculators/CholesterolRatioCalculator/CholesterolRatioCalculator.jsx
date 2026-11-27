@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -60,7 +61,7 @@ const CholesterolRatioCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Cholesterol Ratio Calculator</h1>
+          <CalculatorPageHeading>Cholesterol Ratio Calculator</CalculatorPageHeading>
           <p>Calculate common cholesterol ratios from your lab values</p>
         </div>
         {analytes.map((item) => (

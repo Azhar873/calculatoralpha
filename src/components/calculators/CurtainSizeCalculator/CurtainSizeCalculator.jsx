@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -63,7 +64,7 @@ const CurtainSizeCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Curtain Size Calculator</h1>
+          <CalculatorPageHeading>Curtain Size Calculator</CalculatorPageHeading>
           <p>Estimate curtain drop and fabric width from your window measurements</p>
         </div>
         <div className={styles.inputGroup}>

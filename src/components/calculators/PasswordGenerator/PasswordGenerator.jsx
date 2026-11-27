@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import React, { useState } from 'react';
 import styles from './PasswordGenerator.module.scss';
 
@@ -42,7 +43,7 @@ const PasswordGenerator = () => {
         <div className={styles.passwordGeneratorContainer}>
             <div className={styles.passwordGenerator}>
                 <div className={styles.header}>
-                    <h1>Password Generator</h1>
+                    <CalculatorPageHeading>Password Generator</CalculatorPageHeading>
                     <p>Create strong and secure passwords instantly</p>
                 </div>
 

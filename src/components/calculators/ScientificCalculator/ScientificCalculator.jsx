@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react'
+import CalculatorPageHeading from '../../CalculatorPageHeading'
 import styles from './ScientificCalculator.module.scss'
 
 function ScientificCalculator({className = "", headingLevel = 'h1', isHomePage = false }) {
-    const Heading = headingLevel === 'h3' ? 'h3' : 'h1'
+    const Heading = isHomePage
+        ? (headingLevel === 'h3' ? 'h3' : 'h1')
+        : CalculatorPageHeading
     const [showScientific, setShowScientific] = useState(false)
     const [historyOpen, setHistoryOpen] = useState(false)
     const [display, setDisplay] = useState('0')
@@ -208,7 +211,19 @@ function ScientificCalculator({className = "", headingLevel = 'h1', isHomePage =
 
     const evaluate = () => {
         try {
-            let expr = display
+            let expr = display.trim()
+            const allowedTokens = new Set([
+                'sin', 'cos', 'tan', 'asin', 'acos', 'atan',
+                'log', 'ln', 'Ans', 'e', 'E',
+            ])
+            const identifiers = expr.match(/[A-Za-z]+/g) || []
+
+            if (
+                !/^[\d+\-×÷*/^().%!πA-Za-z\s]+$/.test(expr) ||
+                identifiers.some((token) => !allowedTokens.has(token))
+            ) {
+                throw new Error('Enter a valid math expression')
+            }
 
             const openParens = (expr.match(/\(/g) || []).length
             const closeParens = (expr.match(/\)/g) || []).length
@@ -332,10 +347,35 @@ function ScientificCalculator({className = "", headingLevel = 'h1', isHomePage =
                     </p>
                 </div>
                 <div className={styles.calculatorBody}>
-                    <div className={styles.calculatorDisplaySimple}>
-                        {error && <div className={styles.errorMessage}>{error}</div>}
-                        <div className={styles.resultDisplay}>{display}</div>
-                    </div>
+                    {isHomePage ? (
+                        <form
+                            className={styles.homeExpressionForm}
+                            onSubmit={(event) => {
+                                event.preventDefault()
+                                evaluate()
+                            }}
+                        >
+                            {error && <div className={styles.errorMessage}>{error}</div>}
+                            <input
+                                className={styles.homeExpressionInput}
+                                type="text"
+                                inputMode="text"
+                                aria-label="Type your math question"
+                                placeholder="0"
+                                value={display === '0' && !isResult ? '' : display}
+                                onChange={(event) => {
+                                    setDisplay(event.target.value || '0')
+                                    setIsResult(false)
+                                    setError(null)
+                                }}
+                            />
+                        </form>
+                    ) : (
+                        <div className={styles.calculatorDisplaySimple}>
+                            {error && <div className={styles.errorMessage}>{error}</div>}
+                            <div className={styles.resultDisplay}>{display}</div>
+                        </div>
+                    )}
 
                     {isHomePage && (
                         <div className={styles.modeToggle} role="group" aria-label="Calculator mode">

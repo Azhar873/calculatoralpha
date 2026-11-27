@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -46,7 +47,7 @@ const GPMCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>GPM Calculator</h1>
+          <CalculatorPageHeading>GPM Calculator</CalculatorPageHeading>
           <p>Calculate flow rate in US gallons per minute from volume and elapsed time</p>
         </div>
         <div className={styles.inputGroup}>

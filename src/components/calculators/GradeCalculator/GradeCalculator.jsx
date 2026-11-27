@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState, useEffect } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import styles from './GradeCalculator.module.scss'
@@ -56,7 +57,7 @@ const GradeCalculator = () => {
         <div className={styles.gradeCalculatorContainer}>
             <div className={styles.gradeCalculator}>
                 <div className={styles.header}>
-                    <h1>Grade Calculator</h1>
+                    <CalculatorPageHeading>Grade Calculator</CalculatorPageHeading>
                     <p>Calculate your class grade by entering assignments and weights</p>
                 </div>
 

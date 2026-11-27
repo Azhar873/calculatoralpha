@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -65,7 +66,7 @@ const SSECalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>SSE Calculator</h1>
+          <CalculatorPageHeading>SSE Calculator</CalculatorPageHeading>
           <p>Enter paired independent and dependent values to calculate regression error</p>
         </div>
         <div className={styles.inputGroup}>

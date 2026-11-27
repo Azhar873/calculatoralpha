@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue, toKilograms } from "../HealthTools/healthUtils";
@@ -60,7 +61,7 @@ const CaloriesBurnCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Calories Burned Calculator</h1>
+          <CalculatorPageHeading>Calories Burned Calculator</CalculatorPageHeading>
           <p>Estimate calories burned during an activity</p>
         </div>
         <div className={styles.inputGroup}>

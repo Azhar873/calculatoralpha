@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import SEO from "../components/SEO/SEO";
 import NotFound from "./NotFound";
 import { useCalculators } from "../context/CalculatorsContext";
+import CalculatorHeadingContext from "../context/CalculatorHeadingContext";
 import { submitContactForm } from "../services/api";
 import { loadMathJax } from "../services/mathJax";
 import AgeCalculator from "../components/calculators/AgeCalculator/AgeCalculator";
@@ -247,7 +248,7 @@ const createDescriptionContent = (description = "", renderMath = false) => {
   }
 
   const usedIds = new Set();
-  const headings = Array.from(document.querySelectorAll("h2"))
+  const headings = Array.from(document.querySelectorAll("h2, h3"))
     .map((heading, index) => {
       const text = heading.textContent.trim();
       if (!text) return null;
@@ -486,6 +487,7 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
   const CalculatorComponent = calculatorComponents[calculator.slug];
   const categorySlug = calculator.category_slug || calculator.category;
   const categoryName = calculator.category_name || categorySlug;
+  const displayHeading = calculator.heading?.trim() || calculator.name;
   const pageTitle = calculator.meta_title || calculator.name;
   const pageDescription =
     calculator.meta_description ||
@@ -518,11 +520,16 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
         <main className="calculator-page__main">
           <div className="calculator-page__calculator-container">
             {CalculatorComponent ? (
-              <CalculatorComponent />
+              <CalculatorHeadingContext.Provider value={displayHeading}>
+                <CalculatorComponent />
+              </CalculatorHeadingContext.Provider>
             ) : (
-              <div className="calculator-page__status">
-                Calculator component not available for this slug.
-              </div>
+              <>
+                <h1 className="calculator-page__heading">{displayHeading}</h1>
+                <div className="calculator-page__status">
+                  Calculator component not available for this slug.
+                </div>
+              </>
             )}
           </div>
           <div className="calculator-page__content-row">

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './AmortizationCalculator.module.scss'
 
@@ -60,7 +61,7 @@ const AmortizationCalculator = () => {
         <div className={styles.amortizationCalculatorContainer}>
             <div className={styles.amortizationCalculator}>
                 <div className={styles.header}>
-                    <h1>Amortization Calculator</h1>
+                    <CalculatorPageHeading>Amortization Calculator</CalculatorPageHeading>
                     <p>Calculate your amortization schedule</p>
                 </div>
 

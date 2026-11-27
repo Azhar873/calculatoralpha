@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './CalorieCalculator.module.scss'
 
@@ -77,7 +78,7 @@ const CalorieCalculator = () => {
         <div className={styles.calorieCalculatorContainer}>
             <div className={styles.calorieCalculator}>
                 <div className={styles.header}>
-                    <h1>Calorie Calculator</h1>
+                    <CalculatorPageHeading>Calorie Calculator</CalculatorPageHeading>
                     <p>Calculate your daily calorie needs (TDEE)</p>
                 </div>
 

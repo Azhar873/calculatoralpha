@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import { Camera, FileText, ImagePlus, LoaderCircle, Sparkles, X } from "lucide-react";
@@ -166,7 +167,7 @@ const AIQuestionGenerator = () => {
     <div className={sharedStyles.container}>
       <div className={`${sharedStyles.calculator} ${styles.generator}`}>
         <header className={styles.pageHeader}>
-          <h1>AI Question Generator</h1>
+          <CalculatorPageHeading>AI Question Generator</CalculatorPageHeading>
           <p>Provide a passage, topic, image, or PDF to generate multiple-choice questions.</p>
         </header>
 

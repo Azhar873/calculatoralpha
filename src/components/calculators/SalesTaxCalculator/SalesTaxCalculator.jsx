@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react'
 import styles from './SalesTaxCalculator.module.scss'
 
@@ -46,7 +47,7 @@ const SalesTaxCalculator = () => {
         <div className={styles.salesTaxCalculatorContainer}>
             <div className={styles.salesTaxCalculator}>
                 <div className={styles.header}>
-                    <h1>Sales Tax Calculator</h1>
+                    <CalculatorPageHeading>Sales Tax Calculator</CalculatorPageHeading>
                     <p>Calculate sales tax and total price</p>
                 </div>
 

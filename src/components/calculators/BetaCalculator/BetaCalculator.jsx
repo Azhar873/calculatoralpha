@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatScientificNumber } from "../ScienceTools/ScienceCalculatorUtils";
@@ -67,7 +68,7 @@ const BetaCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Beta Calculator</h1>
+          <CalculatorPageHeading>Beta Calculator</CalculatorPageHeading>
           <p>Estimate investment beta from paired company and market returns</p>
         </div>
         <div className={styles.inputGroup}>

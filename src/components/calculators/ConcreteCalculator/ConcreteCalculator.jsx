@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import React, { useState } from 'react';
 import styles from './ConcreteCalculator.module.scss';
 
@@ -51,7 +52,7 @@ const ConcreteCalculator = () => {
         <div className={styles.concreteCalculatorContainer}>
             <div className={styles.concreteCalculator}>
                 <div className={styles.header}>
-                    <h1>Concrete Calculator</h1>
+                    <CalculatorPageHeading>Concrete Calculator</CalculatorPageHeading>
                     <p>Calculate the volume and number of bags needed for your project</p>
                 </div>
 

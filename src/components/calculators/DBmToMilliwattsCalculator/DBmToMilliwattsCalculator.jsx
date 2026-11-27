@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./DBmToMilliwattsCalculator.module.scss";
 
@@ -40,7 +41,7 @@ const DBmToMilliwattsCalculator = () => {
         noValidate
       >
         <div className={styles.header}>
-          <h1>dBm to Milliwatts Calculator</h1>
+          <CalculatorPageHeading>dBm to Milliwatts Calculator</CalculatorPageHeading>
           <p>Convert power from dBm to milliwatts</p>
         </div>
 

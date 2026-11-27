@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "./VATGSTCalculator.module.scss";
 
@@ -69,7 +70,7 @@ const VATGSTCalculator = () => {
     <div className={styles.vatGSTCalculatorContainer}>
       <form className={styles.vatGSTCalculator} onSubmit={calculateVATGST} noValidate>
         <div className={styles.header}>
-          <h1>VAT/GST Calculator</h1>
+          <CalculatorPageHeading>VAT/GST Calculator</CalculatorPageHeading>
           <p>Calculate VAT/GST added to or included in a price</p>
         </div>
 

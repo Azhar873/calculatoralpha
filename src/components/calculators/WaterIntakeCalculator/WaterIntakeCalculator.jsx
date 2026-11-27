@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue, toKilograms } from "../HealthTools/healthUtils";
@@ -53,7 +54,7 @@ const WaterIntakeCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Water Intake Calculator</h1>
+          <CalculatorPageHeading>Water Intake Calculator</CalculatorPageHeading>
           <p>Estimate a daily water intake based on weight, activity and climate</p>
         </div>
         <div className={styles.inputGroup}>

@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { formatHealthValue } from "../HealthTools/healthUtils";
@@ -88,7 +89,7 @@ const AspectRatioCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Aspect Ratio Calculator</h1>
+          <CalculatorPageHeading>Aspect Ratio Calculator</CalculatorPageHeading>
           <p>Find an image ratio or resize dimensions without changing its proportions</p>
         </div>
         <div className={styles.inputGroup}>

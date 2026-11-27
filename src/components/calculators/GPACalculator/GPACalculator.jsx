@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState, useEffect } from 'react'
 import { Plus, Trash2, GraduationCap } from 'lucide-react'
 import styles from './GPACalculator.module.scss'
@@ -78,7 +79,7 @@ const GPACalculator = () => {
         <div className={styles.gpaCalculatorContainer}>
             <div className={styles.gpaCalculator}>
                 <div className={styles.header}>
-                    <h1>GPA Calculator</h1>
+                    <CalculatorPageHeading>GPA Calculator</CalculatorPageHeading>
                     <p>Calculate your semester or cumulative GPA easily</p>
                 </div>
 

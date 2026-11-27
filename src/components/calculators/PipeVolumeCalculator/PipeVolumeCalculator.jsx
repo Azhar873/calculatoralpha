@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from '../PipeWeightCalculator/PipeWeightCalculator.module.scss';
 
@@ -59,7 +60,7 @@ const PipeVolumeCalculator = () => {
     <div className={styles.pipeWeightCalculatorContainer}>
       <div className={styles.pipeWeightCalculator}>
         <div className={styles.header}>
-          <h1>Pipe Volume Calculator</h1>
+          <CalculatorPageHeading>Pipe Volume Calculator</CalculatorPageHeading>
           <p>Calculate the internal volume of a cylindrical pipe.</p>
         </div>
 

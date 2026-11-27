@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from 'react';
 import styles from '../PipeWeightCalculator/PipeWeightCalculator.module.scss';
 
@@ -83,7 +84,7 @@ const PipeCostEstimator = () => {
     <div className={styles.pipeWeightCalculatorContainer}>
       <div className={styles.pipeWeightCalculator}>
         <div className={styles.header}>
-          <h1>Pipe Cost Estimator</h1>
+          <CalculatorPageHeading>Pipe Cost Estimator</CalculatorPageHeading>
           <p>Estimate pipe weight and material cost for your project.</p>
         </div>
 

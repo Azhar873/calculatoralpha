@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import React, { useState } from 'react';
 import styles from './SubnetCalculator.module.scss';
 
@@ -82,7 +83,7 @@ const SubnetCalculator = () => {
         <div className={styles.subnetCalculatorContainer}>
             <div className={styles.subnetCalculator}>
                 <div className={styles.header}>
-                    <h1>Subnet Calculator</h1>
+                    <CalculatorPageHeading>Subnet Calculator</CalculatorPageHeading>
                     <p>Lookup subnet masks, network addresses, and usable host ranges</p>
                 </div>
 

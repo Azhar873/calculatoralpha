@@ -1,3 +1,4 @@
+import CalculatorPageHeading from "../../CalculatorPageHeading";
 import { useState } from "react";
 import styles from "../ScienceTools/ScienceTools.module.scss";
 import { activityLevels, calculateBmr, formatHealthValue, toKilograms } from "../HealthTools/healthUtils";
@@ -64,7 +65,7 @@ const WeightLossCalculator = () => {
     <div className={styles.container}>
       <form className={styles.calculator} onSubmit={calculate} noValidate>
         <div className={styles.header}>
-          <h1>Weight Loss Calculator</h1>
+          <CalculatorPageHeading>Weight Loss Calculator</CalculatorPageHeading>
           <p>Estimate the calorie target and time needed to reach your goal</p>
         </div>
         <div className={styles.inputGroup}>
