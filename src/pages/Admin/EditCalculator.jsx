@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
+  getAdminCalculators,
   getAdminCalculatorById,
   getAdminCategories,
   createAdminCalculator,
@@ -39,6 +40,7 @@ const EditCalculator = () => {
   const editorRef = useRef(null);
 
   const [categories, setCategories] = useState([]);
+  const [existingCalculators, setExistingCalculators] = useState([]);
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
@@ -57,8 +59,12 @@ const EditCalculator = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const cats = await getAdminCategories();
+        const [cats, calculators] = await Promise.all([
+          getAdminCategories(),
+          getAdminCalculators(),
+        ]);
         setCategories(cats);
+        setExistingCalculators(calculators);
 
         if (isEditMode) {
           const calc = await getAdminCalculatorById(id);
@@ -101,6 +107,21 @@ const EditCalculator = () => {
     setFormData((prev) => ({ ...prev, description: value }));
   };
 
+  const usedComponentKeys = new Set(
+    existingCalculators
+      .filter(
+        (calculator) =>
+          !isEditMode || String(calculator.id) !== String(id),
+      )
+      .map((calculator) => calculator.component_key || calculator.slug)
+      .filter(Boolean),
+  );
+  const availableComponentOptions = calculatorComponentOptions.filter(
+    (option) =>
+      !usedComponentKeys.has(option.key) ||
+      option.key === formData.component_key,
+  );
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const description = editorRef.current?.getData() ?? formData.description;
@@ -119,7 +140,9 @@ const EditCalculator = () => {
       // Regenerate sitemap after the calculator has been saved.
       await triggerSitemapGeneration();
     } catch (error) {
-      alert("Failed to save calculator");
+      alert(
+        error instanceof Error ? error.message : "Failed to save calculator",
+      );
       console.error(error);
     }
   };
@@ -195,12 +218,13 @@ const EditCalculator = () => {
                 required
               >
                 <option value="">Select calculator type</option>
-                {calculatorComponentOptions.map((option) => (
+                {availableComponentOptions.map((option) => (
                   <option key={option.key} value={option.key}>
                     {option.label}
                   </option>
                 ))}
               </select>
+              <small>Each calculator type can only be assigned once.</small>
             </div>
             <div className="admin-form-group">
               <label htmlFor="calc_heading">Page Heading</label>

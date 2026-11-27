@@ -11,6 +11,8 @@ const CalculatorsList = () => {
   const [calculators, setCalculators] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [entriesPerPage, setEntriesPerPage] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     fetchCalculators();
@@ -58,6 +60,22 @@ const CalculatorsList = () => {
       calc.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       calc.category_name?.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredCalculators.length / entriesPerPage),
+  );
+  const visiblePage = Math.min(currentPage, totalPages);
+  const firstEntryIndex = (visiblePage - 1) * entriesPerPage;
+  const visibleCalculators = filteredCalculators.slice(
+    firstEntryIndex,
+    firstEntryIndex + entriesPerPage,
+  );
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
 
   if (loading) {
     return (
@@ -118,7 +136,20 @@ const CalculatorsList = () => {
         <div className="admin-table-controls">
           <div>
             Show{" "}
-            <input type="number" defaultValue={10} style={{ width: "50px" }} />{" "}
+            <input
+              type="number"
+              min="1"
+              value={entriesPerPage}
+              onChange={(event) => {
+                const nextValue = Number.parseInt(event.target.value, 10);
+                if (Number.isInteger(nextValue) && nextValue > 0) {
+                  setEntriesPerPage(nextValue);
+                  setCurrentPage(1);
+                }
+              }}
+              style={{ width: "60px" }}
+              aria-label="Entries per page"
+            />{" "}
             entries
           </div>
           <div>
@@ -136,7 +167,10 @@ const CalculatorsList = () => {
             <input
               type="text"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
         </div>
@@ -153,7 +187,7 @@ const CalculatorsList = () => {
             </tr>
           </thead>
           <tbody>
-            {filteredCalculators.map((calc) => (
+            {visibleCalculators.map((calc) => (
               <tr key={calc.id}>
                 <td>{calc.id}</td>
                 <td>{calc.name}</td>
@@ -193,6 +227,11 @@ const CalculatorsList = () => {
                 </td>
               </tr>
             ))}
+            {filteredCalculators.length === 0 && (
+              <tr>
+                <td colSpan="6">No calculators found.</td>
+              </tr>
+            )}
           </tbody>
         </table>
         <div
@@ -204,23 +243,45 @@ const CalculatorsList = () => {
           }}
         >
           <div>
-            Showing 1 to {filteredCalculators.length} of {calculators.length}{" "}
-            entries
+            Showing{" "}
+            {filteredCalculators.length === 0 ? 0 : firstEntryIndex + 1} to{" "}
+            {Math.min(firstEntryIndex + entriesPerPage, filteredCalculators.length)}{" "}
+            of {filteredCalculators.length} entries
+            {filteredCalculators.length !== calculators.length &&
+              ` (filtered from ${calculators.length} total entries)`}
           </div>
-          {/* Basic Pagination placeholder */}
           <div style={{ display: "flex", gap: "5px" }}>
             <button
+              type="button"
               className="admin-btn-outline"
               style={{ padding: "5px 10px" }}
+              disabled={visiblePage === 1}
+              onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
             >
               Previous
             </button>
-            <button className="admin-btn" style={{ padding: "5px 10px" }}>
-              1
-            </button>
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+              (page) => (
+                <button
+                  type="button"
+                  key={page}
+                  className={visiblePage === page ? "admin-btn" : "admin-btn-outline"}
+                  style={{ padding: "5px 10px" }}
+                  aria-current={visiblePage === page ? "page" : undefined}
+                  onClick={() => setCurrentPage(page)}
+                >
+                  {page}
+                </button>
+              ),
+            )}
             <button
+              type="button"
               className="admin-btn-outline"
               style={{ padding: "5px 10px" }}
+              disabled={visiblePage === totalPages}
+              onClick={() =>
+                setCurrentPage((page) => Math.min(totalPages, page + 1))
+              }
             >
               Next
             </button>
