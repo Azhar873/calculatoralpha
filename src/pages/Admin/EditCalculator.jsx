@@ -6,6 +6,7 @@ import {
   createAdminCalculator,
   updateAdminCalculator,
 } from "../../services/adminApi";
+import { calculatorComponentOptions } from "../../components/calculators/calculatorComponentRegistry";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import {
   ClassicEditor,
@@ -41,6 +42,7 @@ const EditCalculator = () => {
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
+    component_key: "",
     heading: "",
     category_id: "",
     meta_title: "",
@@ -63,6 +65,7 @@ const EditCalculator = () => {
           setFormData({
             name: calc.name || "",
             slug: calc.slug || "",
+            component_key: calc.component_key || calc.slug || "",
             heading: calc.heading || "",
             category_id: calc.category_id || "",
             meta_title: calc.meta_title || "",
@@ -180,6 +183,24 @@ const EditCalculator = () => {
                 onChange={handleChange}
                 required
               />
+            </div>
+            <div className="admin-form-group">
+              <label htmlFor="calc_component_key">Calculator Type</label>
+              <select
+                id="calc_component_key"
+                className="admin-form-control"
+                name="component_key"
+                value={formData.component_key}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select calculator type</option>
+                {calculatorComponentOptions.map((option) => (
+                  <option key={option.key} value={option.key}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="admin-form-group">
               <label htmlFor="calc_heading">Page Heading</label>

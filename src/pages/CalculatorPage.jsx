@@ -6,202 +6,8 @@ import { useCalculators } from "../context/CalculatorsContext";
 import CalculatorHeadingContext from "../context/CalculatorHeadingContext";
 import { submitContactForm } from "../services/api";
 import { loadMathJax } from "../services/mathJax";
-import AgeCalculator from "../components/calculators/AgeCalculator/AgeCalculator";
-import ActivationEnergyCalculator from "../components/calculators/ActivationEnergyCalculator/ActivationEnergyCalculator";
-import AngleOfDeviationCalculator from "../components/calculators/AngleOfDeviationCalculator/AngleOfDeviationCalculator";
-import AIChatAssistant from "../components/calculators/AIChatAssistant/AIChatAssistant";
-import AITranslator from "../components/calculators/AITranslator/AITranslator";
-import AIQuestionGenerator from "../components/calculators/AIQuestionGenerator/AIQuestionGenerator";
-import AmortizationCalculator from "../components/calculators/AmortizationCalculator/AmortizationCalculator";
-import AspectRatioCalculator from "../components/calculators/AspectRatioCalculator/AspectRatioCalculator";
-import AverageTimeCalculator from "../components/calculators/AverageTimeCalculator/AverageTimeCalculator";
-import AverageAtomicMassCalculator from "../components/calculators/AverageAtomicMassCalculator/AverageAtomicMassCalculator";
-import AutoLoanCalculator from "../components/calculators/AutoLoanCalculator/AutoLoanCalculator";
-import BMICalculator from "../components/calculators/BMICalculator/BMICalculator";
-import BMRCalculator from "../components/calculators/BMRCalculator/BMRCalculator";
-import BetaCalculator from "../components/calculators/BetaCalculator/BetaCalculator";
-import BodyFatCalculator from "../components/calculators/BodyFatCalculator/BodyFatCalculator";
-import BloodPressureCalculator from "../components/calculators/BloodPressureCalculator/BloodPressureCalculator";
-import BoyleLawCalculator from "../components/calculators/BoylesLawCalculator/BoylesLawCalculator";
-import CalorieCalculator from "../components/calculators/CalorieCalculator/CalorieCalculator";
-import CaloriesBurnCalculator from "../components/calculators/CaloriesBurnCalculator/CaloriesBurnCalculator";
-import CashBackCalculator from "../components/calculators/CashBackCalculator/CashBackCalculator";
-import CapacitanceCalculator from "../components/calculators/CapacitanceCalculator/CapacitanceCalculator";
-import CeilingFanSizeCalculator from "../components/calculators/CeilingFanSizeCalculator/CeilingFanSizeCalculator";
-import CholesterolRatioCalculator from "../components/calculators/CholesterolRatioCalculator/CholesterolRatioCalculator";
-import CompoundInterestCalculator from "../components/calculators/CompoundInterestCalculator/CompoundInterestCalculator";
-import ConcreteCalculator from "../components/calculators/ConcreteCalculator/ConcreteCalculator";
-import ConversionCalculator from "../components/calculators/ConversionCalculator/ConversionCalculator";
-import CurtainSizeCalculator from "../components/calculators/CurtainSizeCalculator/CurtainSizeCalculator";
-import DiabetesRiskCalculator from "../components/calculators/DiabetesRiskCalculator/DiabetesRiskCalculator";
-import DateCalculator from "../components/calculators/DateCalculator/DateCalculator";
-import DueDateCalculator from "../components/calculators/DueDateCalculator/DueDateCalculator";
-import DBmToWattsCalculator from "../components/calculators/DBmToWattsCalculator/DBmToWattsCalculator";
-import DilutionRatioCalculator from "../components/calculators/DilutionRatioCalculator/DilutionRatioCalculator";
-import ElectricFluxCalculator from "../components/calculators/ElectricFluxCalculator/ElectricFluxCalculator";
-import ElectricPotentialCalculator from "../components/calculators/ElectricPotentialCalculator/ElectricPotentialCalculator";
-import DBmToMilliwattsCalculator from "../components/calculators/DBmToMilliwattsCalculator/DBmToMilliwattsCalculator";
-import FactorialCalculator from "../components/calculators/FactorialCalculator/FactorialCalculator";
-import MilliwattsToDBmCalculator from "../components/calculators/MilliwattsToDBmCalculator/MilliwattsToDBmCalculator";
-import FinanceCalculator from "../components/calculators/FinanceCalculator/FinanceCalculator";
-import FractionCalculator from "../components/calculators/FractionCalculator/FractionCalculator";
-import GPACalculator from "../components/calculators/GPACalculator/GPACalculator";
-import GPMCalculator from "../components/calculators/GPMCalculator/GPMCalculator";
-import GravitationalForceCalculator from "../components/calculators/GravitationalForceCalculator/GravitationalForceCalculator";
-import GradeCalculator from "../components/calculators/GradeCalculator/GradeCalculator";
-import HookesLawCalculator from "../components/calculators/HookesLawCalculator/HookesLawCalculator";
-import HoursCalculator from "../components/calculators/HoursCalculator/HoursCalculator";
-import IdealWeightCalculator from "../components/calculators/IdealWeightCalculator/IdealWeightCalculator";
-import IncomeTaxCalculator from "../components/calculators/IncomeTaxCalculator/IncomeTaxCalculator";
-import InflationCalculator from "../components/calculators/InflationCalculator/InflationCalculator";
-import InterestCalculator from "../components/calculators/InterestCalculator/InterestCalculator";
-import InterestRateCalculator from "../components/calculators/InterestRateCalculator/InterestRateCalculator";
-import InvestmentCalculator from "../components/calculators/InvestmentCalculator/InvestmentCalculator";
-import LoanCalculator from "../components/calculators/LoanCalculator/LoanCalculator";
-import LoanEMICalculator from "../components/calculators/LoanEMICalculator/LoanEMICalculator";
-import MacronutrientCalculator from "../components/calculators/MacronutrientCalculator/MacronutrientCalculator";
-import MeanCalculator from "../components/calculators/MeanCalculator/MeanCalculator";
-import OhmsLawCalculator from "../components/calculators/OhmsLawCalculator/OhmsLawCalculator";
-import OrbitalSpeedCalculator from "../components/calculators/OrbitalSpeedCalculator/OrbitalSpeedCalculator";
-import ProjectileMotionCalculator from "../components/calculators/ProjectileMotionCalculator/ProjectileMotionCalculator";
-import MortgageCalculator from "../components/calculators/MortgageCalculator/MortgageCalculator";
-import PaceCalculator from "../components/calculators/PaceCalculator/PaceCalculator";
-import PasswordGenerator from "../components/calculators/PasswordGenerator/PasswordGenerator";
-import PaymentCalculator from "../components/calculators/PaymentCalculator/PaymentCalculator";
-import PercentageCalculator from "../components/calculators/PercentageCalculator/PercentageCalculator";
-import PipeWeightCalculator from "../components/calculators/PipeWeightCalculator/PipeWeightCalculator";
-import PipeVolumeCalculator from "../components/calculators/PipeVolumeCalculator/PipeVolumeCalculator";
-import PipeScheduleLookup from "../components/calculators/PipeScheduleLookup/PipeScheduleLookup";
-import PipeCostEstimator from "../components/calculators/PipeCostEstimator/PipeCostEstimator";
-import PregnancyCalculator from "../components/calculators/PregnancyCalculator/PregnancyCalculator";
-import PregnancyConceptionCalculator from "../components/calculators/PregnancyConceptionCalculator/PregnancyConceptionCalculator";
-import RandomNumberGenerator from "../components/calculators/RandomNumberGenerator/RandomNumberGenerator";
-import ReadingTimeCalculator from "../components/calculators/ReadingTimeCalculator/ReadingTimeCalculator";
-import RetirementCalculator from "../components/calculators/RetirementCalculator/RetirementCalculator";
-import SalaryCalculator from "../components/calculators/SalaryCalculator/SalaryCalculator";
-import SampleDistributionCalculator from "../components/calculators/SampleDistributionCalculator/SampleDistributionCalculator";
-import SalesTaxCalculator from "../components/calculators/SalesTaxCalculator/SalesTaxCalculator";
-import ScientificCalculator from "../components/calculators/ScientificCalculator/ScientificCalculator";
-import ScatterPlotMaker from "../components/calculators/ScatterPlotMaker/ScatterPlotMaker";
-import SavingsGoalCalculator from "../components/calculators/SavingsGoalCalculator/SavingsGoalCalculator";
-import SSECalculator from "../components/calculators/SSECalculator/SSECalculator";
-// import ScreenshotCalculatorPage from "./ScreenshotCalculatorPage";
-import StandardDeviationCalculator from "../components/calculators/StandardDeviationCalculator/StandardDeviationCalculator";
-import SubnetCalculator from "../components/calculators/SubnetCalculator/SubnetCalculator";
-import WaterIntakeCalculator from "../components/calculators/WaterIntakeCalculator/WaterIntakeCalculator";
-import WeightGainCalculator from "../components/calculators/WeightGainCalculator/WeightGainCalculator";
-import WeightLossCalculator from "../components/calculators/WeightLossCalculator/WeightLossCalculator";
-import VO2MaxCalculator from "../components/calculators/VO2MaxCalculator/VO2MaxCalculator";
-import TimeCalculator from "../components/calculators/TimeCalculator/TimeCalculator";
-import TriangleCalculator from "../components/calculators/TriangleCalculator/TriangleCalculator";
-import UnitConverter from "../components/calculators/UnitConverter/UnitConverter";
-import VATGSTCalculator from "../components/calculators/VATGSTCalculator/VATGSTCalculator";
-import VelocityCalculator from "../components/calculators/VelocityCalculator/VelocityCalculator";
-import VoltageDropCalculator from "../components/calculators/VoltageDropCalculator/VoltageDropCalculator";
-import WattsToDBmCalculator from "../components/calculators/WattsToDBmCalculator/WattsToDBmCalculator";
-import WaveSpeedCalculator from "../components/calculators/WaveSpeedCalculator/WaveSpeedCalculator";
-import WordsPerMinuteCalculator from "../components/calculators/WordsPerMinuteCalculator/WordsPerMinuteCalculator";
-import WorkPowerEnergyCalculator from "../components/calculators/WorkPowerEnergyCalculator/WorkPowerEnergyCalculator";
+import { calculatorComponents } from "../components/calculators/calculatorComponentRegistry";
 import "./CalculatorPage.css";
-
-const calculatorComponents = {
-  "chat-with-ai": AIChatAssistant,
-  "ai-translator": AITranslator,
-  "ai-question-generator": AIQuestionGenerator,
-  "age-calculator": AgeCalculator,
-  "activation-energy-calculator": ActivationEnergyCalculator,
-  "angle-of-deviation-calculator": AngleOfDeviationCalculator,
-  "amortization-calculator": AmortizationCalculator,
-  "aspect-ratio-calculator": AspectRatioCalculator,
-  "average-time-calculator": AverageTimeCalculator,
-  "average-atomic-mass-calculator": AverageAtomicMassCalculator,
-  "auto-loan-calculator": AutoLoanCalculator,
-  "bmi-calculator": BMICalculator,
-  "bmr-calculator": BMRCalculator,
-  "beta-calculator": BetaCalculator,
-  "blood-pressure-calculator": BloodPressureCalculator,
-  "body-fat-calculator": BodyFatCalculator,
-  "boyles-law-calculator": BoyleLawCalculator,
-  "calorie-calculator": CalorieCalculator,
-  "calories-burn-calculator": CaloriesBurnCalculator,
-  "cash-back-calculator": CashBackCalculator,
-  "capacitance-calculator": CapacitanceCalculator,
-  "ceiling-fan-size-calculator": CeilingFanSizeCalculator,
-  "cholesterol-ratio-calculator": CholesterolRatioCalculator,
-  "compound-interest-calculator": CompoundInterestCalculator,
-  "concrete-calculator": ConcreteCalculator,
-  "conversion-calculator": ConversionCalculator,
-  "curtain-size-calculator": CurtainSizeCalculator,
-  "date-calculator": DateCalculator,
-  "due-date-calculator": DueDateCalculator,
-  "diabetes-risk-calculator": DiabetesRiskCalculator,
-  "dbm-to-watts-calculator": DBmToWattsCalculator,
-  "dbm-to-milliwatts-calculator": DBmToMilliwattsCalculator,
-  "dilution-ratio-calculator": DilutionRatioCalculator,
-  "electric-flux-calculator": ElectricFluxCalculator,
-  "electric-potential-calculator": ElectricPotentialCalculator,
-  "factorial-calculator": FactorialCalculator,
-  "finance-calculator": FinanceCalculator,
-  "fraction-calculator": FractionCalculator,
-  "gravitational-force-calculator": GravitationalForceCalculator,
-  "gpm-calculator": GPMCalculator,
-  "gpa-calculator": GPACalculator,
-  "grade-calculator": GradeCalculator,
-  "hookes-law-calculator": HookesLawCalculator,
-  "hours-calculator": HoursCalculator,
-  "ideal-weight-calculator": IdealWeightCalculator,
-  "income-tax-calculator": IncomeTaxCalculator,
-  "inflation-calculator": InflationCalculator,
-  "interest-calculator": InterestCalculator,
-  "interest-rate-calculator": InterestRateCalculator,
-  "investment-calculator": InvestmentCalculator,
-  "loan-calculator": LoanCalculator,
-  "loan-emi-calculator": LoanEMICalculator,
-  "macronutrient-calculator": MacronutrientCalculator,
-  "mean-calculator": MeanCalculator,
-  "milliwatts-to-dbm-calculator": MilliwattsToDBmCalculator,
-  "mortgage-calculator": MortgageCalculator,
-  "ohms-law-calculator": OhmsLawCalculator,
-  "orbital-speed-calculator": OrbitalSpeedCalculator,
-  "pace-calculator": PaceCalculator,
-  "password-generator": PasswordGenerator,
-  "payment-calculator": PaymentCalculator,
-  "percentage-calculator": PercentageCalculator,
-  "projectile-motion-calculator": ProjectileMotionCalculator,
-  "pipe-weight-calculator": PipeWeightCalculator,
-  "pipe-volume-calculator": PipeVolumeCalculator,
-  "pipe-schedule-lookup": PipeScheduleLookup,
-  "pipe-cost-estimator": PipeCostEstimator,
-  "pregnancy-calculator": PregnancyCalculator,
-  "pregnancy-conception-calculator": PregnancyConceptionCalculator,
-  "random-number-generator": RandomNumberGenerator,
-  "reading-time-calculator": ReadingTimeCalculator,
-  "retirement-calculator": RetirementCalculator,
-  "salary-calculator": SalaryCalculator,
-  "sample-distribution-calculator": SampleDistributionCalculator,
-  "sales-tax-calculator": SalesTaxCalculator,
-  "scatter-plot-maker": ScatterPlotMaker,
-  "savings-goal-calculator": SavingsGoalCalculator,
-  "sse-calculator": SSECalculator,
-  "scientific-calculator": ScientificCalculator,
-  // "screenshot-calculator": ScreenshotCalculatorPage,
-  "standard-deviation-calculator": StandardDeviationCalculator,
-  "subnet-calculator": SubnetCalculator,
-  "time-calculator": TimeCalculator,
-  "triangle-calculator": TriangleCalculator,
-  "unit-converter": UnitConverter,
-  "vat-gst-calculator": VATGSTCalculator,
-  "velocity-calculator": VelocityCalculator,
-  "voltage-drop-calculator": VoltageDropCalculator,
-  "words-per-minute-calculator": WordsPerMinuteCalculator,
-  "vo2-max-calculator": VO2MaxCalculator,
-  "water-intake-calculator": WaterIntakeCalculator,
-  "weight-gain-calculator": WeightGainCalculator,
-  "weight-loss-calculator": WeightLossCalculator,
-  "watts-to-dbm-calculator": WattsToDBmCalculator,
-  "wave-speed-calculator": WaveSpeedCalculator,
-  "work-power-energy-calculator": WorkPowerEnergyCalculator,
-};
 
 const getIconUrl = (iconPath) => {
   if (!iconPath) return "";
@@ -484,7 +290,13 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
     return <NotFound />;
   }
 
-  const CalculatorComponent = calculatorComponents[calculator.slug];
+  const componentKey = calculator.component_key || calculator.slug;
+  const CalculatorComponent = Object.prototype.hasOwnProperty.call(
+    calculatorComponents,
+    componentKey,
+  )
+    ? calculatorComponents[componentKey]
+    : null;
   const categorySlug = calculator.category_slug || calculator.category;
   const categoryName = calculator.category_name || categorySlug;
   const displayHeading = calculator.heading?.trim() || calculator.name;
