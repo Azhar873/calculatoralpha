@@ -93,6 +93,17 @@ import WattsToDBmCalculator from "./WattsToDBmCalculator/WattsToDBmCalculator";
 import WaveSpeedCalculator from "./WaveSpeedCalculator/WaveSpeedCalculator";
 import WordsPerMinuteCalculator from "./WordsPerMinuteCalculator/WordsPerMinuteCalculator";
 import WorkPowerEnergyCalculator from "./WorkPowerEnergyCalculator/WorkPowerEnergyCalculator";
+import CNCMachiningTimeCalculator from "./CNCMachiningTimeCalculator/CNCMachiningTimeCalculator";
+import CuttingSpeedCalculator from "./CuttingSpeedCalculator/CuttingSpeedCalculator";
+import GearRatioCalculator from "./GearRatioCalculator/GearRatioCalculator";
+import HydraulicCylinderForceCalculator from "./HydraulicCylinderForceCalculator/HydraulicCylinderForceCalculator";
+import MachineHourRateCalculator from "./MachineHourRateCalculator/MachineHourRateCalculator";
+import MetalWeightCalculator from "./MetalWeightCalculator/MetalWeightCalculator";
+import OEECalculator from "./OEECalculator/OEECalculator";
+import PlateWeightCalculator from "./PlateWeightCalculator/PlateWeightCalculator";
+import ProductionCapacityCalculator from "./ProductionCapacityCalculator/ProductionCapacityCalculator";
+import PumpPowerCalculator from "./PumpPowerCalculator/PumpPowerCalculator";
+import SteelWeightCalculator from "./SteelWeightCalculator/SteelWeightCalculator";
 
 export const calculatorComponents = {
   "chat-with-ai": AIChatAssistant,
@@ -115,9 +126,11 @@ export const calculatorComponents = {
   "calorie-calculator": CalorieCalculator,
   "calories-burn-calculator": CaloriesBurnCalculator,
   "cash-back-calculator": CashBackCalculator,
+  "cnc-machining-time-calculator": CNCMachiningTimeCalculator,
   "capacitance-calculator": CapacitanceCalculator,
   "ceiling-fan-size-calculator": CeilingFanSizeCalculator,
   "cholesterol-ratio-calculator": CholesterolRatioCalculator,
+  "cutting-speed-calculator": CuttingSpeedCalculator,
   "compound-interest-calculator": CompoundInterestCalculator,
   "concrete-calculator": ConcreteCalculator,
   "conversion-calculator": ConversionCalculator,
@@ -136,9 +149,11 @@ export const calculatorComponents = {
   "gravitational-force-calculator": GravitationalForceCalculator,
   "gpm-calculator": GPMCalculator,
   "gpa-calculator": GPACalculator,
+  "gear-ratio-calculator": GearRatioCalculator,
   "grade-calculator": GradeCalculator,
   "hookes-law-calculator": HookesLawCalculator,
   "hours-calculator": HoursCalculator,
+  "hydraulic-cylinder-force-calculator": HydraulicCylinderForceCalculator,
   "ideal-weight-calculator": IdealWeightCalculator,
   "income-tax-calculator": IncomeTaxCalculator,
   "inflation-calculator": InflationCalculator,
@@ -148,10 +163,13 @@ export const calculatorComponents = {
   "loan-calculator": LoanCalculator,
   "loan-emi-calculator": LoanEMICalculator,
   "macronutrient-calculator": MacronutrientCalculator,
+  "machine-hour-rate-calculator": MachineHourRateCalculator,
+  "metal-weight-calculator": MetalWeightCalculator,
   "mean-calculator": MeanCalculator,
   "milliwatts-to-dbm-calculator": MilliwattsToDBmCalculator,
   "mortgage-calculator": MortgageCalculator,
   "ohms-law-calculator": OhmsLawCalculator,
+  "oee-calculator": OEECalculator,
   "orbital-speed-calculator": OrbitalSpeedCalculator,
   "pace-calculator": PaceCalculator,
   "password-generator": PasswordGenerator,
@@ -162,8 +180,11 @@ export const calculatorComponents = {
   "pipe-volume-calculator": PipeVolumeCalculator,
   "pipe-schedule-lookup": PipeScheduleLookup,
   "pipe-cost-estimator": PipeCostEstimator,
+  "plate-weight-calculator": PlateWeightCalculator,
   "pregnancy-calculator": PregnancyCalculator,
   "pregnancy-conception-calculator": PregnancyConceptionCalculator,
+  "production-capacity-calculator": ProductionCapacityCalculator,
+  "pump-power-calculator": PumpPowerCalculator,
   "random-number-generator": RandomNumberGenerator,
   "reading-time-calculator": ReadingTimeCalculator,
   "retirement-calculator": RetirementCalculator,
@@ -175,6 +196,7 @@ export const calculatorComponents = {
   "sse-calculator": SSECalculator,
   "scientific-calculator": ScientificCalculator,
   "standard-deviation-calculator": StandardDeviationCalculator,
+  "steel-weight-calculator": SteelWeightCalculator,
   "subnet-calculator": SubnetCalculator,
   "time-calculator": TimeCalculator,
   "triangle-calculator": TriangleCalculator,
@@ -196,11 +218,13 @@ const componentAcronyms = {
   ai: "AI",
   bmi: "BMI",
   bmr: "BMR",
+  cnc: "CNC",
   dbm: "dBm",
   emi: "EMI",
   gpa: "GPA",
   gpm: "GPM",
   gst: "GST",
+  oee: "OEE",
   sse: "SSE",
   vat: "VAT",
   vo2: "VO2",
@@ -260,6 +284,19 @@ const componentCategoryGroups = {
     "sse-calculator",
     "standard-deviation-calculator",
     "triangle-calculator",
+  ]),
+  industrial: new Set([
+    "cnc-machining-time-calculator",
+    "cutting-speed-calculator",
+    "gear-ratio-calculator",
+    "hydraulic-cylinder-force-calculator",
+    "machine-hour-rate-calculator",
+    "metal-weight-calculator",
+    "oee-calculator",
+    "plate-weight-calculator",
+    "production-capacity-calculator",
+    "pump-power-calculator",
+    "steel-weight-calculator",
   ]),
   science: new Set([
     "activation-energy-calculator",

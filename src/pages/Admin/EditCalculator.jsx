@@ -36,6 +36,7 @@ import "./EditCalculator.css";
 const categoryTerms = {
   finance: ["finance", "financial"],
   health: ["health", "fitness"],
+  industrial: ["industrial"],
   math: ["math"],
   science: ["science"],
   other: ["other"],
