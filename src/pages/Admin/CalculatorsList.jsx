@@ -2,10 +2,32 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pencil, Trash2 } from "lucide-react";
 import {
+  getAdminCategories,
   getAdminCalculators,
   updateAdminCalculator,
   deleteAdminCalculator,
 } from "../../services/adminApi";
+import { calculatorComponentOptions } from "../../components/calculators/calculatorComponentRegistry";
+
+const categoryTerms = {
+  finance: ["finance", "financial"],
+  health: ["health", "fitness"],
+  math: ["math"],
+  science: ["science"],
+  other: ["other"],
+};
+
+const findCategoryName = (categories, group) => {
+  const terms = categoryTerms[group] || [];
+  return categories.find((category) => {
+    const categoryText = `${category.name || ""} ${category.slug || ""}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    return terms.some((term) =>
+      categoryText.includes(term.replace(/[^a-z0-9]/g, "")),
+    );
+  })?.name;
+};
 
 const CalculatorsList = () => {
   const [calculators, setCalculators] = useState([]);
@@ -13,6 +35,10 @@ const CalculatorsList = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [entriesPerPage, setEntriesPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
+  const [sortConfig, setSortConfig] = useState({
+    key: "name",
+    direction: "asc",
+  });
 
   useEffect(() => {
     fetchCalculators();
@@ -20,13 +46,36 @@ const CalculatorsList = () => {
 
   const fetchCalculators = async () => {
     try {
-      const data = await getAdminCalculators();
-      setCalculators(
-        data.map((calc) => ({
-          ...calc,
-          is_active: Number(calc.is_active) === 1 ? 1 : 0,
-        })),
+      const [data, categories] = await Promise.all([
+        getAdminCalculators(),
+        getAdminCategories(),
+      ]);
+      const savedCalculators = data.map((calc) => ({
+        ...calc,
+        is_active: Number(calc.is_active) === 1 ? 1 : 0,
+        is_registry_draft: false,
+      }));
+      const configuredComponentKeys = new Set(
+        savedCalculators
+          .map((calc) => calc.component_key || calc.slug)
+          .filter(Boolean),
       );
+      const unconfiguredCalculators = calculatorComponentOptions
+        .filter((option) => !configuredComponentKeys.has(option.key))
+        .map((option) => ({
+          id: `component:${option.key}`,
+          component_key: option.key,
+          name: option.label,
+          heading: option.label,
+          slug: option.key,
+          category_name:
+            findCategoryName(categories, option.categoryGroup) ||
+            "Choose category",
+          is_active: 0,
+          is_registry_draft: true,
+        }));
+
+      setCalculators([...savedCalculators, ...unconfiguredCalculators]);
     } catch (error) {
       console.error("Error fetching calculators", error);
     } finally {
@@ -58,18 +107,110 @@ const CalculatorsList = () => {
   const filteredCalculators = calculators.filter(
     (calc) =>
       calc.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      calc.category_name?.toLowerCase().includes(searchTerm.toLowerCase()),
+      calc.category_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      calc.slug?.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+  const sortedCalculators = [...filteredCalculators].sort((left, right) => {
+    let leftValue;
+    let rightValue;
+
+    switch (sortConfig.key) {
+      case "id":
+        leftValue = left.is_registry_draft
+          ? Number.MAX_SAFE_INTEGER
+          : Number(left.id);
+        rightValue = right.is_registry_draft
+          ? Number.MAX_SAFE_INTEGER
+          : Number(right.id);
+        break;
+      case "heading":
+        leftValue = left.heading || "";
+        rightValue = right.heading || "";
+        break;
+      case "category":
+        leftValue = left.category_name || "";
+        rightValue = right.category_name || "";
+        break;
+      case "status":
+        leftValue = left.is_registry_draft
+          ? "Not configured"
+          : left.is_active
+            ? "Active"
+            : "Draft";
+        rightValue = right.is_registry_draft
+          ? "Not configured"
+          : right.is_active
+            ? "Active"
+            : "Draft";
+        break;
+      default:
+        leftValue = left.name || "";
+        rightValue = right.name || "";
+    }
+
+    const comparison =
+      typeof leftValue === "number" && typeof rightValue === "number"
+        ? leftValue - rightValue
+        : String(leftValue).localeCompare(String(rightValue), undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
+
+    return sortConfig.direction === "asc" ? comparison : -comparison;
+  });
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredCalculators.length / entriesPerPage),
+    Math.ceil(sortedCalculators.length / entriesPerPage),
   );
   const visiblePage = Math.min(currentPage, totalPages);
   const firstEntryIndex = (visiblePage - 1) * entriesPerPage;
-  const visibleCalculators = filteredCalculators.slice(
+  const visibleCalculators = sortedCalculators.slice(
     firstEntryIndex,
     firstEntryIndex + entriesPerPage,
   );
+
+  const handleSort = (key) => {
+    setSortConfig((current) => ({
+      key,
+      direction:
+        current.key === key && current.direction === "asc" ? "desc" : "asc",
+    }));
+    setCurrentPage(1);
+  };
+
+  const renderSortHeader = (label, key) => (
+    <button
+      type="button"
+      onClick={() => handleSort(key)}
+      style={{
+        padding: 0,
+        border: 0,
+        background: "none",
+        color: "inherit",
+        font: "inherit",
+        fontWeight: "inherit",
+        cursor: "pointer",
+      }}
+      aria-label={`Sort by ${label} ${
+        sortConfig.key === key && sortConfig.direction === "asc"
+          ? "descending"
+          : "ascending"
+      }`}
+    >
+      {label}
+      {sortConfig.key === key
+        ? sortConfig.direction === "asc"
+          ? " ↑"
+          : " ↓"
+        : ""}
+    </button>
+  );
+  const getAriaSort = (key) =>
+    sortConfig.key === key
+      ? sortConfig.direction === "asc"
+        ? "ascending"
+        : "descending"
+      : "none";
 
   useEffect(() => {
     if (currentPage > totalPages) {
@@ -131,6 +272,10 @@ const CalculatorsList = () => {
   return (
     <div>
       <h1 className="admin-page-title">Calculators</h1>
+      <p>
+        Implemented calculator types appear here automatically. Configure a
+        draft before enabling it on the public site.
+      </p>
 
       <div className="admin-card">
         <div className="admin-table-controls">
@@ -178,52 +323,83 @@ const CalculatorsList = () => {
         <table className="admin-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Calculator Name</th>
-              <th>Calculator Heading</th>
-              <th>Category</th>
-              <th>Status</th>
+              <th aria-sort={getAriaSort("id")}>
+                {renderSortHeader("#", "id")}
+              </th>
+              <th aria-sort={getAriaSort("name")}>
+                {renderSortHeader("Calculator Name", "name")}
+              </th>
+              <th aria-sort={getAriaSort("heading")}>
+                {renderSortHeader("Calculator Heading", "heading")}
+              </th>
+              <th aria-sort={getAriaSort("category")}>
+                {renderSortHeader("Category", "category")}
+              </th>
+              <th aria-sort={getAriaSort("status")}>
+                {renderSortHeader("Status", "status")}
+              </th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
             {visibleCalculators.map((calc) => (
               <tr key={calc.id}>
-                <td>{calc.id}</td>
+                <td>{calc.is_registry_draft ? "—" : calc.id}</td>
                 <td>{calc.name}</td>
                 <td>{calc.heading}</td>
                 <td>{calc.category_name?.toUpperCase()}</td>
-                <td>{calc.is_active ? "Active" : "Disabled"}</td>
                 <td>
-                  <Link
-                    to={`/admin/calculators/edit/${calc.id}`}
-                    style={{ color: "#4caf50", marginRight: "10px" }}
-                  >
-                    <Pencil size={16} />
-                  </Link>
-                  <button
-                    onClick={() => handleToggleActive(calc.id, calc.is_active)}
-                    style={{
-                      color: calc.is_active ? "#f39c12" : "#2e7d32",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      marginRight: "10px",
-                    }}
-                  >
-                    {calc.is_active ? "Disable" : "Enable"}
-                  </button>
-                  <button
-                    onClick={() => handleDelete(calc.id)}
-                    style={{
-                      color: "#f44336",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  {calc.is_registry_draft
+                    ? "Not configured"
+                    : calc.is_active
+                      ? "Active"
+                      : "Draft"}
+                </td>
+                <td>
+                  {calc.is_registry_draft ? (
+                    <Link
+                      to={`/admin/calculators/new?component=${encodeURIComponent(calc.component_key)}`}
+                      className="admin-btn"
+                    >
+                      Configure
+                    </Link>
+                  ) : (
+                    <>
+                      <Link
+                        to={`/admin/calculators/edit/${calc.id}`}
+                        style={{ color: "#4caf50", marginRight: "10px" }}
+                        aria-label={`Edit ${calc.name}`}
+                      >
+                        <Pencil size={16} />
+                      </Link>
+                      <button
+                        onClick={() =>
+                          handleToggleActive(calc.id, calc.is_active)
+                        }
+                        style={{
+                          color: calc.is_active ? "#f39c12" : "#2e7d32",
+                          background: "none",
+                          border: "none",
+                          cursor: "pointer",
+                          marginRight: "10px",
+                        }}
+                      >
+                        {calc.is_active ? "Disable" : "Enable"}
+                      </button>
+                      <button
+                        onClick={() => handleDelete(calc.id)}
+                        style={{
+                          color: "#f44336",
+                          background: "none",
+                          border: "none",
+                          cursor: "pointer",
+                        }}
+                        aria-label={`Delete ${calc.name}`}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

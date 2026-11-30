@@ -48,13 +48,13 @@ function CategoryCard({ slug, title, icon, calculators, gradient }) {
       </div>
 
       <div className="category-calculators">
-        {sortedCalculators.slice(0, 10).map((calc, index) => (
+        {sortedCalculators.slice(0, 6).map((calc, index) => (
             <Link key={index} to={calc.path} className="calculator-link">
               {calc.name}
             </Link>
         ))}
       </div>
-      {slug && sortedCalculators.length > 10 && (
+      {slug && sortedCalculators.length > 6 && (
         <Link
           to={`/${slug}`}
           className="category-show-more"

@@ -1,21 +1,43 @@
 import React, { useEffect, useState } from 'react';
 import { Building2 } from 'lucide-react';
-import { getStats } from '../../services/adminApi';
+import { getAdminCalculators } from '../../services/adminApi';
+import { calculatorComponentOptions } from '../../components/calculators/calculatorComponentRegistry';
 
 const Dashboard = () => {
     const [stats, setStats] = useState({
         total_calculators: 0,
-        index_calculators: 0,
-        no_index_calculators: 0,
-        total_categories: 0
+        active_calculators: 0,
+        inactive_calculators: 0,
+        not_configured_calculators: 0,
     });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const data = await getStats();
-                setStats(data);
+                const calculators = await getAdminCalculators();
+                const configuredComponentKeys = new Set(
+                    calculators
+                        .map(
+                            (calculator) =>
+                                calculator.component_key || calculator.slug,
+                        )
+                        .filter(Boolean),
+                );
+                const notConfiguredCount = calculatorComponentOptions.filter(
+                    (option) => !configuredComponentKeys.has(option.key),
+                ).length;
+                const activeCount = calculators.filter(
+                    (calculator) => Number(calculator.is_active) === 1,
+                ).length;
+                const inactiveCount = calculators.length - activeCount;
+
+                setStats({
+                    total_calculators: calculators.length + notConfiguredCount,
+                    active_calculators: activeCount,
+                    inactive_calculators: inactiveCount,
+                    not_configured_calculators: notConfiguredCount,
+                });
             } catch (error) {
                 console.error("Failed to load stats", error);
             } finally {
@@ -84,7 +106,7 @@ const Dashboard = () => {
                 <div className="stat-card">
                     <div className="stat-icon"><Building2 size={24} /></div>
                     <div className="stat-info">
-                        <h3>Total Calculator</h3>
+                        <h3>Total Calculators</h3>
                         <p>{stats.total_calculators}</p>
                     </div>
                 </div>
@@ -92,16 +114,24 @@ const Dashboard = () => {
                 <div className="stat-card">
                     <div className="stat-icon"><Building2 size={24} /></div>
                     <div className="stat-info">
-                        <h3>Index Calculator</h3>
-                        <p>{stats.index_calculators}</p>
+                        <h3>Active Calculators</h3>
+                        <p>{stats.active_calculators}</p>
                     </div>
                 </div>
                 
                 <div className="stat-card">
                     <div className="stat-icon"><Building2 size={24} /></div>
                     <div className="stat-info">
-                        <h3>No Index Calculator</h3>
-                        <p>{stats.no_index_calculators}</p>
+                        <h3>Draft / Inactive</h3>
+                        <p>{stats.inactive_calculators}</p>
+                    </div>
+                </div>
+
+                <div className="stat-card">
+                    <div className="stat-icon"><Building2 size={24} /></div>
+                    <div className="stat-info">
+                        <h3>Not Configured</h3>
+                        <p>{stats.not_configured_calculators}</p>
                     </div>
                 </div>
             </div>

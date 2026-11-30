@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import {
   getAdminCalculators,
   getAdminCalculatorById,
@@ -33,9 +33,31 @@ import {
 import "ckeditor5/ckeditor5.css";
 import "./EditCalculator.css";
 
+const categoryTerms = {
+  finance: ["finance", "financial"],
+  health: ["health", "fitness"],
+  math: ["math"],
+  science: ["science"],
+  other: ["other"],
+};
+
+const findCategoryForGroup = (categories, group) => {
+  const terms = categoryTerms[group] || [];
+  return categories.find((category) => {
+    const categoryText = `${category.name || ""} ${category.slug || ""}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    return terms.some((term) =>
+      categoryText.includes(term.replace(/[^a-z0-9]/g, "")),
+    );
+  });
+};
+
 const EditCalculator = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedComponentKey = searchParams.get("component") || "";
   const isEditMode = Boolean(id);
   const editorRef = useRef(null);
 
@@ -51,8 +73,8 @@ const EditCalculator = () => {
     meta_description: "",
     no_index: 0,
     mathjax: 0,
-    is_active: 1,
-    sitemap_index: 1,
+    is_active: 0,
+    sitemap_index: 0,
     description: "",
   });
 
@@ -87,13 +109,37 @@ const EditCalculator = () => {
             sitemap_index: typeof calc.sitemap_index !== "undefined" ? Number(calc.sitemap_index) : 1,
             description: calc.description || "",
           });
+        } else if (requestedComponentKey) {
+          const option = calculatorComponentOptions.find(
+            (item) => item.key === requestedComponentKey,
+          );
+          if (!option) {
+            throw new Error("The requested calculator type is not available.");
+          }
+          const suggestedCategory = findCategoryForGroup(
+            cats,
+            option.categoryGroup,
+          );
+          setFormData((previous) => ({
+            ...previous,
+            name: option.label,
+            slug: option.key,
+            component_key: option.key,
+            heading: option.label,
+            meta_title: option.label,
+            category_id: suggestedCategory
+              ? String(suggestedCategory.id)
+              : "",
+            is_active: 0,
+            sitemap_index: 0,
+          }));
         }
       } catch (error) {
         console.error("Failed to load data", error);
       }
     };
     loadData();
-  }, [id, isEditMode]);
+  }, [id, isEditMode, requestedComponentKey]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -133,7 +179,7 @@ const EditCalculator = () => {
         alert("Calculator updated successfully");
       } else {
         await createAdminCalculator(dataToSave);
-        alert("Calculator created successfully");
+        alert("Calculator saved as a draft. Enable it when it is ready to publish.");
         navigate("/admin/calculators");
       }
       
@@ -181,6 +227,12 @@ const EditCalculator = () => {
       </h1>
 
       <form onSubmit={handleSubmit} className="admin-card">
+        {!isEditMode && (
+          <p role="status">
+            New calculators are saved inactive and excluded from the sitemap by
+            default. You can edit their details before enabling them.
+          </p>
+        )}
         <div style={{ display: "flex", gap: "2rem" }}>
           <div style={{ flex: 2 }}>
             <div className="admin-form-group">

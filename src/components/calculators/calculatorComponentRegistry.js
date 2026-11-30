@@ -207,6 +207,88 @@ const componentAcronyms = {
 };
 
 const lowercaseWords = new Set(["and", "of", "to", "with"]);
+const componentCategoryGroups = {
+  finance: new Set([
+    "auto-loan-calculator",
+    "cash-back-calculator",
+    "compound-interest-calculator",
+    "finance-calculator",
+    "income-tax-calculator",
+    "inflation-calculator",
+    "interest-calculator",
+    "interest-rate-calculator",
+    "investment-calculator",
+    "loan-calculator",
+    "loan-emi-calculator",
+    "mortgage-calculator",
+    "payment-calculator",
+    "retirement-calculator",
+    "salary-calculator",
+    "sales-tax-calculator",
+    "savings-goal-calculator",
+    "vat-gst-calculator",
+  ]),
+  health: new Set([
+    "bmi-calculator",
+    "bmr-calculator",
+    "blood-pressure-calculator",
+    "body-fat-calculator",
+    "calorie-calculator",
+    "calories-burn-calculator",
+    "cholesterol-ratio-calculator",
+    "diabetes-risk-calculator",
+    "ideal-weight-calculator",
+    "macronutrient-calculator",
+    "pace-calculator",
+    "pregnancy-calculator",
+    "pregnancy-conception-calculator",
+    "due-date-calculator",
+    "vo2-max-calculator",
+    "water-intake-calculator",
+    "weight-gain-calculator",
+    "weight-loss-calculator",
+  ]),
+  math: new Set([
+    "average-time-calculator",
+    "factorial-calculator",
+    "fraction-calculator",
+    "mean-calculator",
+    "percentage-calculator",
+    "random-number-generator",
+    "sample-distribution-calculator",
+    "scientific-calculator",
+    "sse-calculator",
+    "standard-deviation-calculator",
+    "triangle-calculator",
+  ]),
+  science: new Set([
+    "activation-energy-calculator",
+    "angle-of-deviation-calculator",
+    "average-atomic-mass-calculator",
+    "boyles-law-calculator",
+    "capacitance-calculator",
+    "dbm-to-milliwatts-calculator",
+    "dbm-to-watts-calculator",
+    "dilution-ratio-calculator",
+    "electric-flux-calculator",
+    "electric-potential-calculator",
+    "gravitational-force-calculator",
+    "hookes-law-calculator",
+    "milliwatts-to-dbm-calculator",
+    "ohms-law-calculator",
+    "orbital-speed-calculator",
+    "projectile-motion-calculator",
+    "velocity-calculator",
+    "voltage-drop-calculator",
+    "watts-to-dbm-calculator",
+    "wave-speed-calculator",
+    "work-power-energy-calculator",
+  ]),
+};
+
+const getCalculatorCategoryGroup = (key) =>
+  Object.entries(componentCategoryGroups).find(([, keys]) => keys.has(key))?.[0] ||
+  "other";
 
 const formatComponentLabel = (key) =>
   key
@@ -220,4 +302,8 @@ const formatComponentLabel = (key) =>
 
 export const calculatorComponentOptions = Object.keys(calculatorComponents)
   .sort((left, right) => left.localeCompare(right))
-  .map((key) => ({ key, label: formatComponentLabel(key) }));
+  .map((key) => ({
+    key,
+    label: formatComponentLabel(key),
+    categoryGroup: getCalculatorCategoryGroup(key),
+  }));
