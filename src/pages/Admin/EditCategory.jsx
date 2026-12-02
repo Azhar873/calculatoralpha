@@ -10,6 +10,17 @@ import {
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return "";
+  if (/^https?:\/\//i.test(imagePath)) return imagePath;
+
+  const apiBase = import.meta.env.VITE_API_URL || "";
+  const baseUrl = apiBase.replace(/\/api\/?$/, "");
+  if (imagePath.startsWith("/")) return `${baseUrl}${imagePath}`;
+  if (imagePath.startsWith("uploads/")) return `${baseUrl}/${imagePath}`;
+  return `${baseUrl}/uploads/icons/${imagePath}`;
+};
+
 const EditCategory = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -20,6 +31,7 @@ const EditCategory = () => {
     slug: "",
     icon: "",
     color: "",
+    banner_image: "",
     description: "",
     meta_title: "",
     meta_description: "",
@@ -28,37 +40,28 @@ const EditCategory = () => {
   const [loading, setLoading] = useState(isEditMode);
   const [uploading, setUploading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState("");
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const [bannerPreviewUrl, setBannerPreviewUrl] = useState("");
 
   useEffect(() => {
     if (isEditMode) {
       const loadCategory = async () => {
         try {
           const cat = await getAdminCategoryById(id);
-          const apiBase = import.meta.env.VITE_API_URL || "";
-          const baseUrl = apiBase.replace(/\/api\/?$/, "");
-          let iconPath = cat.icon || "";
-
-          if (iconPath && !iconPath.startsWith("http")) {
-            if (iconPath.startsWith("/")) {
-              iconPath = `${baseUrl}${iconPath}`;
-            } else if (iconPath.startsWith("uploads/")) {
-              iconPath = `${baseUrl}/${iconPath}`;
-            } else {
-              iconPath = `${baseUrl}/uploads/icons/${iconPath}`;
-            }
-          }
 
           setFormData({
             name: cat.name || "",
             slug: cat.slug || "",
             icon: cat.icon || "",
             color: cat.color || "",
+            banner_image: cat.banner_image || "",
             description: cat.description || "",
             meta_title: cat.meta_title || "",
             meta_description: cat.meta_description || "",
             meta_keywords: cat.meta_keywords || "",
           });
-          setPreviewUrl(iconPath);
+          setPreviewUrl(getImageUrl(cat.icon || ""));
+          setBannerPreviewUrl(getImageUrl(cat.banner_image || ""));
         } catch (error) {
           console.error("Failed to load category", error);
           alert("Category not found");
@@ -71,9 +74,17 @@ const EditCategory = () => {
     }
   }, [id, isEditMode, navigate]);
 
+  useEffect(() => () => {
+    if (previewUrl.startsWith("blob:")) URL.revokeObjectURL(previewUrl);
+    if (bannerPreviewUrl.startsWith("blob:")) URL.revokeObjectURL(bannerPreviewUrl);
+  }, [previewUrl, bannerPreviewUrl]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === "banner_image") {
+      setBannerPreviewUrl(getImageUrl(value));
+    }
   };
 
   const handleRemoveIcon = async () => {
@@ -129,6 +140,47 @@ const EditCategory = () => {
     }
   };
 
+  const handleRemoveBannerImage = async () => {
+    if (!window.confirm("Remove this category banner image?")) return;
+
+    const imagePath = formData.banner_image.replace(/^\/+/, "");
+    if (imagePath.startsWith("uploads/icons/")) {
+      try {
+        await deleteAdminFile(imagePath);
+      } catch (error) {
+        alert(`Failed to delete banner image: ${error.message}`);
+        return;
+      }
+    }
+
+    setBannerPreviewUrl("");
+    setFormData((prev) => ({ ...prev, banner_image: "" }));
+  };
+
+  const handleBannerFileChange = async (e) => {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    setBannerUploading(true);
+    try {
+      const response = await uploadCategoryIcon(file);
+      const imagePath = response.path || response.filename;
+      if (!imagePath) {
+        throw new Error("The upload did not return an image path.");
+      }
+
+      setFormData((prev) => ({ ...prev, banner_image: imagePath }));
+      setBannerPreviewUrl(getImageUrl(imagePath));
+    } catch (error) {
+      alert(`Failed to upload banner image: ${error.message}`);
+      console.error("Category banner upload failed", error);
+    } finally {
+      setBannerUploading(false);
+      input.value = "";
+    }
+  };
+
   const handleEditorChange = (value) => {
     setFormData((prev) => ({ ...prev, description: value }));
   };
@@ -156,6 +208,7 @@ const EditCategory = () => {
       // Ensure color is valid or empty
       color: formData.color ? formData.color.trim() : '',
       icon: formData.icon ? formData.icon.trim() : '',
+      banner_image: formData.banner_image ? formData.banner_image.trim() : '',
     };
     
     console.log("Submitting category data:", submitData);
@@ -345,6 +398,54 @@ const EditCategory = () => {
           </div>
 
           <div className="admin-form-group">
+            <label htmlFor="cat_banner_image">Category Banner Image</label>
+            <input
+              id="cat_banner_image"
+              type="text"
+              className="admin-form-control"
+              name="banner_image"
+              value={formData.banner_image}
+              onChange={handleChange}
+              placeholder="Image URL or uploaded image path"
+            />
+            <input
+              id="cat_banner_file"
+              type="file"
+              accept="image/*"
+              onChange={handleBannerFileChange}
+              className="admin-file-input"
+              disabled={bannerUploading}
+            />
+            <label htmlFor="cat_banner_file">Upload an image for this category</label>
+            {bannerUploading && <p role="status">Uploading banner image...</p>}
+            {bannerPreviewUrl && (
+              <div style={{ marginTop: "0.75rem" }}>
+                <img
+                  src={bannerPreviewUrl}
+                  alt={`${formData.name || "Category"} banner preview`}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    maxWidth: 600,
+                    maxHeight: 220,
+                    objectFit: "cover",
+                    borderRadius: 8,
+                  }}
+                />
+                <button
+                  type="button"
+                  className="admin-btn-outline"
+                  style={{ marginTop: "0.5rem" }}
+                  onClick={handleRemoveBannerImage}
+                  disabled={bannerUploading}
+                >
+                  Remove banner image
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="admin-form-group">
             <label>Description</label>
             <div
               style={{
@@ -399,7 +500,11 @@ const EditCategory = () => {
           </div>
 
           <div style={{ marginTop: "2rem", display: "flex", gap: "1rem" }}>
-            <button type="submit" className="admin-btn">
+            <button
+              type="submit"
+              className="admin-btn"
+              disabled={uploading || bannerUploading}
+            >
               {isEditMode ? "Update Category" : "Save Category"}
             </button>
             <button
