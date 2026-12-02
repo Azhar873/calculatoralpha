@@ -1,11 +1,13 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { ImagePlus, Upload, X } from "lucide-react";
 import {
   getAdminCalculators,
   getAdminCalculatorById,
   getAdminCategories,
   createAdminCalculator,
   updateAdminCalculator,
+  uploadCategoryIcon,
 } from "../../services/adminApi";
 import { calculatorComponentOptions } from "../../components/calculators/calculatorComponentRegistry";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
@@ -54,6 +56,21 @@ const findCategoryForGroup = (categories, group) => {
   });
 };
 
+const getCalculatorImageUrl = (imagePath) => {
+  if (!imagePath) return "";
+  if (/^https?:\/\//i.test(imagePath)) return imagePath;
+
+  const apiBase = import.meta.env.VITE_API_URL || "";
+  const baseUrl = apiBase.replace(/\/api\/?$/, "");
+  if (imagePath.startsWith("/")) return `${baseUrl}${imagePath}`;
+  if (imagePath.startsWith("uploads/")) return `${baseUrl}/${imagePath}`;
+  return `${baseUrl}/uploads/icons/${imagePath}`;
+};
+
+const isImageReference = (value) =>
+  /^(https?:\/\/|\/|uploads\/)/i.test(value || "") ||
+  /\.(png|jpe?g|svg|webp|gif)(?:[?#].*)?$/i.test(value || "");
+
 const EditCalculator = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -64,9 +81,12 @@ const EditCalculator = () => {
 
   const [categories, setCategories] = useState([]);
   const [existingCalculators, setExistingCalculators] = useState([]);
+  const [iconUploading, setIconUploading] = useState(false);
+  const [iconPreviewUrl, setIconPreviewUrl] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     slug: "",
+    icon: "",
     component_key: "",
     heading: "",
     category_id: "",
@@ -78,6 +98,15 @@ const EditCalculator = () => {
     sitemap_index: 0,
     description: "",
   });
+
+  useEffect(
+    () => () => {
+      if (iconPreviewUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(iconPreviewUrl);
+      }
+    },
+    [iconPreviewUrl],
+  );
 
   useEffect(() => {
     const loadData = async () => {
@@ -94,6 +123,7 @@ const EditCalculator = () => {
           setFormData({
             name: calc.name || "",
             slug: calc.slug || "",
+            icon: calc.icon || "",
             component_key: calc.component_key || calc.slug || "",
             heading: calc.heading || "",
             category_id: calc.category_id || "",
@@ -110,6 +140,11 @@ const EditCalculator = () => {
             sitemap_index: typeof calc.sitemap_index !== "undefined" ? Number(calc.sitemap_index) : 1,
             description: calc.description || "",
           });
+          setIconPreviewUrl(
+            isImageReference(calc.icon)
+              ? getCalculatorImageUrl(calc.icon)
+              : "",
+          );
         } else if (requestedComponentKey) {
           const option = calculatorComponentOptions.find(
             (item) => item.key === requestedComponentKey,
@@ -148,6 +183,39 @@ const EditCalculator = () => {
       ...prev,
       [name]: type === "checkbox" ? (checked ? 1 : 0) : value,
     }));
+    if (name === "icon") {
+      setIconPreviewUrl(
+        isImageReference(value) ? getCalculatorImageUrl(value) : "",
+      );
+    }
+  };
+
+  const handleIconFileChange = async (e) => {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    setIconUploading(true);
+    try {
+      const response = await uploadCategoryIcon(file);
+      const imagePath = response.path || response.filename;
+      if (!imagePath) {
+        throw new Error("The upload did not return an image path.");
+      }
+
+      setFormData((prev) => ({ ...prev, icon: imagePath }));
+      setIconPreviewUrl(getCalculatorImageUrl(imagePath));
+    } catch (error) {
+      alert(
+        `Failed to upload calculator image: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`,
+      );
+      console.error("Calculator image upload failed", error);
+    } finally {
+      setIconUploading(false);
+      input.value = "";
+    }
   };
 
   const handleEditorChange = (value) => {
@@ -289,6 +357,95 @@ const EditCalculator = () => {
                 value={formData.heading}
                 onChange={handleChange}
               />
+            </div>
+
+            <div className="admin-form-group admin-media-field admin-media-field--calculator">
+              <div className="admin-media-field-heading">
+                <div>
+                  <h3 className="admin-media-field-title">
+                    Calculator card image
+                  </h3>
+                  <p className="admin-media-field-description">
+                    This image appears on the calculator card in its category.
+                  </p>
+                </div>
+                {iconPreviewUrl && (
+                  <span className="admin-media-field-status">Image ready</span>
+                )}
+              </div>
+
+              <div className="admin-media-field-body">
+                <div
+                  className={`admin-media-preview${iconPreviewUrl ? " has-image" : ""}`}
+                >
+                  {iconPreviewUrl ? (
+                    <img
+                      src={iconPreviewUrl}
+                      alt={`${formData.name || "Calculator"} card image preview`}
+                    />
+                  ) : (
+                    <div className="admin-media-empty">
+                      <ImagePlus size={25} aria-hidden="true" />
+                      <span>No image selected</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="admin-media-controls">
+                  <label
+                    className={`admin-media-upload${iconUploading ? " is-uploading" : ""}`}
+                    htmlFor="calc_icon_file"
+                  >
+                    <Upload size={16} aria-hidden="true" />
+                    {iconUploading ? "Uploading image..." : "Upload an image"}
+                  </label>
+                  <input
+                    id="calc_icon_file"
+                    type="file"
+                    accept="image/*,.svg"
+                    onChange={handleIconFileChange}
+                    className="admin-media-file-input"
+                    disabled={iconUploading}
+                  />
+                  <span className="admin-media-help">
+                    SVG, PNG, JPG, WebP or GIF
+                  </span>
+
+                  <div className="admin-media-url">
+                    <label htmlFor="calc_icon">Or paste an image URL</label>
+                    <input
+                      id="calc_icon"
+                      type="text"
+                      className="admin-form-control"
+                      name="icon"
+                      value={formData.icon}
+                      onChange={handleChange}
+                      placeholder="https://..."
+                    />
+                  </div>
+
+                  {iconPreviewUrl && (
+                    <button
+                      type="button"
+                      className="admin-media-remove"
+                      onClick={() => {
+                        setFormData((prev) => ({ ...prev, icon: "" }));
+                        setIconPreviewUrl("");
+                      }}
+                      disabled={iconUploading}
+                    >
+                      <X size={15} aria-hidden="true" />
+                      Remove image
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {iconUploading && (
+                <p className="admin-media-upload-status" role="status">
+                  Uploading calculator image...
+                </p>
+              )}
             </div>
 
             <div
@@ -448,7 +605,11 @@ const EditCalculator = () => {
               </div>
             </div>
 
-            <button type="submit" className="admin-btn">
+            <button
+              type="submit"
+              className="admin-btn"
+              disabled={iconUploading}
+            >
               {isEditMode ? "Update" : "Save"}
             </button>
           </div>

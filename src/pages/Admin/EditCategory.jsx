@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { ImagePlus, Upload, X } from "lucide-react";
 import {
   getAdminCategoryById,
   createAdminCategory,
@@ -397,51 +398,89 @@ const EditCategory = () => {
             </div>
           </div>
 
-          <div className="admin-form-group">
-            <label htmlFor="cat_banner_image">Category Banner Image</label>
-            <input
-              id="cat_banner_image"
-              type="text"
-              className="admin-form-control"
-              name="banner_image"
-              value={formData.banner_image}
-              onChange={handleChange}
-              placeholder="Image URL or uploaded image path"
-            />
-            <input
-              id="cat_banner_file"
-              type="file"
-              accept="image/*"
-              onChange={handleBannerFileChange}
-              className="admin-file-input"
-              disabled={bannerUploading}
-            />
-            <label htmlFor="cat_banner_file">Upload an image for this category</label>
-            {bannerUploading && <p role="status">Uploading banner image...</p>}
-            {bannerPreviewUrl && (
-              <div style={{ marginTop: "0.75rem" }}>
-                <img
-                  src={bannerPreviewUrl}
-                  alt={`${formData.name || "Category"} banner preview`}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    maxWidth: 600,
-                    maxHeight: 220,
-                    objectFit: "cover",
-                    borderRadius: 8,
-                  }}
-                />
-                <button
-                  type="button"
-                  className="admin-btn-outline"
-                  style={{ marginTop: "0.5rem" }}
-                  onClick={handleRemoveBannerImage}
-                  disabled={bannerUploading}
-                >
-                  Remove banner image
-                </button>
+          <div className="admin-form-group admin-media-field admin-media-field--banner">
+            <div className="admin-media-field-heading">
+              <div>
+                <h3 className="admin-media-field-title">
+                  Category banner image
+                </h3>
+                <p className="admin-media-field-description">
+                  A wide image gives this category page its own look.
+                </p>
               </div>
+              {bannerPreviewUrl && (
+                <span className="admin-media-field-status">Image ready</span>
+              )}
+            </div>
+
+            <div className="admin-media-field-body">
+              <div
+                className={`admin-media-preview${bannerPreviewUrl ? " has-image" : ""}`}
+              >
+                {bannerPreviewUrl ? (
+                  <img
+                    src={bannerPreviewUrl}
+                    alt={`${formData.name || "Category"} banner preview`}
+                  />
+                ) : (
+                  <div className="admin-media-empty">
+                    <ImagePlus size={28} aria-hidden="true" />
+                    <span>No banner selected</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="admin-media-controls">
+                <label
+                  className={`admin-media-upload${bannerUploading ? " is-uploading" : ""}`}
+                  htmlFor="cat_banner_file"
+                >
+                  <Upload size={16} aria-hidden="true" />
+                  {bannerUploading ? "Uploading image..." : "Upload a banner"}
+                </label>
+                <input
+                  id="cat_banner_file"
+                  type="file"
+                  accept="image/*,.svg"
+                  onChange={handleBannerFileChange}
+                  className="admin-media-file-input"
+                  disabled={bannerUploading}
+                />
+                <span className="admin-media-help">
+                  Wide SVG, PNG, JPG, WebP or GIF
+                </span>
+
+                <div className="admin-media-url">
+                  <label htmlFor="cat_banner_image">Or paste an image URL</label>
+                  <input
+                    id="cat_banner_image"
+                    type="text"
+                    className="admin-form-control"
+                    name="banner_image"
+                    value={formData.banner_image}
+                    onChange={handleChange}
+                    placeholder="https://..."
+                  />
+                </div>
+
+                {bannerPreviewUrl && (
+                  <button
+                    type="button"
+                    className="admin-media-remove"
+                    onClick={handleRemoveBannerImage}
+                    disabled={bannerUploading}
+                  >
+                    <X size={15} aria-hidden="true" />
+                    Remove banner
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {bannerUploading && (
+              <p className="admin-media-upload-status" role="status">
+                Uploading category banner...
+              </p>
             )}
           </div>
 

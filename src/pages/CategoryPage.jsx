@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Search, Zap } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import SEO from "../components/SEO/SEO";
 import { getAllCalculators, getCategoryBySlug } from "../services/api";
 import { useCalculators } from "../context/CalculatorsContext";
-import industrialHeroImage from "../assets/industrial-manufacturing-hero.jpg";
 import "./CategoryPage.css";
 
 const CategoryPage = () => {
@@ -90,7 +89,6 @@ const CategoryPage = () => {
   const calculators = Array.isArray(category.calculators)
     ? category.calculators
     : [];
-  const firstCalculator = calculators[0];
   const visibleCalculators = calculators.filter((calculator) =>
     (calculator.name || "").toLowerCase().includes(categorySearch.toLowerCase()),
   );
@@ -133,9 +131,7 @@ const CategoryPage = () => {
 
   const bannerImage = category.banner_image
     ? getAssetUrl(category.banner_image)
-    : category.banner_image == null && currentCategorySlug === "industrial"
-      ? industrialHeroImage
-      : "";
+    : "";
 
   return (
     <div
@@ -159,14 +155,6 @@ const CategoryPage = () => {
           <div className="category-hero-fallback" aria-hidden="true" />
         )}
         <div className="category-hero-content">
-          <div className="category-hero-kicker">
-            {category.icon && isImageIcon(category.icon) ? (
-              <img src={getAssetUrl(category.icon)} alt="" />
-            ) : category.icon ? (
-              <span className="category-hero-icon" aria-hidden="true">{category.icon}</span>
-            ) : null}
-            <span>Calculator collection</span>
-          </div>
           <h1>
             {category.name}
             <span>{category.hero_subtitle || `Explore ${category.name.toLowerCase()} calculators.`}</span>
@@ -180,23 +168,8 @@ const CategoryPage = () => {
             </p>
           )}
           <div className="category-hero-actions">
-            {firstCalculator ? (
-              <Link
-                className="category-primary-action"
-                to={firstCalculator.path || `/${firstCalculator.slug}`}
-              >
-                <Zap aria-hidden="true" />
-                <span>Open a calculator</span>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            ) : (
-              <a className="category-primary-action" href="#category-tools">
-                <span>Explore calculators</span>
-                <ArrowRight aria-hidden="true" />
-              </a>
-            )}
-            <a className="category-secondary-action" href="#category-tools">
-              Explore all tools
+            <a className="category-primary-action" href="#category-tools">
+              <span>Explore calculators</span>
               <ArrowRight aria-hidden="true" />
             </a>
           </div>
@@ -230,9 +203,18 @@ const CategoryPage = () => {
               to={calculator.path || `/${calculator.slug}`}
               className="category-calculator-card"
             >
-              <span className="category-card-index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              {isImageIcon(calculator.icon) ? (
+                <img
+                  className="category-card-image"
+                  src={getAssetUrl(calculator.icon)}
+                  alt=""
+                  aria-hidden="true"
+                />
+              ) : (
+                <span className="category-card-index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
               <span className="category-card-name">{calculator.name}</span>
               <ArrowRight className="category-card-arrow" aria-hidden="true" />
             </Link>
