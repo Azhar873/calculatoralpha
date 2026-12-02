@@ -36,6 +36,7 @@ import DBmToMilliwattsCalculator from "./DBmToMilliwattsCalculator/DBmToMilliwat
 import FactorialCalculator from "./FactorialCalculator/FactorialCalculator";
 import MilliwattsToDBmCalculator from "./MilliwattsToDBmCalculator/MilliwattsToDBmCalculator";
 import FinanceCalculator from "./FinanceCalculator/FinanceCalculator";
+import FlangeGasketDimensionCalculator from "./FlangeGasketDimensionCalculator/FlangeGasketDimensionCalculator";
 import FractionCalculator from "./FractionCalculator/FractionCalculator";
 import GPACalculator from "./GPACalculator/GPACalculator";
 import GPMCalculator from "./GPMCalculator/GPMCalculator";
@@ -63,6 +64,12 @@ import PaymentCalculator from "./PaymentCalculator/PaymentCalculator";
 import PercentageCalculator from "./PercentageCalculator/PercentageCalculator";
 import PipeWeightCalculator from "./PipeWeightCalculator/PipeWeightCalculator";
 import PipeVolumeCalculator from "./PipeVolumeCalculator/PipeVolumeCalculator";
+import PipeCutLengthCalculator from "./PipeCutLengthCalculator/PipeCutLengthCalculator";
+import PipeFittingWeightCalculator from "./PipeFittingWeightCalculator/PipeFittingWeightCalculator";
+import PipeFlowRateCalculator from "./PipeFlowRateCalculator/PipeFlowRateCalculator";
+import PipeInsulationCalculator from "./PipeInsulationCalculator/PipeInsulationCalculator";
+import PipePressureDropCalculator from "./PipePressureDropCalculator/PipePressureDropCalculator";
+import PipeSupportSpacingCalculator from "./PipeSupportSpacingCalculator/PipeSupportSpacingCalculator";
 import PipeScheduleLookup from "./PipeScheduleLookup/PipeScheduleLookup";
 import PipeCostEstimator from "./PipeCostEstimator/PipeCostEstimator";
 import PregnancyCalculator from "./PregnancyCalculator/PregnancyCalculator";
@@ -86,6 +93,7 @@ import VO2MaxCalculator from "./VO2MaxCalculator/VO2MaxCalculator";
 import TimeCalculator from "./TimeCalculator/TimeCalculator";
 import TriangleCalculator from "./TriangleCalculator/TriangleCalculator";
 import UnitConverter from "./UnitConverter/UnitConverter";
+import ValveCvCalculator from "./ValveCvCalculator/ValveCvCalculator";
 import VATGSTCalculator from "./VATGSTCalculator/VATGSTCalculator";
 import VelocityCalculator from "./VelocityCalculator/VelocityCalculator";
 import VoltageDropCalculator from "./VoltageDropCalculator/VoltageDropCalculator";
@@ -146,6 +154,7 @@ export const calculatorComponents = {
   "factorial-calculator": FactorialCalculator,
   "finance-calculator": FinanceCalculator,
   "fraction-calculator": FractionCalculator,
+  "flange-gasket-dimension-calculator": FlangeGasketDimensionCalculator,
   "gravitational-force-calculator": GravitationalForceCalculator,
   "gpm-calculator": GPMCalculator,
   "gpa-calculator": GPACalculator,
@@ -178,6 +187,12 @@ export const calculatorComponents = {
   "projectile-motion-calculator": ProjectileMotionCalculator,
   "pipe-weight-calculator": PipeWeightCalculator,
   "pipe-volume-calculator": PipeVolumeCalculator,
+  "pipe-cut-length-calculator": PipeCutLengthCalculator,
+  "pipe-fitting-weight-calculator": PipeFittingWeightCalculator,
+  "pipe-flow-rate-calculator": PipeFlowRateCalculator,
+  "pipe-insulation-calculator": PipeInsulationCalculator,
+  "pipe-pressure-drop-calculator": PipePressureDropCalculator,
+  "pipe-support-spacing-calculator": PipeSupportSpacingCalculator,
   "pipe-schedule-lookup": PipeScheduleLookup,
   "pipe-cost-estimator": PipeCostEstimator,
   "plate-weight-calculator": PlateWeightCalculator,
@@ -202,6 +217,7 @@ export const calculatorComponents = {
   "triangle-calculator": TriangleCalculator,
   "unit-converter": UnitConverter,
   "vat-gst-calculator": VATGSTCalculator,
+  "valve-cv-calculator": ValveCvCalculator,
   "velocity-calculator": VelocityCalculator,
   "voltage-drop-calculator": VoltageDropCalculator,
   "words-per-minute-calculator": WordsPerMinuteCalculator,
@@ -288,15 +304,25 @@ const componentCategoryGroups = {
   industrial: new Set([
     "cnc-machining-time-calculator",
     "cutting-speed-calculator",
+    "flange-gasket-dimension-calculator",
     "gear-ratio-calculator",
     "hydraulic-cylinder-force-calculator",
     "machine-hour-rate-calculator",
     "metal-weight-calculator",
     "oee-calculator",
     "plate-weight-calculator",
+    "pipe-weight-calculator",
+    "pipe-volume-calculator",
+    "pipe-cut-length-calculator",
+    "pipe-fitting-weight-calculator",
+    "pipe-flow-rate-calculator",
+    "pipe-insulation-calculator",
+    "pipe-pressure-drop-calculator",
+    "pipe-support-spacing-calculator",
     "production-capacity-calculator",
     "pump-power-calculator",
     "steel-weight-calculator",
+    "valve-cv-calculator",
   ]),
   science: new Set([
     "activation-energy-calculator",
@@ -328,7 +354,9 @@ const getCalculatorCategoryGroup = (key) =>
   "other";
 
 const formatComponentLabel = (key) =>
-  key
+  key === "flange-gasket-dimension-calculator"
+    ? "Flange & Gasket Dimension Calculator"
+    : key
     .split("-")
     .map((word, index) => {
       if (componentAcronyms[word]) return componentAcronyms[word];
