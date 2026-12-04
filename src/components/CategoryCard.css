@@ -1,4 +1,6 @@
 .category-card {
+  display: flex;
+  flex-direction: column;
   position: relative;
   background: #ffffff;
   border: 1px solid var(--border-color);
@@ -97,7 +99,8 @@
   font-weight: 600;
   text-decoration: none;
   transition: background var(--transition-fast), border-color var(--transition-fast);
-  margin: var(--spacing-md) auto 0 auto;
+  margin: auto auto 0;
+  /* padding-top: var(--spacing-md); */
   max-width: max-content;
 }
 
