@@ -36,6 +36,7 @@ import "ckeditor5/ckeditor5.css";
 import "./EditCalculator.css";
 
 const categoryTerms = {
+  automotive: ["automotive", "offroad", "off-road"],
   finance: ["finance", "financial"],
   health: ["health", "fitness"],
   industrial: ["industrial"],
