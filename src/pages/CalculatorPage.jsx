@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import SEO from "../components/SEO/SEO";
 import NotFound from "./NotFound";
@@ -332,9 +332,17 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
         <main className="calculator-page__main">
           <div className="calculator-page__calculator-container">
             {CalculatorComponent ? (
-              <CalculatorHeadingContext.Provider value={displayHeading}>
-                <CalculatorComponent />
-              </CalculatorHeadingContext.Provider>
+              <Suspense
+                fallback={
+                  <div className="calculator-page__status" role="status">
+                    Loading calculator...
+                  </div>
+                }
+              >
+                <CalculatorHeadingContext.Provider value={displayHeading}>
+                  <CalculatorComponent />
+                </CalculatorHeadingContext.Provider>
+              </Suspense>
             ) : (
               <>
                 <h1 className="calculator-page__heading">{displayHeading}</h1>

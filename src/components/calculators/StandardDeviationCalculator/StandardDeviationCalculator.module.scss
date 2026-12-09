@@ -16,8 +16,25 @@
     color: var(--text-primary);
     margin: 0 auto;
 
-    .helperText {
+    .header {
         margin-bottom: 2rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-color);
+        text-align: center;
+
+        h1 {
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            background-clip: text;
+            font-size: clamp(1.4rem, 4vw, 2.22rem);
+            font-weight: 600;
+            line-height: 1.2;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+
+    .helperText {
+        margin: 0;
         color: var(--text-secondary);
         font-size: 0.95rem;
         line-height: 1.6;

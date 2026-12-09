@@ -1,233 +1,119 @@
-import AgeCalculator from "./AgeCalculator/AgeCalculator";
-import ActivationEnergyCalculator from "./ActivationEnergyCalculator/ActivationEnergyCalculator";
-import AngleOfDeviationCalculator from "./AngleOfDeviationCalculator/AngleOfDeviationCalculator";
-import AIChatAssistant from "./AIChatAssistant/AIChatAssistant";
-import AITranslator from "./AITranslator/AITranslator";
-import AIQuestionGenerator from "./AIQuestionGenerator/AIQuestionGenerator";
-import AmortizationCalculator from "./AmortizationCalculator/AmortizationCalculator";
-import AspectRatioCalculator from "./AspectRatioCalculator/AspectRatioCalculator";
-import AverageTimeCalculator from "./AverageTimeCalculator/AverageTimeCalculator";
-import AverageAtomicMassCalculator from "./AverageAtomicMassCalculator/AverageAtomicMassCalculator";
-import AutoLoanCalculator from "./AutoLoanCalculator/AutoLoanCalculator";
-import BMICalculator from "./BMICalculator/BMICalculator";
-import BMRCalculator from "./BMRCalculator/BMRCalculator";
-import BetaCalculator from "./BetaCalculator/BetaCalculator";
-import BodyFatCalculator from "./BodyFatCalculator/BodyFatCalculator";
-import BloodPressureCalculator from "./BloodPressureCalculator/BloodPressureCalculator";
-import BoyleLawCalculator from "./BoylesLawCalculator/BoylesLawCalculator";
-import CalorieCalculator from "./CalorieCalculator/CalorieCalculator";
-import CaloriesBurnCalculator from "./CaloriesBurnCalculator/CaloriesBurnCalculator";
-import CashBackCalculator from "./CashBackCalculator/CashBackCalculator";
-import CapacitanceCalculator from "./CapacitanceCalculator/CapacitanceCalculator";
-import CeilingFanSizeCalculator from "./CeilingFanSizeCalculator/CeilingFanSizeCalculator";
-import CholesterolRatioCalculator from "./CholesterolRatioCalculator/CholesterolRatioCalculator";
-import CompoundInterestCalculator from "./CompoundInterestCalculator/CompoundInterestCalculator";
-import ConcreteCalculator from "./ConcreteCalculator/ConcreteCalculator";
-import ConversionCalculator from "./ConversionCalculator/ConversionCalculator";
-import CurtainSizeCalculator from "./CurtainSizeCalculator/CurtainSizeCalculator";
-import DiabetesRiskCalculator from "./DiabetesRiskCalculator/DiabetesRiskCalculator";
-import DateCalculator from "./DateCalculator/DateCalculator";
-import DueDateCalculator from "./DueDateCalculator/DueDateCalculator";
-import DBmToWattsCalculator from "./DBmToWattsCalculator/DBmToWattsCalculator";
-import DilutionRatioCalculator from "./DilutionRatioCalculator/DilutionRatioCalculator";
-import ElectricFluxCalculator from "./ElectricFluxCalculator/ElectricFluxCalculator";
-import ElectricPotentialCalculator from "./ElectricPotentialCalculator/ElectricPotentialCalculator";
-import DBmToMilliwattsCalculator from "./DBmToMilliwattsCalculator/DBmToMilliwattsCalculator";
-import FactorialCalculator from "./FactorialCalculator/FactorialCalculator";
-import MilliwattsToDBmCalculator from "./MilliwattsToDBmCalculator/MilliwattsToDBmCalculator";
-import FinanceCalculator from "./FinanceCalculator/FinanceCalculator";
-import FlangeGasketDimensionCalculator from "./FlangeGasketDimensionCalculator/FlangeGasketDimensionCalculator";
-import FractionCalculator from "./FractionCalculator/FractionCalculator";
-import GPACalculator from "./GPACalculator/GPACalculator";
-import GPMCalculator from "./GPMCalculator/GPMCalculator";
-import GravitationalForceCalculator from "./GravitationalForceCalculator/GravitationalForceCalculator";
-import GradeCalculator from "./GradeCalculator/GradeCalculator";
-import HookesLawCalculator from "./HookesLawCalculator/HookesLawCalculator";
-import HoursCalculator from "./HoursCalculator/HoursCalculator";
-import IdealWeightCalculator from "./IdealWeightCalculator/IdealWeightCalculator";
-import IncomeTaxCalculator from "./IncomeTaxCalculator/IncomeTaxCalculator";
-import InflationCalculator from "./InflationCalculator/InflationCalculator";
-import InterestCalculator from "./InterestCalculator/InterestCalculator";
-import InterestRateCalculator from "./InterestRateCalculator/InterestRateCalculator";
-import InvestmentCalculator from "./InvestmentCalculator/InvestmentCalculator";
-import LoanCalculator from "./LoanCalculator/LoanCalculator";
-import LoanEMICalculator from "./LoanEMICalculator/LoanEMICalculator";
-import MacronutrientCalculator from "./MacronutrientCalculator/MacronutrientCalculator";
-import MeanCalculator from "./MeanCalculator/MeanCalculator";
-import OhmsLawCalculator from "./OhmsLawCalculator/OhmsLawCalculator";
-import OrbitalSpeedCalculator from "./OrbitalSpeedCalculator/OrbitalSpeedCalculator";
-import ProjectileMotionCalculator from "./ProjectileMotionCalculator/ProjectileMotionCalculator";
-import MortgageCalculator from "./MortgageCalculator/MortgageCalculator";
-import PaceCalculator from "./PaceCalculator/PaceCalculator";
-import PasswordGenerator from "./PasswordGenerator/PasswordGenerator";
-import PaymentCalculator from "./PaymentCalculator/PaymentCalculator";
-import PercentageCalculator from "./PercentageCalculator/PercentageCalculator";
-import PipeWeightCalculator from "./PipeWeightCalculator/PipeWeightCalculator";
-import PipeVolumeCalculator from "./PipeVolumeCalculator/PipeVolumeCalculator";
-import PipeCutLengthCalculator from "./PipeCutLengthCalculator/PipeCutLengthCalculator";
-import PipeFittingWeightCalculator from "./PipeFittingWeightCalculator/PipeFittingWeightCalculator";
-import PipeFlowRateCalculator from "./PipeFlowRateCalculator/PipeFlowRateCalculator";
-import PipeInsulationCalculator from "./PipeInsulationCalculator/PipeInsulationCalculator";
-import PipePressureDropCalculator from "./PipePressureDropCalculator/PipePressureDropCalculator";
-import PipeSupportSpacingCalculator from "./PipeSupportSpacingCalculator/PipeSupportSpacingCalculator";
-import PipeScheduleLookup from "./PipeScheduleLookup/PipeScheduleLookup";
-import PipeCostEstimator from "./PipeCostEstimator/PipeCostEstimator";
-import PregnancyCalculator from "./PregnancyCalculator/PregnancyCalculator";
-import PregnancyConceptionCalculator from "./PregnancyConceptionCalculator/PregnancyConceptionCalculator";
-import RandomNumberGenerator from "./RandomNumberGenerator/RandomNumberGenerator";
-import ReadingTimeCalculator from "./ReadingTimeCalculator/ReadingTimeCalculator";
-import RetirementCalculator from "./RetirementCalculator/RetirementCalculator";
-import SalaryCalculator from "./SalaryCalculator/SalaryCalculator";
-import SampleDistributionCalculator from "./SampleDistributionCalculator/SampleDistributionCalculator";
-import SalesTaxCalculator from "./SalesTaxCalculator/SalesTaxCalculator";
-import ScientificCalculator from "./ScientificCalculator/ScientificCalculator";
-import ScatterPlotMaker from "./ScatterPlotMaker/ScatterPlotMaker";
-import SavingsGoalCalculator from "./SavingsGoalCalculator/SavingsGoalCalculator";
-import SSECalculator from "./SSECalculator/SSECalculator";
-import StandardDeviationCalculator from "./StandardDeviationCalculator/StandardDeviationCalculator";
-import SubnetCalculator from "./SubnetCalculator/SubnetCalculator";
-import WaterIntakeCalculator from "./WaterIntakeCalculator/WaterIntakeCalculator";
-import WeightGainCalculator from "./WeightGainCalculator/WeightGainCalculator";
-import WeightLossCalculator from "./WeightLossCalculator/WeightLossCalculator";
-import VO2MaxCalculator from "./VO2MaxCalculator/VO2MaxCalculator";
-import TimeCalculator from "./TimeCalculator/TimeCalculator";
-import TriangleCalculator from "./TriangleCalculator/TriangleCalculator";
-import UnitConverter from "./UnitConverter/UnitConverter";
-import ValveCvCalculator from "./ValveCvCalculator/ValveCvCalculator";
-import VATGSTCalculator from "./VATGSTCalculator/VATGSTCalculator";
-import VelocityCalculator from "./VelocityCalculator/VelocityCalculator";
-import VoltageDropCalculator from "./VoltageDropCalculator/VoltageDropCalculator";
-import WattsToDBmCalculator from "./WattsToDBmCalculator/WattsToDBmCalculator";
-import WaveSpeedCalculator from "./WaveSpeedCalculator/WaveSpeedCalculator";
-import WordsPerMinuteCalculator from "./WordsPerMinuteCalculator/WordsPerMinuteCalculator";
-import WorkPowerEnergyCalculator from "./WorkPowerEnergyCalculator/WorkPowerEnergyCalculator";
-import CNCMachiningTimeCalculator from "./CNCMachiningTimeCalculator/CNCMachiningTimeCalculator";
-import CuttingSpeedCalculator from "./CuttingSpeedCalculator/CuttingSpeedCalculator";
-import GearRatioCalculator from "./GearRatioCalculator/GearRatioCalculator";
-import HydraulicCylinderForceCalculator from "./HydraulicCylinderForceCalculator/HydraulicCylinderForceCalculator";
-import MachineHourRateCalculator from "./MachineHourRateCalculator/MachineHourRateCalculator";
-import MetalWeightCalculator from "./MetalWeightCalculator/MetalWeightCalculator";
-import OEECalculator from "./OEECalculator/OEECalculator";
-import PlateWeightCalculator from "./PlateWeightCalculator/PlateWeightCalculator";
-import ProductionCapacityCalculator from "./ProductionCapacityCalculator/ProductionCapacityCalculator";
-import PumpPowerCalculator from "./PumpPowerCalculator/PumpPowerCalculator";
-import SteelWeightCalculator from "./SteelWeightCalculator/SteelWeightCalculator";
-
+import { lazy } from "react";
 export const calculatorComponents = {
-  "chat-with-ai": AIChatAssistant,
-  "ai-translator": AITranslator,
-  "ai-question-generator": AIQuestionGenerator,
-  "age-calculator": AgeCalculator,
-  "activation-energy-calculator": ActivationEnergyCalculator,
-  "angle-of-deviation-calculator": AngleOfDeviationCalculator,
-  "amortization-calculator": AmortizationCalculator,
-  "aspect-ratio-calculator": AspectRatioCalculator,
-  "average-time-calculator": AverageTimeCalculator,
-  "average-atomic-mass-calculator": AverageAtomicMassCalculator,
-  "auto-loan-calculator": AutoLoanCalculator,
-  "bmi-calculator": BMICalculator,
-  "bmr-calculator": BMRCalculator,
-  "beta-calculator": BetaCalculator,
-  "blood-pressure-calculator": BloodPressureCalculator,
-  "body-fat-calculator": BodyFatCalculator,
-  "boyles-law-calculator": BoyleLawCalculator,
-  "calorie-calculator": CalorieCalculator,
-  "calories-burn-calculator": CaloriesBurnCalculator,
-  "cash-back-calculator": CashBackCalculator,
-  "cnc-machining-time-calculator": CNCMachiningTimeCalculator,
-  "capacitance-calculator": CapacitanceCalculator,
-  "ceiling-fan-size-calculator": CeilingFanSizeCalculator,
-  "cholesterol-ratio-calculator": CholesterolRatioCalculator,
-  "cutting-speed-calculator": CuttingSpeedCalculator,
-  "compound-interest-calculator": CompoundInterestCalculator,
-  "concrete-calculator": ConcreteCalculator,
-  "conversion-calculator": ConversionCalculator,
-  "curtain-size-calculator": CurtainSizeCalculator,
-  "date-calculator": DateCalculator,
-  "due-date-calculator": DueDateCalculator,
-  "diabetes-risk-calculator": DiabetesRiskCalculator,
-  "dbm-to-watts-calculator": DBmToWattsCalculator,
-  "dbm-to-milliwatts-calculator": DBmToMilliwattsCalculator,
-  "dilution-ratio-calculator": DilutionRatioCalculator,
-  "electric-flux-calculator": ElectricFluxCalculator,
-  "electric-potential-calculator": ElectricPotentialCalculator,
-  "factorial-calculator": FactorialCalculator,
-  "finance-calculator": FinanceCalculator,
-  "fraction-calculator": FractionCalculator,
-  "flange-gasket-dimension-calculator": FlangeGasketDimensionCalculator,
-  "gravitational-force-calculator": GravitationalForceCalculator,
-  "gpm-calculator": GPMCalculator,
-  "gpa-calculator": GPACalculator,
-  "gear-ratio-calculator": GearRatioCalculator,
-  "grade-calculator": GradeCalculator,
-  "hookes-law-calculator": HookesLawCalculator,
-  "hours-calculator": HoursCalculator,
-  "hydraulic-cylinder-force-calculator": HydraulicCylinderForceCalculator,
-  "ideal-weight-calculator": IdealWeightCalculator,
-  "income-tax-calculator": IncomeTaxCalculator,
-  "inflation-calculator": InflationCalculator,
-  "interest-calculator": InterestCalculator,
-  "interest-rate-calculator": InterestRateCalculator,
-  "investment-calculator": InvestmentCalculator,
-  "loan-calculator": LoanCalculator,
-  "loan-emi-calculator": LoanEMICalculator,
-  "macronutrient-calculator": MacronutrientCalculator,
-  "machine-hour-rate-calculator": MachineHourRateCalculator,
-  "metal-weight-calculator": MetalWeightCalculator,
-  "mean-calculator": MeanCalculator,
-  "milliwatts-to-dbm-calculator": MilliwattsToDBmCalculator,
-  "mortgage-calculator": MortgageCalculator,
-  "ohms-law-calculator": OhmsLawCalculator,
-  "oee-calculator": OEECalculator,
-  "orbital-speed-calculator": OrbitalSpeedCalculator,
-  "pace-calculator": PaceCalculator,
-  "password-generator": PasswordGenerator,
-  "payment-calculator": PaymentCalculator,
-  "percentage-calculator": PercentageCalculator,
-  "projectile-motion-calculator": ProjectileMotionCalculator,
-  "pipe-weight-calculator": PipeWeightCalculator,
-  "pipe-volume-calculator": PipeVolumeCalculator,
-  "pipe-cut-length-calculator": PipeCutLengthCalculator,
-  "pipe-fitting-weight-calculator": PipeFittingWeightCalculator,
-  "pipe-flow-rate-calculator": PipeFlowRateCalculator,
-  "pipe-insulation-calculator": PipeInsulationCalculator,
-  "pipe-pressure-drop-calculator": PipePressureDropCalculator,
-  "pipe-support-spacing-calculator": PipeSupportSpacingCalculator,
-  "pipe-schedule-lookup": PipeScheduleLookup,
-  "pipe-cost-estimator": PipeCostEstimator,
-  "plate-weight-calculator": PlateWeightCalculator,
-  "pregnancy-calculator": PregnancyCalculator,
-  "pregnancy-conception-calculator": PregnancyConceptionCalculator,
-  "production-capacity-calculator": ProductionCapacityCalculator,
-  "pump-power-calculator": PumpPowerCalculator,
-  "random-number-generator": RandomNumberGenerator,
-  "reading-time-calculator": ReadingTimeCalculator,
-  "retirement-calculator": RetirementCalculator,
-  "salary-calculator": SalaryCalculator,
-  "sample-distribution-calculator": SampleDistributionCalculator,
-  "sales-tax-calculator": SalesTaxCalculator,
-  "scatter-plot-maker": ScatterPlotMaker,
-  "savings-goal-calculator": SavingsGoalCalculator,
-  "sse-calculator": SSECalculator,
-  "scientific-calculator": ScientificCalculator,
-  "standard-deviation-calculator": StandardDeviationCalculator,
-  "steel-weight-calculator": SteelWeightCalculator,
-  "subnet-calculator": SubnetCalculator,
-  "time-calculator": TimeCalculator,
-  "triangle-calculator": TriangleCalculator,
-  "unit-converter": UnitConverter,
-  "vat-gst-calculator": VATGSTCalculator,
-  "valve-cv-calculator": ValveCvCalculator,
-  "velocity-calculator": VelocityCalculator,
-  "voltage-drop-calculator": VoltageDropCalculator,
-  "words-per-minute-calculator": WordsPerMinuteCalculator,
-  "vo2-max-calculator": VO2MaxCalculator,
-  "water-intake-calculator": WaterIntakeCalculator,
-  "weight-gain-calculator": WeightGainCalculator,
-  "weight-loss-calculator": WeightLossCalculator,
-  "watts-to-dbm-calculator": WattsToDBmCalculator,
-  "wave-speed-calculator": WaveSpeedCalculator,
-  "work-power-energy-calculator": WorkPowerEnergyCalculator,
+  "chat-with-ai": lazy(() => import("./AIChatAssistant/AIChatAssistant")),
+  "ai-translator": lazy(() => import("./AITranslator/AITranslator")),
+  "ai-question-generator": lazy(() => import("./AIQuestionGenerator/AIQuestionGenerator")),
+  "age-calculator": lazy(() => import("./AgeCalculator/AgeCalculator")),
+  "activation-energy-calculator": lazy(() => import("./ActivationEnergyCalculator/ActivationEnergyCalculator")),
+  "angle-of-deviation-calculator": lazy(() => import("./AngleOfDeviationCalculator/AngleOfDeviationCalculator")),
+  "amortization-calculator": lazy(() => import("./AmortizationCalculator/AmortizationCalculator")),
+  "aspect-ratio-calculator": lazy(() => import("./AspectRatioCalculator/AspectRatioCalculator")),
+  "average-time-calculator": lazy(() => import("./AverageTimeCalculator/AverageTimeCalculator")),
+  "average-atomic-mass-calculator": lazy(() => import("./AverageAtomicMassCalculator/AverageAtomicMassCalculator")),
+  "auto-loan-calculator": lazy(() => import("./AutoLoanCalculator/AutoLoanCalculator")),
+  "bmi-calculator": lazy(() => import("./BMICalculator/BMICalculator")),
+  "bmr-calculator": lazy(() => import("./BMRCalculator/BMRCalculator")),
+  "beta-calculator": lazy(() => import("./BetaCalculator/BetaCalculator")),
+  "blood-pressure-calculator": lazy(() => import("./BloodPressureCalculator/BloodPressureCalculator")),
+  "body-fat-calculator": lazy(() => import("./BodyFatCalculator/BodyFatCalculator")),
+  "boyles-law-calculator": lazy(() => import("./BoylesLawCalculator/BoylesLawCalculator")),
+  "calorie-calculator": lazy(() => import("./CalorieCalculator/CalorieCalculator")),
+  "calories-burn-calculator": lazy(() => import("./CaloriesBurnCalculator/CaloriesBurnCalculator")),
+  "cash-back-calculator": lazy(() => import("./CashBackCalculator/CashBackCalculator")),
+  "cnc-machining-time-calculator": lazy(() => import("./CNCMachiningTimeCalculator/CNCMachiningTimeCalculator")),
+  "capacitance-calculator": lazy(() => import("./CapacitanceCalculator/CapacitanceCalculator")),
+  "ceiling-fan-size-calculator": lazy(() => import("./CeilingFanSizeCalculator/CeilingFanSizeCalculator")),
+  "cholesterol-ratio-calculator": lazy(() => import("./CholesterolRatioCalculator/CholesterolRatioCalculator")),
+  "cutting-speed-calculator": lazy(() => import("./CuttingSpeedCalculator/CuttingSpeedCalculator")),
+  "compound-interest-calculator": lazy(() => import("./CompoundInterestCalculator/CompoundInterestCalculator")),
+  "concrete-calculator": lazy(() => import("./ConcreteCalculator/ConcreteCalculator")),
+  "conversion-calculator": lazy(() => import("./ConversionCalculator/ConversionCalculator")),
+  "curtain-size-calculator": lazy(() => import("./CurtainSizeCalculator/CurtainSizeCalculator")),
+  "date-calculator": lazy(() => import("./DateCalculator/DateCalculator")),
+  "due-date-calculator": lazy(() => import("./DueDateCalculator/DueDateCalculator")),
+  "diabetes-risk-calculator": lazy(() => import("./DiabetesRiskCalculator/DiabetesRiskCalculator")),
+  "dbm-to-watts-calculator": lazy(() => import("./DBmToWattsCalculator/DBmToWattsCalculator")),
+  "dbm-to-milliwatts-calculator": lazy(() => import("./DBmToMilliwattsCalculator/DBmToMilliwattsCalculator")),
+  "dilution-ratio-calculator": lazy(() => import("./DilutionRatioCalculator/DilutionRatioCalculator")),
+  "electric-flux-calculator": lazy(() => import("./ElectricFluxCalculator/ElectricFluxCalculator")),
+  "electric-potential-calculator": lazy(() => import("./ElectricPotentialCalculator/ElectricPotentialCalculator")),
+  "factorial-calculator": lazy(() => import("./FactorialCalculator/FactorialCalculator")),
+  "finance-calculator": lazy(() => import("./FinanceCalculator/FinanceCalculator")),
+  "fraction-calculator": lazy(() => import("./FractionCalculator/FractionCalculator")),
+  "flange-gasket-dimension-calculator": lazy(() => import("./FlangeGasketDimensionCalculator/FlangeGasketDimensionCalculator")),
+  "gravitational-force-calculator": lazy(() => import("./GravitationalForceCalculator/GravitationalForceCalculator")),
+  "gpm-calculator": lazy(() => import("./GPMCalculator/GPMCalculator")),
+  "gpa-calculator": lazy(() => import("./GPACalculator/GPACalculator")),
+  "gear-ratio-calculator": lazy(() => import("./GearRatioCalculator/GearRatioCalculator")),
+  "grade-calculator": lazy(() => import("./GradeCalculator/GradeCalculator")),
+  "hookes-law-calculator": lazy(() => import("./HookesLawCalculator/HookesLawCalculator")),
+  "hours-calculator": lazy(() => import("./HoursCalculator/HoursCalculator")),
+  "hydraulic-cylinder-force-calculator": lazy(() => import("./HydraulicCylinderForceCalculator/HydraulicCylinderForceCalculator")),
+  "ideal-weight-calculator": lazy(() => import("./IdealWeightCalculator/IdealWeightCalculator")),
+  "income-tax-calculator": lazy(() => import("./IncomeTaxCalculator/IncomeTaxCalculator")),
+  "inflation-calculator": lazy(() => import("./InflationCalculator/InflationCalculator")),
+  "interest-calculator": lazy(() => import("./InterestCalculator/InterestCalculator")),
+  "interest-rate-calculator": lazy(() => import("./InterestRateCalculator/InterestRateCalculator")),
+  "investment-calculator": lazy(() => import("./InvestmentCalculator/InvestmentCalculator")),
+  "loan-calculator": lazy(() => import("./LoanCalculator/LoanCalculator")),
+  "loan-emi-calculator": lazy(() => import("./LoanEMICalculator/LoanEMICalculator")),
+  "macronutrient-calculator": lazy(() => import("./MacronutrientCalculator/MacronutrientCalculator")),
+  "machine-hour-rate-calculator": lazy(() => import("./MachineHourRateCalculator/MachineHourRateCalculator")),
+  "metal-weight-calculator": lazy(() => import("./MetalWeightCalculator/MetalWeightCalculator")),
+  "mean-calculator": lazy(() => import("./MeanCalculator/MeanCalculator")),
+  "milliwatts-to-dbm-calculator": lazy(() => import("./MilliwattsToDBmCalculator/MilliwattsToDBmCalculator")),
+  "mortgage-calculator": lazy(() => import("./MortgageCalculator/MortgageCalculator")),
+  "ohms-law-calculator": lazy(() => import("./OhmsLawCalculator/OhmsLawCalculator")),
+  "oee-calculator": lazy(() => import("./OEECalculator/OEECalculator")),
+  "orbital-speed-calculator": lazy(() => import("./OrbitalSpeedCalculator/OrbitalSpeedCalculator")),
+  "pace-calculator": lazy(() => import("./PaceCalculator/PaceCalculator")),
+  "password-generator": lazy(() => import("./PasswordGenerator/PasswordGenerator")),
+  "payment-calculator": lazy(() => import("./PaymentCalculator/PaymentCalculator")),
+  "percentage-calculator": lazy(() => import("./PercentageCalculator/PercentageCalculator")),
+  "projectile-motion-calculator": lazy(() => import("./ProjectileMotionCalculator/ProjectileMotionCalculator")),
+  "pipe-weight-calculator": lazy(() => import("./PipeWeightCalculator/PipeWeightCalculator")),
+  "pipe-volume-calculator": lazy(() => import("./PipeVolumeCalculator/PipeVolumeCalculator")),
+  "pipe-cut-length-calculator": lazy(() => import("./PipeCutLengthCalculator/PipeCutLengthCalculator")),
+  "pipe-fitting-weight-calculator": lazy(() => import("./PipeFittingWeightCalculator/PipeFittingWeightCalculator")),
+  "pipe-flow-rate-calculator": lazy(() => import("./PipeFlowRateCalculator/PipeFlowRateCalculator")),
+  "pipe-insulation-calculator": lazy(() => import("./PipeInsulationCalculator/PipeInsulationCalculator")),
+  "pipe-pressure-drop-calculator": lazy(() => import("./PipePressureDropCalculator/PipePressureDropCalculator")),
+  "pipe-support-spacing-calculator": lazy(() => import("./PipeSupportSpacingCalculator/PipeSupportSpacingCalculator")),
+  "pipe-schedule-lookup": lazy(() => import("./PipeScheduleLookup/PipeScheduleLookup")),
+  "pipe-cost-estimator": lazy(() => import("./PipeCostEstimator/PipeCostEstimator")),
+  "plate-weight-calculator": lazy(() => import("./PlateWeightCalculator/PlateWeightCalculator")),
+  "pregnancy-calculator": lazy(() => import("./PregnancyCalculator/PregnancyCalculator")),
+  "pregnancy-conception-calculator": lazy(() => import("./PregnancyConceptionCalculator/PregnancyConceptionCalculator")),
+  "production-capacity-calculator": lazy(() => import("./ProductionCapacityCalculator/ProductionCapacityCalculator")),
+  "pump-power-calculator": lazy(() => import("./PumpPowerCalculator/PumpPowerCalculator")),
+  "random-number-generator": lazy(() => import("./RandomNumberGenerator/RandomNumberGenerator")),
+  "reading-time-calculator": lazy(() => import("./ReadingTimeCalculator/ReadingTimeCalculator")),
+  "retirement-calculator": lazy(() => import("./RetirementCalculator/RetirementCalculator")),
+  "salary-calculator": lazy(() => import("./SalaryCalculator/SalaryCalculator")),
+  "sample-distribution-calculator": lazy(() => import("./SampleDistributionCalculator/SampleDistributionCalculator")),
+  "sales-tax-calculator": lazy(() => import("./SalesTaxCalculator/SalesTaxCalculator")),
+  "scatter-plot-maker": lazy(() => import("./ScatterPlotMaker/ScatterPlotMaker")),
+  "savings-goal-calculator": lazy(() => import("./SavingsGoalCalculator/SavingsGoalCalculator")),
+  "sse-calculator": lazy(() => import("./SSECalculator/SSECalculator")),
+  "scientific-calculator": lazy(() => import("./ScientificCalculator/ScientificCalculator")),
+  "standard-deviation-calculator": lazy(() => import("./StandardDeviationCalculator/StandardDeviationCalculator")),
+  "steel-weight-calculator": lazy(() => import("./SteelWeightCalculator/SteelWeightCalculator")),
+  "subnet-calculator": lazy(() => import("./SubnetCalculator/SubnetCalculator")),
+  "time-calculator": lazy(() => import("./TimeCalculator/TimeCalculator")),
+  "triangle-calculator": lazy(() => import("./TriangleCalculator/TriangleCalculator")),
+  "unit-converter": lazy(() => import("./UnitConverter/UnitConverter")),
+  "vat-gst-calculator": lazy(() => import("./VATGSTCalculator/VATGSTCalculator")),
+  "valve-cv-calculator": lazy(() => import("./ValveCvCalculator/ValveCvCalculator")),
+  "velocity-calculator": lazy(() => import("./VelocityCalculator/VelocityCalculator")),
+  "voltage-drop-calculator": lazy(() => import("./VoltageDropCalculator/VoltageDropCalculator")),
+  "words-per-minute-calculator": lazy(() => import("./WordsPerMinuteCalculator/WordsPerMinuteCalculator")),
+  "vo2-max-calculator": lazy(() => import("./VO2MaxCalculator/VO2MaxCalculator")),
+  "water-intake-calculator": lazy(() => import("./WaterIntakeCalculator/WaterIntakeCalculator")),
+  "weight-gain-calculator": lazy(() => import("./WeightGainCalculator/WeightGainCalculator")),
+  "weight-loss-calculator": lazy(() => import("./WeightLossCalculator/WeightLossCalculator")),
+  "watts-to-dbm-calculator": lazy(() => import("./WattsToDBmCalculator/WattsToDBmCalculator")),
+  "wave-speed-calculator": lazy(() => import("./WaveSpeedCalculator/WaveSpeedCalculator")),
+  "work-power-energy-calculator": lazy(() => import("./WorkPowerEnergyCalculator/WorkPowerEnergyCalculator")),
 };
 
 const componentAcronyms = {

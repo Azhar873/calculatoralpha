@@ -1,12 +1,14 @@
 import React, { useState } from 'react'
 import styles from './StandardDeviationCalculator.module.scss'
+import CalculatorPageHeading from '../../CalculatorPageHeading'
 
 const StandardDeviationCalculator = () => {
     const [inputData, setInputData] = useState('')
     const [results, setResults] = useState(null)
     const [error, setError] = useState('')
 
-    const calculateStandardDeviation = () => {
+    const calculateStandardDeviation = (event) => {
+        event.preventDefault()
         setError('')
         setResults(null)
 
@@ -15,11 +17,13 @@ const StandardDeviationCalculator = () => {
             return
         }
 
-        // Parse input: split by commas, spaces, or newlines
-        const numbers = inputData
-            .split(/[\s,]+/)
-            .map((val) => parseFloat(val))
-            .filter((val) => !isNaN(val))
+        const entries = inputData.trim().split(/[\s,]+/)
+        const numbers = entries.map((entry) => Number(entry))
+
+        if (numbers.some((number) => !Number.isFinite(number))) {
+            setError('Please enter only valid numbers separated by commas, spaces, or newlines.')
+            return
+        }
 
         if (numbers.length < 2) {
             setError('Please enter at least two numbers to calculate standard deviation.')
@@ -29,11 +33,19 @@ const StandardDeviationCalculator = () => {
         const count = numbers.length
         const mean = numbers.reduce((acc, val) => acc + val, 0) / count
 
-        // Calculate Variance
-        const squaredDifferencesSum = numbers.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0)
+        if (!Number.isFinite(mean)) {
+            setError('The entered values are too large to calculate.')
+            return
+        }
 
+        const squaredDifferencesSum = numbers.reduce((acc, val) => acc + (val - mean) ** 2, 0)
         const populationVariance = squaredDifferencesSum / count
         const sampleVariance = squaredDifferencesSum / (count - 1)
+
+        if (!Number.isFinite(populationVariance) || !Number.isFinite(sampleVariance)) {
+            setError('The entered values are too large to calculate.')
+            return
+        }
 
         const populationStdDev = Math.sqrt(populationVariance)
         const sampleStdDev = Math.sqrt(sampleVariance)
@@ -56,36 +68,44 @@ const StandardDeviationCalculator = () => {
 
     return (
         <div className={styles.standardDeviationCalculatorContainer}>
-            <div className={styles.standardDeviationCalculator}>
-                <div className={styles.helperText}>
-                    Enter a set of numbers separated by commas, spaces, or newlines to calculate the standard deviation, variance, and mean.
+            <form className={styles.standardDeviationCalculator} onSubmit={calculateStandardDeviation} noValidate>
+                <div className={styles.header}>
+                    <CalculatorPageHeading>Standard Deviation Calculator</CalculatorPageHeading>
+                    <p className={styles.helperText}>
+                        Enter a set of numbers separated by commas, spaces, or newlines to calculate the standard deviation, variance, and mean.
+                    </p>
                 </div>
 
                 <div className={styles.controls}>
                     <div className={styles.inputGroup}>
-                        <label>Data Set</label>
+                        <label htmlFor="standard-deviation-data">Data Set</label>
                         <textarea
+                            id="standard-deviation-data"
                             value={inputData}
-                            onChange={(e) => setInputData(e.target.value)}
+                            onChange={(event) => {
+                                setInputData(event.target.value)
+                                setError('')
+                                setResults(null)
+                            }}
                             placeholder="e.g., 10, 12, 23, 23, 16, 23, 21, 16"
                         />
                         <div className={styles.example}>Accepts comma, space, or newline separated values</div>
                     </div>
 
-                    {error && <div style={{ color: '#e53e3e', marginBottom: '1rem' }}>{error}</div>}
+                    {error && <div role="alert" style={{ color: '#e53e3e', marginBottom: '1rem' }}>{error}</div>}
 
                     <div className={styles.buttonGroup}>
-                        <button className={styles.calculateBtn} onClick={calculateStandardDeviation}>
+                        <button className={styles.calculateBtn} type="submit">
                             Calculate
                         </button>
-                        <button className={styles.clearBtn} onClick={clearAll}>
+                        <button className={styles.clearBtn} type="button" onClick={clearAll}>
                             Clear
                         </button>
                     </div>
                 </div>
 
                 {results && (
-                    <div className={styles.results}>
+                    <div className={styles.results} aria-live="polite">
                         <h3>Results</h3>
                         <div className={styles.resultGrid}>
                             <div className={styles.resultItem}>
@@ -109,7 +129,7 @@ const StandardDeviationCalculator = () => {
                         </div>
                     </div>
                 )}
-            </div>
+            </form>
         </div>
     )
 }

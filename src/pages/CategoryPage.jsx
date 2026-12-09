@@ -150,6 +150,10 @@ const CategoryPage = () => {
             src={bannerImage}
             alt=""
             aria-hidden="true"
+            width="1200"
+            height="400"
+            fetchPriority="high"
+            decoding="async"
           />
         ) : (
           <div className="category-hero-fallback" aria-hidden="true" />

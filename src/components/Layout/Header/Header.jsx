@@ -10,6 +10,9 @@ function Header() {
   const [searchResults, setSearchResults] = useState([]);
   const [showResults, setShowResults] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobileCategories, setExpandedMobileCategories] = useState(
+    () => new Set(),
+  );
   const [headerPages, setHeaderPages] = useState([]);
   const desktopSearchRef = useRef(null);
   const mobileSearchRef = useRef(null);
@@ -119,6 +122,18 @@ function Header() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
+
+  const toggleMobileCategory = (categorySlug) => {
+    setExpandedMobileCategories((current) => {
+      const next = new Set(current);
+      if (next.has(categorySlug)) {
+        next.delete(categorySlug);
+      } else {
+        next.add(categorySlug);
+      }
+      return next;
+    });
+  };
 
   return (
     <header className={styles.header}>
@@ -258,27 +273,73 @@ function Header() {
                       Loading calculators...
                     </div>
                   ) : (
-                    categoriesWithCalculators.map((category, index) => (
-                      <div key={index} className={styles.offcanvasCategory}>
-                        <div className={styles.categoryHeader}>
-                          {category.icon && (
-                            <img
-                              src={getIconUrl(category.icon)}
-                              alt={category.title}
-                              className={styles.categoryIcon}
-                            />
-                          )}
-                          <span className={styles.categoryTitle}>
-                            {category.title}
-                          </span>
-                        </div>
-                        <div className={styles.categoryLinks}>
-                          {category.calculators &&
-                            [...category.calculators]
+                    categoriesWithCalculators.map((category, index) => {
+                      const categorySlug = getCategorySlug(category);
+                      const isExpanded =
+                        expandedMobileCategories.has(categorySlug);
+                      const linksId = `mobile-category-${categorySlug}`;
+
+                      return (
+                        <div
+                          key={category.slug || category.id || index}
+                          className={styles.offcanvasCategory}
+                        >
+                          <div className={styles.categoryHeader}>
+                            <Link
+                              to={`/${categorySlug}`}
+                              className={styles.categoryHeaderLink}
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {category.icon && (
+                                <img
+                                  src={getIconUrl(category.icon)}
+                                  alt=""
+                                  className={styles.categoryIcon}
+                                />
+                              )}
+                              <span className={styles.categoryTitle}>
+                                {category.title
+                                  .replace(/\s*Calculators?/gi, "")
+                                  .trim()}
+                              </span>
+                            </Link>
+                            <button
+                              type="button"
+                              className={styles.categoryToggle}
+                              aria-label={`${isExpanded ? "Collapse" : "Expand"} ${category.title} calculators`}
+                              aria-expanded={isExpanded}
+                              aria-controls={linksId}
+                              onClick={() =>
+                                toggleMobileCategory(categorySlug)
+                              }
+                            >
+                              <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="m6 9 6 6 6-6"
+                                  stroke="currentColor"
+                                  strokeWidth="1.8"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </button>
+                          </div>
+                          <div
+                            className={styles.categoryLinks}
+                            id={linksId}
+                            hidden={!isExpanded}
+                          >
+                            {[...category.calculators]
                               .sort((a, b) => a.name.localeCompare(b.name))
-                              .map((calc, calcIndex) => (
+                              .map((calc) => (
                                 <Link
-                                  key={calcIndex}
+                                  key={calc.slug || calc.path || calc.name}
                                   to={calc.path}
                                   className={styles.offcanvasLink}
                                   onClick={() => setMobileMenuOpen(false)}
@@ -286,9 +347,10 @@ function Header() {
                                   {calc.name}
                                 </Link>
                               ))}
+                          </div>
                         </div>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                   {headerPages.map((page) => (
                     <Link
