@@ -98,6 +98,7 @@ export const calculatorComponents = {
   "pregnancy-conception-calculator": lazy(() => import("./PregnancyConceptionCalculator/PregnancyConceptionCalculator")),
   "production-capacity-calculator": lazy(() => import("./ProductionCapacityCalculator/ProductionCapacityCalculator")),
   "pump-power-calculator": lazy(() => import("./PumpPowerCalculator/PumpPowerCalculator")),
+  "qr-code-generator": lazy(() => import("./QRGenerator/QRGenerator")),
   "random-number-generator": lazy(() => import("./RandomNumberGenerator/RandomNumberGenerator")),
   "regear-calculator": lazy(() => import("./RegearCalculator/RegearCalculator")),
   "reading-time-calculator": lazy(() => import("./ReadingTimeCalculator/ReadingTimeCalculator")),

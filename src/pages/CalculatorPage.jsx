@@ -7,23 +7,14 @@ import CalculatorHeadingContext from "../context/CalculatorHeadingContext";
 import { submitContactForm } from "../services/api";
 import { loadMathJax } from "../services/mathJax";
 import { calculatorComponents } from "../components/calculators/calculatorComponentRegistry";
+import { getAssetUrl } from "../config/apiConfig";
 import "./CalculatorPage.css";
 
 const getIconUrl = (iconPath) => {
   if (!iconPath) return "";
   if (iconPath.startsWith("http")) return iconPath;
 
-  const apiBase = import.meta.env.VITE_API_URL || "";
-  const baseUrl = apiBase.replace(/\/api\/?$/, "");
-
-  if (iconPath.startsWith("/")) {
-    return `${baseUrl}${iconPath}`;
-  }
-  if (iconPath.startsWith("uploads/")) {
-    return `${baseUrl}/${iconPath}`;
-  }
-
-  return `${baseUrl}/uploads/icons/${iconPath}`;
+  return getAssetUrl(iconPath, "uploads/icons");
 };
 
 const createDescriptionContent = (description = "", renderMath = false) => {

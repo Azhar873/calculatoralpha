@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { hexToCSSFilter } from "hex-to-css-filter";
 import "./CategoryCard.css";
+import { getAssetUrl } from "../config/apiConfig";
 
 function CategoryCard({ slug, title, icon, calculators, gradient }) {
   const sortedCalculators = [...calculators].sort((a, b) => a.name.localeCompare(b.name));
@@ -10,18 +11,7 @@ function CategoryCard({ slug, title, icon, calculators, gradient }) {
     if (!iconPath) return "";
     if (iconPath.startsWith("http")) return iconPath;
 
-    const apiBase = import.meta.env.VITE_API_URL || "";
-    const baseUrl = apiBase.replace(/\/api\/?$/, "");
-
-    if (iconPath.startsWith("/")) {
-      return `${baseUrl}${iconPath}`;
-    }
-
-    if (iconPath.startsWith("uploads/")) {
-      return `${baseUrl}/${iconPath}`;
-    }
-
-    return `${baseUrl}/uploads/icons/${iconPath}`;
+    return getAssetUrl(iconPath, "uploads/icons");
   };
 
   const filterColor =

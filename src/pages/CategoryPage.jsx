@@ -4,6 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import SEO from "../components/SEO/SEO";
 import { getAllCalculators, getCategoryBySlug } from "../services/api";
 import { useCalculators } from "../context/CalculatorsContext";
+import { getAssetUrl } from "../config/apiConfig";
 import "./CategoryPage.css";
 
 const CategoryPage = () => {
@@ -97,17 +98,7 @@ const CategoryPage = () => {
     if (!assetPath) return "";
     if (/^https?:\/\//i.test(assetPath)) return assetPath;
 
-    const apiBase = import.meta.env.VITE_API_URL || "";
-    const baseUrl = apiBase.replace(/\/api\/?$/, "");
-
-    if (assetPath.startsWith("/")) {
-      return `${baseUrl}${assetPath}`;
-    }
-    if (assetPath.startsWith("uploads/")) {
-      return `${baseUrl}/${assetPath}`;
-    }
-
-    return `${baseUrl}/uploads/icons/${assetPath}`;
+    return getAssetUrl(assetPath, "uploads/icons");
   };
 
   const isImageIcon = (iconPath) =>

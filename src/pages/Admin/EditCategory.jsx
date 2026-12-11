@@ -10,16 +10,13 @@ import {
 } from "../../services/adminApi";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import { getAssetUrl } from "../../config/apiConfig";
 
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "";
   if (/^https?:\/\//i.test(imagePath)) return imagePath;
 
-  const apiBase = import.meta.env.VITE_API_URL || "";
-  const baseUrl = apiBase.replace(/\/api\/?$/, "");
-  if (imagePath.startsWith("/")) return `${baseUrl}${imagePath}`;
-  if (imagePath.startsWith("uploads/")) return `${baseUrl}/${imagePath}`;
-  return `${baseUrl}/uploads/icons/${imagePath}`;
+  return getAssetUrl(imagePath, "uploads/icons");
 };
 
 const EditCategory = () => {

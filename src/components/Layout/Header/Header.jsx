@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import styles from "./Header.module.scss";
 import { useCalculators } from "../../../context/CalculatorsContext";
 import { getAllPages } from "../../../services/api";
+import { getAssetUrl } from "../../../config/apiConfig";
 
 function Header() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -97,17 +98,7 @@ function Header() {
     if (!iconPath) return "";
     if (iconPath.startsWith("http")) return iconPath;
 
-    const apiBase = import.meta.env.VITE_API_URL || "";
-    const baseUrl = apiBase.replace(/\/api\/?$/, "");
-
-    if (iconPath.startsWith("/")) {
-      return `${baseUrl}${iconPath}`;
-    }
-    if (iconPath.startsWith("uploads/")) {
-      return `${baseUrl}/${iconPath}`;
-    }
-
-    return `${baseUrl}/uploads/icons/${iconPath}`;
+    return getAssetUrl(iconPath, "uploads/icons");
   };
 
   const isImageIcon = (iconPath) =>

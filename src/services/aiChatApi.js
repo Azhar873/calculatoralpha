@@ -1,4 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+import { getApiBaseUrl } from "../config/apiConfig";
+
+const API_BASE_URL = getApiBaseUrl();
 
 export async function sendChatMessage(messages, image) {
   const formData = new FormData();

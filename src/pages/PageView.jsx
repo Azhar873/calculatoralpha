@@ -6,6 +6,7 @@ import {
   getSiteSettings,
   submitContactForm,
 } from "../services/api";
+import { getAssetUrl } from "../config/apiConfig";
 
 const PageView = () => {
   const { pageSlug, slug } = useParams();
@@ -152,11 +153,7 @@ const PageView = () => {
   const getImageUrl = (imagePath) => {
     if (!imagePath) return "";
     if (imagePath.startsWith("http")) return imagePath;
-    const apiBase = import.meta.env.VITE_API_URL || "";
-    const baseUrl = apiBase.replace(/\/api\/?$/, "");
-    if (imagePath.startsWith("/")) return `${baseUrl}${imagePath}`;
-    if (imagePath.startsWith("uploads/")) return `${baseUrl}/${imagePath}`;
-    return `${baseUrl}/${imagePath}`;
+    return getAssetUrl(imagePath);
   };
 
   return (

@@ -11,6 +11,7 @@ import {
 } from "../../services/adminApi";
 import { calculatorComponentOptions } from "../../components/calculators/calculatorComponentRegistry";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
+import { getApiBaseUrl, getAssetUrl } from "../../config/apiConfig";
 import {
   ClassicEditor,
   Essentials,
@@ -61,11 +62,7 @@ const getCalculatorImageUrl = (imagePath) => {
   if (!imagePath) return "";
   if (/^https?:\/\//i.test(imagePath)) return imagePath;
 
-  const apiBase = import.meta.env.VITE_API_URL || "";
-  const baseUrl = apiBase.replace(/\/api\/?$/, "");
-  if (imagePath.startsWith("/")) return `${baseUrl}${imagePath}`;
-  if (imagePath.startsWith("uploads/")) return `${baseUrl}/${imagePath}`;
-  return `${baseUrl}/uploads/icons/${imagePath}`;
+  return getAssetUrl(imagePath, "uploads/icons");
 };
 
 const isImageReference = (value) =>
@@ -266,7 +263,7 @@ const EditCalculator = () => {
   const triggerSitemapGeneration = async () => {
     try {
       // Call backend endpoint to regenerate sitemap
-      const apiBase = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+      const apiBase = getApiBaseUrl();
       const response = await fetch(
         `${apiBase}/admin/regenerate-sitemap`,
         {

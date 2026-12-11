@@ -1,0 +1,366 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 10px;
+    background: var(--primary-gradient);
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(24px, 5vw, 34px);
+  }
+
+  p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.settings {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.section,
+.previewCard {
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: #fff;
+
+  h2 {
+    margin: 0 0 16px;
+    color: var(--text-primary);
+    font-size: 16px;
+  }
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.typeButton {
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  span {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &.active {
+    border-color: var(--accent-purple);
+    background: #f5f3ff;
+    color: var(--accent-purple);
+  }
+}
+
+.fields,
+.customGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fields {
+  grid-template-columns: 1fr;
+
+  .fieldRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+.field,
+.rangeField {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  > span {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  input:not([type="color"]):not([type="checkbox"]):not([type="range"]),
+  textarea,
+  select {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text-primary);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgb(79 70 229 / 12%);
+  }
+}
+
+.fieldRow {
+  .checkField {
+    min-height: 44px;
+  }
+}
+
+.checkField {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-purple);
+  }
+}
+
+.colorField {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+
+  input[type="color"] {
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #fff;
+  }
+}
+
+.rangeField {
+  strong {
+    float: right;
+    color: var(--accent-purple);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-purple);
+  }
+}
+
+.logoUpload {
+  margin-top: 14px;
+
+  > input {
+    display: none;
+  }
+}
+
+.uploadButton {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--accent-purple);
+  border-radius: 10px;
+  background: #f8f7ff;
+  color: var(--accent-purple);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logoSelected {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    cursor: pointer;
+  }
+}
+
+.previewColumn {
+  position: sticky;
+  top: 16px;
+}
+
+.previewCard {
+  background: var(--bg-secondary);
+  text-align: center;
+}
+
+.previewFrame {
+  width: 100%;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background:
+    linear-gradient(45deg, #eef0f5 25%, transparent 25%) 0 0 / 20px 20px,
+    linear-gradient(45deg, transparent 75%, #eef0f5 75%) 0 0 / 20px 20px,
+    linear-gradient(45deg, transparent 75%, #eef0f5 75%) 10px -10px / 20px 20px,
+    linear-gradient(45deg, #eef0f5 25%, #fff 25%) 10px -10px / 20px 20px;
+
+  canvas {
+    display: block;
+    width: min(100%, 300px) !important;
+    height: auto !important;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+
+  button {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+}
+
+.primaryAction {
+  grid-column: 1 / -1;
+  border: 0;
+  background: var(--primary-gradient);
+  color: #fff;
+}
+
+.secondaryAction {
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-secondary);
+}
+
+.error {
+  margin: 12px 0 0;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .previewColumn {
+    position: static;
+  }
+
+  .previewFrame {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .typeGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .customGrid,
+  .fields .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}
