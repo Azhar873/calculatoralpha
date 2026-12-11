@@ -180,6 +180,11 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
       ),
     [calculatorsData, matchesCalculatorSlug, resolvedSlug],
   );
+  const categoriesWithCalculators = calculatorsData.filter(
+    (category) =>
+      Array.isArray(category.calculators) &&
+      category.calculators.length > 0,
+  );
   const descriptionRef = useRef(null);
   const descriptionHasMath = Boolean(
     calculator?.description?.includes("\\(") ||
@@ -466,7 +471,7 @@ const CalculatorPage = ({ calculatorSlug: propCalculatorSlug }) => {
             >
               <div className="calculator-page__sidebar-section-inner">
                 <ul id="calculator-categories-list" className="calculator-page__category-list">
-                  {calculatorsData.map((category) => (
+                  {categoriesWithCalculators.map((category) => (
                     <li
                       key={category.slug}
                       className={category.slug === currentCategory?.slug ? "active" : ""}
