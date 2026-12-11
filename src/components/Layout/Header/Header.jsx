@@ -6,6 +6,14 @@ import { useCalculators } from "../../../context/CalculatorsContext";
 import { getAllPages } from "../../../services/api";
 import { getAssetUrl } from "../../../config/apiConfig";
 
+const isOtherCategory = (category) =>
+  [category.title, category.name, category.slug].some((value) => {
+    const normalized = (value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return normalized === "other" ||
+      normalized === "othercalculators" ||
+      normalized.endsWith("other");
+  });
+
 function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -35,11 +43,19 @@ function Header() {
     ? calculatorsData.flatMap((category) => category.calculators || [])
     : [];
   const categoriesWithCalculators = calculatorsData
-    ? calculatorsData.filter(
-        (category) =>
-          Array.isArray(category.calculators) &&
-          category.calculators.length > 0,
-      )
+    ? calculatorsData
+        .filter(
+          (category) =>
+            (Array.isArray(category.calculators) &&
+              category.calculators.length > 0) ||
+            isOtherCategory(category),
+        )
+        .sort((left, right) => {
+          const leftIsOther = isOtherCategory(left);
+          const rightIsOther = isOtherCategory(right);
+          if (leftIsOther === rightIsOther) return 0;
+          return leftIsOther ? 1 : -1;
+        })
     : [];
 
   useEffect(() => {

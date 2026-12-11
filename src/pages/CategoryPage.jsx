@@ -4,7 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import SEO from "../components/SEO/SEO";
 import { getAllCalculators, getCategoryBySlug } from "../services/api";
 import { useCalculators } from "../context/CalculatorsContext";
-import { getAssetUrl } from "../config/apiConfig";
+import { getAssetUrl as getConfiguredAssetUrl } from "../config/apiConfig";
 import "./CategoryPage.css";
 
 const CategoryPage = () => {
@@ -98,7 +98,7 @@ const CategoryPage = () => {
     if (!assetPath) return "";
     if (/^https?:\/\//i.test(assetPath)) return assetPath;
 
-    return getAssetUrl(assetPath, "uploads/icons");
+    return getConfiguredAssetUrl(assetPath, "uploads/icons");
   };
 
   const isImageIcon = (iconPath) =>

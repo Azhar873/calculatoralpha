@@ -5,8 +5,31 @@ import { organizationSchema } from "../utils/seo-config";
 import "./Home.css";
 import { useCalculators } from "../context/CalculatorsContext";
 
+const isOtherCategory = (category) =>
+  [category.title, category.name, category.slug].some((value) => {
+    const normalized = (value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return normalized === "other" ||
+      normalized === "othercalculators" ||
+      normalized.endsWith("other");
+  });
+
 function Home() {
   const { calculatorsData: categories, isLoading } = useCalculators();
+  const visibleCategories = categories
+    ? categories
+        .filter(
+          (category) =>
+            (Array.isArray(category.calculators) &&
+              category.calculators.length > 0) ||
+            isOtherCategory(category),
+        )
+        .sort((left, right) => {
+          const leftIsOther = isOtherCategory(left);
+          const rightIsOther = isOtherCategory(right);
+          if (leftIsOther === rightIsOther) return 0;
+          return leftIsOther ? 1 : -1;
+        })
+    : [];
 
   console.log("Home categories:", categories);
 
@@ -79,14 +102,8 @@ function Home() {
               >
                 Loading categories...
               </div>
-            ) : categories && categories.length > 0 ? (
-              categories
-                .filter(
-                  (category) =>
-                    Array.isArray(category.calculators) &&
-                    category.calculators.length > 0,
-                )
-                .map((category, index) => (
+            ) : visibleCategories.length > 0 ? (
+              visibleCategories.map((category, index) => (
                   <CategoryCard
                     key={index}
                     slug={category.slug}
